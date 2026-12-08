@@ -96,6 +96,6 @@ main{position:relative;z-index:2}
  .spots{display:flex;flex-wrap:wrap;gap:10px;padding:18px 20px 0}.spots button{position:static;transform:none}
  .cols{grid-template-columns:1fr}.notes{min-height:290px}
 }
-@media(max-height:620px){.facts{display:none}}
+@media(max-height:760px){.facts{display:none}.hero{padding-top:calc(var(--bar) + 26px)}.title h1,.title h2{font-size:clamp(2.6rem,6vw,4.6rem)}.go{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lamp,.led,.zz i{animation:none}#stage,.btn{transition:none}}
 @media print{#world,#stage,#toot,.bar,.pic,.spots{display:none}.stop{min-height:0!important;padding:12px}.room,.end .title{background:none;color:#000}}
