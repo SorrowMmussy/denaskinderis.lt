@@ -13,10 +13,10 @@
 <meta name="theme-color" content="#f7f0df">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/klee-one-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2612081846">
+<link rel="stylesheet" href="style.css?v=2612081854">
 <script>document.documentElement.classList.add('js')</script>
-<script src="walker.js?v=2612081846" defer></script>
-<script src="app.js?v=2612081846" defer></script>
+<script src="walker.js?v=2612081854" defer></script>
+<script src="app.js?v=2612081854" defer></script>
 </head>
 <body>
 <a class="skip" href="cv.html">Skip the ride, read the one-page CV</a>
@@ -147,20 +147,20 @@
   <div class="desk">
   <div class="window">
     <div class="pic"><div class="pan">
-      <img src="img/workshop.webp" srcset="img/workshop-s.webp 1500w, img/workshop.webp 2400w" sizes="100vw" width="2400" height="1340" loading="lazy" alt="Painting of an attic workshop at night with a storage server, network switches, two monitors, a small computer and a sleeping cat.">
+      <img src="img/workshop.webp?v=2612081854" srcset="img/workshop-s.webp?v=2612081854 1500w, img/workshop.webp?v=2612081854 2400w" sizes="100vw" width="2400" height="1340" loading="lazy" alt="Painting of an attic workshop at night with a glass-door server rack, two monitors, a small computer and a Bohemian Shepherd asleep on the rug.">
       <i class="lamp" aria-hidden="true"></i><i class="led a" aria-hidden="true"></i><i class="led b" aria-hidden="true"></i><i class="led c" aria-hidden="true"></i>
       <span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
       <div class="dots" role="group" aria-label="Things in the room">
-        <button type="button" data-k="nas" style="--x:13.5%;--y:54%" aria-pressed="true" aria-label="Home server"></button>
-        <button type="button" data-k="net" style="--x:15%;--y:77.5%" aria-pressed="false" aria-label="Network"></button>
+        <button type="button" data-k="nas" style="--x:19.6%;--y:65.5%" aria-pressed="true" aria-label="Home server"></button>
+        <button type="button" data-k="net" style="--x:15.4%;--y:49.5%" aria-pressed="false" aria-label="Network"></button>
         <button type="button" data-k="hub" style="--x:46%;--y:54%" aria-pressed="false" aria-label="Home Hub"></button>
         <button type="button" data-k="ops" style="--x:67.5%;--y:40%" aria-pressed="false" aria-label="Operations"></button>
         <button type="button" data-k="ai" style="--x:85.5%;--y:57%" aria-pressed="false" aria-label="AI agents"></button>
       </div>
     </div></div>
     <div class="notes">
-    <article id="n-nas"><h3>Home server</h3><p>A Synology NAS with mirrored disks and more than 20 Docker containers. It hosts my own Git server with CI, PostgreSQL, MinIO storage, photos and films.</p><p class="kit">Synology, Docker Compose, Forgejo, PostgreSQL, MinIO, Jellyfin, PhotoPrism</p></article>
-    <article id="n-net"><h3>Network</h3><p>My machines talk over a private encrypted network, so I can reach the lab from anywhere without opening it to the internet.</p><p class="kit">Tailscale, Caddy, SSH</p></article>
+    <article id="n-nas"><h3>Home server</h3><p>A rack cabinet in the attic with a Synology NAS, mirrored disks, battery backup and more than 20 Docker containers. It hosts my own Git server with CI, PostgreSQL, MinIO storage, photos and films.</p><p class="kit">Synology, Docker Compose, Forgejo, PostgreSQL, MinIO, Jellyfin, PhotoPrism</p></article>
+    <article id="n-net"><h3>Network</h3><p>A 24-port PoE switch and a Wi-Fi 6 router share the rack. My machines talk over a private encrypted network, so I can reach the lab from anywhere without opening it to the internet.</p><p class="kit">Managed PoE switch, Tailscale, Caddy, SSH</p></article>
     <article id="n-hub"><h3>Home Hub</h3><p>My own web app for running a household: budget, tasks, invoices, workouts, meal plans and gifts. Each part is a plug-in module with its own repo and tests.</p><p class="kit">TypeScript, React, Python, SQLite, Playwright</p></article>
     <article id="n-ops"><h3>Operations</h3><p>The same habits as at work, in miniature: hourly health checks, a status board, nightly clean-up, backups, a change log with a rollback for every change, and an alert on my phone only when something breaks.</p><p class="kit">Uptime Kuma, systemd timers, Bash, Telegram alerts</p></article>
     <article id="n-ai"><h3>AI agents</h3><p>A Linux machine where AI coding agents work around the clock. I set the direction, they write most of the code, and nothing ships until the tests pass. This site was built that way too.</p><p class="kit">Ubuntu, Claude Code, Git worktrees, automated test gates</p></article>

@@ -20,10 +20,10 @@ You scroll, the train rides. It starts as one rusty engine. Every job adds a wag
 | Adroiti | 2021 to 2026 | A signal wagon, for 15 teams on one timetable |
 | DK IT Solutions | 2026 to now | A server wagon, for 4,000+ machines |
 | Proga.lt | 2026 to now | A party wagon, for weddings and celebrations |
-| Workshop | Nights | My home lab, up in the attic |
+| Workshop | Nights | My home lab up in the attic, guarded by a Bohemian Shepherd |
 
 <div align="center">
-<img src=".github/media/workshop.webp" width="800" alt="The workshop: a painted attic at night with a home server, network gear, two monitors and a sleeping cat, next to a short text about each part.">
+<img src=".github/media/workshop.webp" width="800" alt="The workshop: a painted attic at night with a server rack, two monitors and a Bohemian Shepherd asleep on the rug, next to a short text about each part.">
 </div>
 
 ## Under the hood

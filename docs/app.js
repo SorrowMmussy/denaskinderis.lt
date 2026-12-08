@@ -307,7 +307,7 @@ toot.addEventListener('click', () => {
 /* Workshop: plays through the five things by itself. The fill on the pill is the clock; picking one stops the tour. */
 const desk = $('.desk'), pills = $$('.pills [data-k]'), dots = $$('.dots button'), notes = $$('.notes article'), play = $('#play'), said = $('.notes'), pan = $('.pan');
 const pick = k => { for (const b of [...pills, ...dots]) b.setAttribute('aria-pressed', b.dataset.k === k); notes.forEach(n => n.hidden = n.id !== 'n-' + k);
-  const d = dots.find(b => b.dataset.k === k); pan.style.transformOrigin = `${d.style.getPropertyValue('--x')} ${d.style.getPropertyValue('--y')}`; };
+  const d = dots.find(b => b.dataset.k === k); pan.style.transformOrigin = `${d.style.getPropertyValue('--x')} 100%`; };
 const tour = on => { desk.classList.toggle('touring', on); play.setAttribute('aria-label', on ? 'Pause the tour' : 'Play the tour'); said.setAttribute('aria-live', on ? 'off' : 'polite'); };
 for (const b of [...pills, ...dots]) b.addEventListener('click', () => { tour(false); pick(b.dataset.k); });
 play.addEventListener('click', () => tour(!desk.classList.contains('touring')));

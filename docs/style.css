@@ -69,9 +69,9 @@ main{position:relative}
 .roomhead p{margin:10px 0 26px;font-size:1.15rem;max-width:36em}
 .pic{position:relative;overflow:hidden}.pic img{display:block;width:100%;height:auto}
 .lamp{position:absolute;left:24%;top:30%;width:28%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#ffc46a70,#ffb04a00 68%);mix-blend-mode:screen;animation:lamp 5s ease-in-out infinite}
-.led{position:absolute;width:.55%;aspect-ratio:1;border-radius:50%;background:#c9ff7a;box-shadow:0 0 8px 2px #9be24a;animation:led 1.7s steps(2) infinite}
-.led.a{left:19.5%;top:49.8%}.led.b{left:9.5%;top:62.6%;animation-duration:.9s}.led.c{left:24.3%;top:92%;animation-duration:2.6s}
-.zz{position:absolute;left:58%;top:78%;font:600 clamp(14px,2vw,24px) Klee,serif;color:#eee8d6}
+.led{position:absolute;width:.4%;aspect-ratio:1;border-radius:50%;background:#c9ff7a;box-shadow:0 0 8px 2px #9be24a;animation:led 1.7s steps(2) infinite}
+.led.a{left:21.4%;top:70.6%}.led.b{left:18.2%;top:47.9%;animation-duration:.9s}.led.c{left:12.1%;top:50.6%;animation-duration:2.6s}
+.zz{position:absolute;left:47.5%;top:76%;font:600 clamp(14px,2vw,24px) Klee,serif;color:#eee8d6}
 .zz i{position:absolute;font-style:normal;opacity:0;animation:zz 4.5s linear infinite}.zz i:nth-child(2){animation-delay:1.5s}.zz i:nth-child(3){animation-delay:3s}
 @keyframes lamp{50%{opacity:.72}}@keyframes led{50%{opacity:.15}}
 @keyframes zz{0%{transform:none;opacity:0}20%{opacity:.8}100%{transform:translate(-26px,-64px) scale(1.4);opacity:0}}
