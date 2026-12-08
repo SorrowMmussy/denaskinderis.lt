@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Denas Kinderis, technical program manager</title>
-<meta name="description" content="A train ride through the career of Denas Kinderis: technical program manager for platform reliability, former .NET engineer, and keeper of a busy home lab.">
+<meta name="description" content="A train ride through the career of Denas Kinderis: technical program manager for platform reliability, former developer, and keeper of a busy home lab.">
 <meta property="og:title" content="Denas Kinderis, technical program manager">
-<meta property="og:description" content="Take the train from a support desk in Peterborough to thousands of servers and a home lab in Kaunas.">
+<meta property="og:description" content="Take the train from a support desk in the UK to 4,000+ servers and a home lab in Kaunas.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://denaskinderis.lt/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,6 +15,7 @@
 <link rel="preload" href="fonts/klee-one-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
+<script src="walker.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -23,6 +24,7 @@
 <div id="world" aria-hidden="true"></div>
 <canvas id="sky" aria-hidden="true"></canvas>
 <canvas id="stage" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
 <button id="toot" type="button" aria-label="Blow the train whistle"></button>
 
 <header class="bar">
@@ -30,7 +32,7 @@
   <nav class="line" aria-label="Stops on the journey">
     <span class="rail" aria-hidden="true"><i id="marker"></i></span>
     <ol>
-      <li><a href="#peterborough"><b>2012</b><span>Peterborough</span></a></li>
+      <li><a href="#uk"><b>2012</b><span>UK</span></a></li>
       <li><a href="#kaunas"><b>2014</b><span>Kaunas</span></a></li>
       <li><a href="#pvcase"><b>2019</b><span>PVcase</span></a></li>
       <li><a href="#adroiti"><b>2021</b><span>Adroiti</span></a></li>
@@ -47,21 +49,21 @@
 <section class="stop hero" id="start" data-scene="hero">
   <div class="title">
     <h1>Denas Kinderis</h1>
-    <p class="role">Technical program manager for platform reliability and infrastructure. Once a .NET engineer, still a tinkerer.</p>
+    <p class="role">Technical program manager for platform reliability and infrastructure. Former developer, and I still build things after hours.</p>
     <dl class="facts">
-      <div><dt>of servers in the migration I run</dt><dd>Thousands</dd></div>
-      <div><dt>Ops and Engineering teams worked with</dt><dd>15</dd></div>
-      <div><dt>years leading infrastructure programs</dt><dd>5+</dd></div>
+      <div><dt>servers in the migrations I lead</dt><dd>4,000+</dd></div>
+      <div><dt>teams worked with, up to 15 at once</dt><dd>50+</dd></div>
+      <div><dt>years in the industry, the last 5 in senior roles</dt><dd>10</dd></div>
     </dl>
-    <p class="go"><a class="btn" href="#peterborough">Start the journey</a><a class="btn ghost" href="cv.html">One-page CV</a></p>
+    <p class="go"><a class="btn" href="#uk">Start the journey</a><a class="btn ghost" href="cv.html">One-page CV</a></p>
   </div>
 </section>
 
-<section class="stop" id="peterborough" data-scene="fens">
+<section class="stop" id="uk" data-scene="fens">
   <article class="sheet">
     <p class="when">2012 to 2013</p>
-    <h2>First stop, a support desk in England</h2>
-    <p class="who">IT Customer Support Specialist, BGL Group, Peterborough</p>
+    <h2>First stop, a support desk in the UK</h2>
+    <p class="who">IT Customer Support Specialist, BGL Group, UK</p>
     <p>I kept a client-facing database system running and sorted out the complaints and technical problems that came with it.</p>
     <p class="added"><b>Joins the train:</b> a tool van, for fixing things.</p>
   </article>
@@ -77,7 +79,7 @@
       <li><b>Tele2, 2016 to 2019.</b> Client business manager. Looked after business clients, spotted fraud and blocked stolen phones.</li>
     </ul>
     <p class="study">Studying alongside work: BSc in Informatics at Vytautas Magnus University, 2016 to 2021.</p>
-    <p class="added"><b>Joins the train:</b> a passenger coach, for looking after people.</p>
+    <p class="added"><b>Joins the train:</b> a field service wagon, half army, half customer support.</p>
   </article>
 </section>
 
@@ -117,11 +119,11 @@
     <h2>Keeping the lights on, at scale</h2>
     <p class="who">Founder and contract program lead, MB DK IT Solutions</p>
     <ul class="steps">
-      <li>Run a global company's move to modern Linux: <b>thousands of servers across several data centres</b>.</li>
+      <li>Run a global company's move to modern Linux: <b>4,000+ servers across several data centres</b>.</li>
       <li>Drive the upgrade of the automation that manages them.</li>
       <li>Step into projects that are on fire and get them moving again.</li>
     </ul>
-    <p class="added"><b>Joins the train:</b> a server wagon, for thousands of machines.</p>
+    <p class="added"><b>Joins the train:</b> a server wagon, for 4,000+ machines.</p>
   </article>
 </section>
 
@@ -132,6 +134,14 @@
     <p class="who">Co-founder, <a href="https://www.proga.lt">Proga.lt</a></p>
     <p>An app for planning weddings and celebrations, with venues, vendors, guest lists and budgets in one place. I work on product, strategy and growth with a small founding team.</p>
     <p class="added"><b>Joins the train:</b> a party wagon, for celebrations.</p>
+  </article>
+</section>
+
+<section class="stop" id="home" data-scene="home">
+  <article class="sheet">
+    <p class="when">Evenings</p>
+    <h2>Last stop of the day, home</h2>
+    <p>The light in the attic is still on. Come on up.</p>
   </article>
 </section>
 

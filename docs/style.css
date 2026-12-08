@@ -15,9 +15,9 @@ a{color:var(--moss);text-underline-offset:.18em}
 #world div{position:absolute;top:0;left:0;height:100%;background-size:cover;background-position:center;will-change:transform}
 #world div+div{-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-#stage{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;transition:opacity .4s}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
 #toot{position:fixed;z-index:6;left:0;bottom:0;border:0;background:none;cursor:pointer;padding:0}
-.indoors #stage{opacity:0}.indoors #toot{visibility:hidden}
+#veil{position:fixed;inset:0;z-index:6;background:var(--night);opacity:0;pointer-events:none}
 html:not(.js) #world{background:url(img/hero.webp) center/cover}html:not(.js) #toot{display:none}
 
 .bar{position:fixed;inset:0 0 auto;height:var(--bar);z-index:10;background:var(--paper);border-bottom:2px solid var(--moss);display:flex;align-items:center;gap:28px;padding:0 20px}
@@ -30,18 +30,19 @@ html:not(.js) #world{background:url(img/hero.webp) center/cover}html:not(.js) #t
 .line a:hover,.line a[aria-current]{color:var(--ink)}.line a[aria-current]{font-weight:650}
 .line a.done:before{background:var(--moss)}
 .rail{position:absolute;top:18px;left:6.25%;right:6.25%;height:3px;background:var(--moss)}
-#marker{position:absolute;left:0;top:-7px;width:26px;height:16px;margin-left:-13px;border-radius:4px 7px 3px 3px;background:linear-gradient(var(--paper) 45%,var(--mustard) 45% 58%,var(--brick) 58%);border:2px solid var(--ink);z-index:1;pointer-events:none}
+#marker{position:absolute;left:0;top:-8px;width:28px;height:18px;margin-left:-14px;border-radius:2px;background:linear-gradient(#fdb913 33.4%,#006a44 33.4% 66.7%,#c1272d 66.7%);border:2px solid var(--ink);z-index:1;pointer-events:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:8px;background:var(--moss);color:#fffaf0;text-decoration:none;font-weight:600;border:2px solid var(--moss);transition:background-color .16s}
 .btn:hover{background:#274530}
 .btn.ghost{background:var(--paper);color:var(--moss)}.btn.ghost:hover{background:#ebe1c8}
 .btn.small{min-height:44px;padding:6px 14px;font-size:.9375rem;white-space:nowrap}
 
-main{position:relative;z-index:2}
-.stop{min-height:165vh;display:flex;align-items:center;padding:calc(var(--bar) + 24px) clamp(16px,7vw,120px) calc(var(--ground) + 150px)}
+main{position:relative}
+.stop{position:relative;z-index:2;min-height:165vh;display:flex;align-items:center;padding:calc(var(--bar) + 24px) clamp(16px,7vw,120px) calc(var(--ground) + 150px)}
 .stop.right{justify-content:flex-end}
 .hero{min-height:100vh;min-height:100svh;align-items:flex-start;padding-top:calc(var(--bar) + clamp(28px,8vh,90px))}
 #start{margin-bottom:45vh}
-.end{min-height:100vh;margin-top:0}
+.end{min-height:100vh;margin-top:110vh}
+#home{min-height:260vh;align-items:flex-start;padding-top:60vh}#home .sheet{width:min(100%,420px)}
 .title{max-width:660px}
 .title h1,.title h2{font-size:clamp(2.9rem,7.2vw,5.6rem);letter-spacing:-.02em;line-height:1.02}
 .role{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.4;max-width:34em;margin-top:18px;font-weight:450;text-wrap:pretty}
@@ -62,7 +63,7 @@ main{position:relative;z-index:2}
 .study{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--soft);font-size:1rem}
 
 .added{margin-top:16px;padding:10px 14px;background:#ebe1c8;border-radius:6px;font-size:1rem}.fresh{margin-top:12px}
-.room{position:relative;z-index:7;background:var(--night);color:#eee8d6;padding:calc(var(--bar) + 48px) 0 90px}
+.room{position:relative;z-index:8;background:var(--night);color:#eee8d6;padding:calc(var(--bar) + 48px) 0 90px}
 .roomhead,.notes,.tools{width:min(1180px,100% - 40px);margin-inline:auto}
 .roomhead h2,.tools h2{font-size:clamp(2rem,4vw,3.1rem)}
 .roomhead p{margin:10px 0 26px;font-size:1.15rem;max-width:36em}
@@ -92,11 +93,11 @@ main{position:relative;z-index:2}
  :root{--ground:84px}
  .bar{gap:10px;padding:0 12px}.me{display:none}.line a b{font-size:0}.line a:before,.rail{margin-top:8px}
  .facts{gap:14px}.facts dt{font-size:.875rem}
- .stop:not(.hero){min-height:175vh}
+ .stop:not(.hero,#home){min-height:175vh}
  .scene{width:100%}.pic{border-radius:0}
  .spots{display:flex;flex-wrap:wrap;gap:10px;padding:18px 20px 0}.spots button{position:static;transform:none}
  .cols{grid-template-columns:1fr}.notes{min-height:290px}
 }
 @media(max-height:760px){.sheet{padding:18px 24px;font-size:1rem;line-height:1.45}.sheet h2{font-size:1.6rem;margin:0 0 6px}.who{margin-bottom:8px}.steps{gap:6px}.study{margin-top:10px;padding-top:8px;font-size:.9375rem}.added{margin-top:10px;padding:7px 12px;font-size:.9375rem}.facts{display:none}.hero{padding-top:calc(var(--bar) + 26px)}.title h1,.title h2{font-size:clamp(2.6rem,6vw,4.6rem)}.go{margin-top:20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lamp,.led,.zz i{animation:none}#stage,.btn{transition:none}}
-@media print{#world,#stage,#toot,.bar,.pic,.spots{display:none}.stop{min-height:0!important;padding:12px}.room,.end .title{background:none;color:#000}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lamp,.led,.zz i{animation:none}.btn{transition:none}}
+@media print{#veil,#world,#stage,#toot,.bar,.pic,.spots{display:none}.stop{min-height:0!important;margin:0!important;padding:12px!important}.room,.end .title{background:none;color:#000}}

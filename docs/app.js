@@ -12,15 +12,17 @@ const LOOK = {
   viaduct: { f: .45, tint: [205, 120, 50, .32],  dark: .3,  air: 'bird' },
   lights:  { f: .66, tint: [58, 42, 84, .58],    dark: .8,  air: 'fly' },
   garden:  { f: .70, tint: [18, 34, 74, .68],    dark: 1,   air: 'fly' },
-  night:   { f: .66, tint: [8, 32, 52, .72],     dark: 1,   air: 'fly' }
+  home:    { f: .663, tint: [12, 32, 62, .7],     dark: 1,   air: 'fly', win: [.663, .476] },
+  night:   { f: .66, tint: [8, 32, 52, .72],     dark: 1,   air: 'fly', win: [.648, .616] }
 };
-const world = $('#world'), cv = $('#stage'), fg = cv.getContext('2d'), sky = $('#sky'), bg = sky.getContext('2d'), toot = $('#toot'), marker = $('#marker');
+const world = $('#world'), cv = $('#stage'), fg = cv.getContext('2d'), sky = $('#sky'), bg = sky.getContext('2d'), toot = $('#toot'), marker = $('#marker'), veil = $('#veil'), farewell = $('#next .title'), room = $('#workshop'), HOME = 7, LAST = 8;
 const stops = $$('.stop').map(el => ({ el, id: el.dataset.scene, ...LOOK[el.dataset.scene] }));
 for (const s of stops) { s.div = document.createElement('div'); world.append(s.div); }
 const img = n => { const i = new Image(); i.onload = wake; i.src = `img/${n}.webp`; return i; };
-const strip = img('strip'), loco = img('loco'), loco2 = img('loco2'), me = img('me');
+const strip = img('strip'), loco = img('loco'), loco2 = img('loco2');
+const man = new Walker([img('head'), img('head2')]);
 /* One wagon per stop. x = wheel centres in the sprite, roof = where the balloon strings tie on */
-const WAGONS = [['w1', 330, 271, 89, 247, 5], ['w2', 346, 270, 99, 257, 5], ['w3', 330, 271, 89, 247, 120], ['w4', 346, 292, 91, 256, 62], ['w5', 346, 232, 90, 256, 5], ['w6', 346, 258, 90, 255, 4]]
+const WAGONS = [['w1', 330, 271, 89, 247, 5], ['w2', 400, 253, 82, 317, 5], ['w3', 330, 271, 89, 247, 120], ['w4', 346, 292, 91, 256, 62], ['w5', 346, 232, 90, 256, 5], ['w6', 346, 258, 90, 255, 4]]
   .map(([n, w, h, a, b, roof], i) => ({ i: i + 1, img: img(n), lit: 'w2w4w5w6'.includes(n) && img(n + '-lit'), w, h, x: [a, b], roof, on: 0 }));
 let g = fg;
 /* One painted smoke puff, drawn once */
@@ -31,22 +33,24 @@ const cloud = document.createElement('canvas'); cloud.width = cloud.height = 160
 const ok = i => i && i.complete && i.naturalWidth;
 
 const tc = document.createElement('canvas'), tg = tc.getContext('2d');   // the train is tinted more gently than the ground
-let W, H, imgW, step, lw, mh, th, ground, navPts = [], small;
+let dpr, zin, zout, W, H, imgW, step, lw, mh, th, ground, navPts = [], small;
 function layout() {
   W = document.documentElement.clientWidth; H = innerHeight; small = W < 700;
-  const d = Math.min(devicePixelRatio || 1, 2);
+  const d = dpr = Math.min(devicePixelRatio || 1, 2);
   for (const [c, x] of [[cv, fg], [sky, bg]]) { c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); }
   imgW = Math.max(H * 2.357, W * 1.18); step = imgW * .7;
-  ground = small ? 84 : 120; lw = small ? 138 : Math.min(clamp(W * .195, 180, 320), H * .34); mh = small ? 80 : lw * .42;
+  ground = small ? 84 : 120; lw = small ? 150 : Math.min(clamp(W * .195, 180, 320), H * .34); mh = lw * (small ? .42 : .37);
   th = Math.ceil(ground + lw * 2.4); tc.width = W * d; tc.height = th * d; tg.setTransform(d, 0, 0, d, 0, (th - H) * d);
   const total = step * (stops.length - 1) + imgW;
   stops.forEach((s, i) => {
     s.div.style.width = imgW + 'px';
-    const r = s.el.getBoundingClientRect(), hero = s.el.classList.contains('hero');
+    const card = s.id === 'home' && s.el.querySelector('.sheet'), r = (card || s.el).getBoundingClientRect(), hero = s.el.classList.contains('hero');
     s.at = r.top + scrollY + (hero ? 0 : r.height / 2 - H / 2);
     const anchor = small ? .5 : s.el.classList.contains('right') ? .28 : .72;
     s.cam = clamp(i * step + s.f * imgW - W * anchor, 0, total - W);
   });
+  const r = room.getBoundingClientRect(), top = r.top + scrollY, end = r.bottom + scrollY;   // scroll ranges for flying in and out of the attic window
+  zin = [stops[HOME].at + H * .55, top - H * .9]; zout = [end - H * .4, end + H * .6]; zin.mid = (top - H + zout[0]) / 2;
   navPts = links.map(a => { const t = $(a.hash), r = t.getBoundingClientRect();
     const c = t.querySelector('.sheet');   // a tall card on a short screen: start at its top
     return c ? scrollY + Math.min(r.top + r.height / 2 - H / 2, c.getBoundingClientRect().top - 76) : r.top + scrollY; });
@@ -54,13 +58,14 @@ function layout() {
   wake();
 }
 
-/* Journey position: 2.5 means halfway between stop 2 and stop 3 */
+/* Journey position: 2.5 means halfway between stop 2 and stop 3. Around each stop the train stays parked. */
+const smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 function where(y) {
-  let i = 0; while (i < stops.length - 2 && y >= stops[i + 1].at) i++;
-  const t = clamp((y - stops[i].at) / (stops[i + 1].at - stops[i].at), 0, 1);
-  return i + mix(t, t * t * (3 - 2 * t), .6);          // slow down into every station
+  if (y > stops[HOME].at) return y < zin.mid ? HOME : LAST;   // the last leg happens while we are indoors
+  let i = 0; while (i < HOME - 1 && y >= stops[i + 1].at) i++;
+  return i + smooth(((y - stops[i].at) / (stops[i + 1].at - stops[i].at) - .15) / .7);
 }
-let pos = null, cam = 0, vel = 0, puffs = [], wind = 0;
+let pos = null, aim = 0, pv = 0, cam = 0, vel = 0, puffs = [], wind = 0, zoom = 0, dim = 0;
 const load = s => { if (!s.on) { s.on = 1; s.div.style.backgroundImage = `url(img/${s.id}${small && devicePixelRatio < 2 ? '-s' : ''}.webp)`; } };
 
 /* Things in the air. Kept few: one slow drift reads as weather, many read as confetti. */
@@ -93,22 +98,25 @@ function air(kind, a, t) {
 /* ---- The train. It starts as one worn engine; every stop adds a wagon, the workshop restores the engine ---- */
 const ease = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
 const drop = x => { x = clamp(x, 0, 1); return x < .82 ? ease(x / .82) : 1 - Math.sin((x - .82) / .18 * Math.PI) * .035; };
-let out = 0, pose = 0, shine = 0, T = null;                 // out: 0 riding in the cab, 1 standing by the track
-function story(dt, t) {
-  const near = Math.round(pos), still = Math.abs(pos - near) < .16, snap = T === null || calm.matches;
+const ACT = ['wave', 'wave', 'duty', 'fix', 'flag', 'lamp', 'jump', 'home', 'jump'];
+/* His trip out of the cab, in seconds: 0 at the window, doorway, crouch, hop, land, then a walk to his spot */
+const DOOR = .3, DIP = .48, LAND = .9, STEP = 1.05;
+let u = 0, parked = 0, shine = 0, T = null, trip = STEP, manX = null, walked = 0, quick = false;
+function story(dt, snap, raw) {
+  const near = Math.round(pos);
   for (const w of WAGONS) {                                  // on: 0..1 lowered by balloons, 1..2 balloons fly off
-    const want = pos > w.i - .12 ? 2 : 0;
-    if (snap) w.on = want; else if (want > w.on) w.on = Math.min(want, w.on + dt / (pos > w.i + .4 ? .5 : 1.9)); else if (want < w.on) w.on = Math.max(0, Math.min(1, w.on) - dt / .6);
+    const want = pos > w.i + .06 || (pos > w.i - .02 && (w.on || snap || u > LAND)) ? 2 : pos < w.i - .35 ? 0 : w.on ? 2 : 0;
+    if (snap) w.on = pos > w.i - .02 ? 2 : 0; else if (want > w.on) w.on = Math.min(want, w.on + dt / (pos > w.i + .4 ? .5 : 1.9)); else if (want < w.on) w.on = Math.max(0, Math.min(1, w.on) - dt / .6);
   }
-  const indoors = document.documentElement.classList.contains('indoors'), fresh = pos > 6.7 && !indoors ? 1 : pos < 6.5 ? 0 : shine;
-  shine = snap ? fresh : clamp(shine + Math.sign(fresh - shine) * dt / 1.3, 0, 1);
-  if (out < .03 && still) pose = [0, 0, 1, 2, 3, 4, 5, 5][near];
-  const want = still && pose === [0, 0, 1, 2, 3, 4, 5, 5][near] ? 1 : 0;
-  out = snap ? want : clamp(out + Math.sign(want - out) * dt / .55, 0, 1);
-  const len = lw + WAGONS.reduce((n, w) => n + ease(w.on * 2.2) * w.w, 0) * lw / 640;
-  const front = mix(W * (small ? .5 : .31), W * (small ? .78 : .87), pos / (stops.length - 1));
-  const k = clamp((front - 8) / len, small ? .5 : .7, 1);    // shrink a little when it no longer fits
-  T = { front, s: lw / 560 * k, ws: lw / 640 * k };
+  const fresh = pos > 7.5 ? (dim < .5 ? 1 : shine) : 0;
+  shine = calm.matches ? fresh : clamp(shine + Math.sign(fresh - shine) * dt / 1.3, 0, 1);
+  const front = mix(W * (small ? .64 : .31), W * .92, Math.min(1, pos / 6.5)), s = lw / 560, ws = lw / 640, L = front - lw;
+  const spot = Math.max(mh * .34, near ? L + 4 * s - (WAGONS[Math.min(near, 6) - 1].w + 4) * ws : L - mh * .3), off = L + 62 * s;
+  const walk = Math.abs(off - spot) / (mh * 1.05); trip = STEP + walk;
+  const leave = Math.abs(raw - pos) > .015; quick = Math.abs(raw - pos) > .3;
+  parked = !leave && Math.abs(pv) < .03 ? parked + dt : 0;
+  if (snap) u = calm.matches || dim === 1 ? trip : 0; else if (leave) u = Math.max(0, Math.min(u, trip) - dt * (quick ? 2.3 : 1.35)); else if (parked > .25) u = Math.min(trip, u + dt);
+  T = { front, s, ws, spot, off, leave, near };
 }
 function wheel(x, y, r, a, spokes) {
   g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = '#6d625a'; g.strokeStyle = '#34201d'; g.lineWidth = Math.max(.8, r * .09);
@@ -126,49 +134,75 @@ function balloons(x, y, u, a, t) {
   });
   g.restore();
 }
-function traveller(t, railY, bob) {
-  if (!ok(me)) return;
-  const { front, s } = T, L = front - 560 * s, top = railY - 290 * s + bob, e = out * out * (3 - 2 * out), h = mh, w = h * 300 / 480;
-  const inCab = { x: L + 112 * s, y: top + 60 * s + h * .99 }, stand = { x: front + w * .42 + 4, y: H - ground * .72 };
-  const x = mix(inCab.x, stand.x, e), y = mix(inCab.y, stand.y, e) - Math.sin(e * Math.PI) * h * 1.15;
-  let dy = 0, rot = 0, sq = 1 + Math.sin(t * 2.6) * .008;
-  if (out === 1 && !calm.matches) {
-    if (pose === 5) { const j = (t * .9) % 1; dy = j < .55 ? -Math.sin(j / .55 * Math.PI) * h * .3 : 0; if (j >= .55) sq = 1 - Math.sin((j - .55) / .45 * Math.PI) * .05; }
-    else if (pose === 2) rot = Math.sin(t * 7) * .05; else if (pose === 3) rot = Math.sin(t * 4.5) * .045; else if (pose !== 1) rot = Math.sin(t * 3) * .025;
-  }
+function traveller(t, dt, railY, bob) {
+  const { front, s, spot, off, leave, near } = T, L = front - lw, top = railY - 290 * s + bob, floor = top + 200 * s, earth = H - ground * .74, still = calm.matches;
   g.save();
-  if (out < .03) { g.beginPath(); g.rect(L + 79 * s, top + 58 * s, 76 * s, 66 * s); g.clip(); }
-  if (out > .9) { g.fillStyle = 'rgba(25,40,28,.28)'; g.beginPath(); g.ellipse(stand.x, stand.y, w * .3, h * .035, 0, 0, 7); g.fill(); }
-  g.translate(x, y + dy); g.rotate(rot); g.scale(2 - sq, sq); g.drawImage(me, (out < .03 ? 0 : pose) * 300, 0, 300, 480, -w / 2, -h, w, h); g.restore();
-  if (out === 1 && pose === 4) T.lamp = [x + w * .39, y - h * .58];
+  if (u < .02) {                                             // riding: head and shoulders in the cab window
+    man.pose({ still }, t, dt); g.beginPath(); g.rect(L + 79 * s, top + 58 * s, 76 * s, 66 * s); g.clip();
+    man.draw(g, L + (114 + Math.sin(t * 1.3) * 3) * s, top + 64 * s + mh * .97, mh, t, wind); g.restore(); manX = null; return;
+  }
+  const inX = L + 94 * s; let x, y, k = .74, goal;
+  if (u < DIP) { x = mix(L + 114 * s, inX, smooth(u / DOOR)); y = floor; goal = u < DOOR ? { walk: walked += dt * 70, face: -1 } : { crouch: .6, face: -1 };
+    g.beginPath(); g.rect(L + 74 * s, top + 58 * s, (u < DOOR ? 38 : 60) * s, 143 * s); g.clip(); }
+  else if (u < LAND) { const q = (u - DIP) / (LAND - DIP); x = mix(inX, off, q); y = mix(floor, earth, q * q) - Math.sin(q * Math.PI) * mh * .16; k = mix(.74, 1, q); goal = { air: Math.sin(q * Math.PI), up: leave, face: leave ? 1 : -1 }; }
+  else { y = earth; k = 1; const q = clamp((u - STEP) / (trip - STEP), 0, 1); x = mix(off, spot, q);
+    if (manX !== null) walked += Math.min(20, Math.abs(x - manX) / mh * 100);
+    goal = u < STEP ? { crouch: 1 - (u - LAND) / (STEP - LAND) * .6, face: leave ? 1 : -1 } : u < trip || leave ? { walk: walked, run: leave && quick, face: leave ? 1 : -1 } : { act: ACT[near] };
+    manX = x; }
+  goal.still = still; man.pose(goal, t, dt);
+  if (k > .85) { g.fillStyle = `rgba(25,40,28,${.3 * clamp(1 - (earth - y + man.lift * mh / 100) / mh * 1.6, .2, 1)})`; g.beginPath(); g.ellipse(x, earth, mh * .19, mh * .03, 0, 0, 7); g.fill(); }
+  man.draw(g, x, y, mh * k, t, wind); g.restore();
+  if (man.lamp) T.lamp = [man.lamp[0] / dpr, man.lamp[1] / dpr + H - th];
 }
-function drawTrain(t, railY, bob) {
+function drawTrain(t, dt, railY, bob) {
   const { front, s, ws } = T, roll = cam * 1.5 + front, L = front - 560 * s, top = railY - 290 * s + bob;
   let x = L + 4 * s; T.glow = [];
   for (let n = WAGONS.length - 1; n >= 0; n--) {             // the newest wagon sits right behind the engine
     const w = WAGONS[n]; if (w.on <= 0) continue;
-    x -= ease(w.on * 2.2) * (w.w - 4) * ws;
-    const up = (1 - drop((w.on - .15) / .85)) * lw * .95, b = up > 1 ? 0 : Math.sin(t * 8 + n) * .35 + Math.sin(cam * .05 + n) * Math.min(1.4, Math.abs(vel) * .1), y = railY - (w.h - 1) * ws - up + (calm.matches ? 0 : b);
+    x -= smooth(w.on * 2) * (w.w - 4) * ws;
+    const up = (1 - drop((w.on - .15) / .85)) * lw * (small ? .6 : .95), b = up > 1 ? 0 : Math.sin(t * 8 + n) * .35 + Math.sin(cam * .05 + n) * Math.min(1.4, Math.abs(vel) * .1), y = railY - (w.h - 1) * ws - up + (calm.matches ? 0 : b);
     const a = clamp(w.on * 5, 0, 1), tilt = calm.matches || up < 1 ? 0 : Math.sin(t * 3) * .03;
+    g.save();
+    if (up > 1) { const c = stops[w.i].el.querySelector('.sheet').getBoundingClientRect(); g.beginPath(); g.rect(0, 0, W, H); g.rect(c.x, c.y, c.width, c.height); g.clip('evenodd'); }   // comes down behind the card, not over the text
     g.save(); g.globalAlpha = a; g.translate(x + w.w * ws / 2, y + w.h * ws / 2); g.rotate(tilt); g.translate(-w.w * ws / 2, -w.h * ws / 2);
     if (ok(w.img)) { g.drawImage(w.img, 0, 0, w.w * ws, w.h * ws);
-      if (n !== 1) for (const c of w.x) wheel(c * ws, (w.h - 30) * ws, 29 * ws, roll / (29 * ws), 6);
-      else { g.save(); g.beginPath(); g.rect(0, 216 * ws, w.w * ws, 60 * ws); g.clip(); for (const c of w.x) wheel(c * ws, (w.h - 30) * ws, 29 * ws, roll / (29 * ws), 6); g.restore(); } }
+      for (const c of w.x) wheel(c * ws, (w.h - 30) * ws, 29 * ws, (cam * 1.5 + x) / (29 * ws), 6); }
     g.restore();
     if (w.lit && a === 1 && !tilt) T.glow.push([w, x, y]);
     const fly = clamp(w.on - 1, 0, 1);
     if (!calm.matches && w.on < 2) { if (fly) g = bg;         // once released they drift off behind the text
       balloons(x + w.w * ws / 2 + fly * 30, y + w.roof * ws - fly * fly * H * .5, lw / 200, a * (1 - fly * fly), t); g = tg; }
+    g.restore();
   }
-  if (out < .03) traveller(t, railY, bob);                   // riding: his head shows in the cab window
+  if (u < .02) traveller(t, dt, railY, bob);                   // riding: his head shows in the cab window
   if (ok(loco)) { g.drawImage(loco, L, top, 560 * s, 291 * s); if (shine > 0 && ok(loco2)) { g.globalAlpha = ease(shine); g.drawImage(loco2, L, top, 560 * s, 291 * s); g.globalAlpha = 1; } }
   const R = 41 * s, a = roll / R, wy = railY - 41 * s, cx = Math.cos(a) * R * .48, cy = Math.sin(a) * R * .48, X = [156, 275, 393].map(v => L + v * s);
   for (const v of X) wheel(v, wy, R, a, 10);
   for (const [lwid, col] of [[10 * s, '#34201d'], [6 * s, shine > .5 ? '#d8b04a' : '#a79c8e']]) { g.strokeStyle = col; g.lineWidth = lwid; g.lineCap = 'round'; g.beginPath(); g.moveTo(X[0] + cx, wy + cy); g.lineTo(X[2] + cx, wy + cy); g.moveTo(X[1] + cx, wy + cy); g.lineTo(L + 446 * s + cx * .35, wy - 6 * s); g.stroke(); }
-  if (out >= .03) traveller(t, railY, bob);
+  if (u >= .02) traveller(t, dt, railY, bob);
 }
 
-function draw(t) {
+/* The camera flies into the lit attic window, and later back out of the house by the river */
+const plate = document.createElement('canvas'); let plateOf = null;
+const art = s => s.art || (s.art = img(s.id + (small && devicePixelRatio < 2 ? '-s' : '')));
+function backdrop(s, n) {                                    // while zooming, the painting is drawn here: one big scaled layer is too much for some browsers
+  const a = art(s), b = art(stops[n - 1]), h = imgW / 2.357, y = (H - h) / 2; if (!ok(a) || !ok(b)) return false;
+  if (plateOf !== a) { plateOf = a; plate.width = a.naturalWidth; plate.height = a.naturalHeight; const c = plate.getContext('2d'), q = c.createLinearGradient(0, 0, plate.width * .3, 0);
+    c.drawImage(a, 0, 0); q.addColorStop(0, 'transparent'); q.addColorStop(1, '#000'); c.globalCompositeOperation = 'destination-in'; c.fillStyle = q; c.fillRect(0, 0, plate.width, plate.height); }
+  bg.drawImage(b, (n - 1) * step - cam, y, imgW, h); bg.drawImage(plate, n * step - cam, y, imgW, h); return true;
+}
+function fly() {
+  const s = stops[pos > 7.5 ? LAST : HOME], z = calm.matches ? 0 : zoom * clamp(2 - Math.abs(pos - Math.round(pos > 7.5 ? LAST : HOME)) * 4, 0, 1), n = stops.indexOf(s);
+  const x = n * step - cam + s.win[0] * imgW, y = H / 2 + (s.win[1] - .5) * imgW / 2.357;
+  const k = Math.exp(z * 2.5), dx = (W / 2 - x) * z, dy = (H / 2 - y) * z;
+  cv.style.transformOrigin = `${x}px ${y}px`; cv.style.transform = z > .001 ? `translate(${dx}px,${dy}px) scale(${k})` : '';
+  bg.setTransform(dpr, 0, 0, dpr, 0, 0); bg.clearRect(0, 0, W, H); if (pos > 6) { art(stops[6]); art(stops[HOME]); art(stops[LAST]); }
+  if (z > .001 && dim < 1) { bg.translate(x + dx, y + dy); bg.scale(k, k); bg.translate(-x, -y); backdrop(s, n); }
+  veil.style.opacity = dim; farewell.style.opacity = smooth((scrollY - stops[LAST].at + H * .27) / (H * .24));   // appears once it is clear of the train
+  toot.style.visibility = zoom > .02 ? 'hidden' : '';
+}
+function draw(t, dt) {
+  fly();
   const i = Math.min(Math.floor(pos), stops.length - 2), k = pos - i, A = stops[i], B = stops[i + 1];
   stops.forEach((s, n) => {
     const x = n * step - cam, seen = x < W && x + imgW > 0;
@@ -176,8 +210,8 @@ function draw(t) {
     s.div.style.visibility = seen ? 'visible' : 'hidden';
     if (seen) s.div.style.transform = `translate3d(${x}px,0,0)`;
   });
-  bg.clearRect(0, 0, W, H); fg.clearRect(0, 0, W, H); g = fg;
-  if (document.documentElement.classList.contains('indoors')) return;
+  fg.clearRect(0, 0, W, H); g = fg;
+  if (dim === 1) return;
   const railY = H - ground, bob = calm.matches ? 0 : Math.sin(t * 9) * .4 + Math.sin(cam * .06) * Math.min(1.6, Math.abs(vel) * .12);
   toot.style.transform = `translateX(${T.front - 560 * T.s}px)`;
   const ss = small ? .36 : .5, sw = 3000 * ss;
@@ -190,7 +224,7 @@ function draw(t) {
   const c = A.tint.map((v, n) => mix(v, B.tint[n], k)), dark = mix(A.dark, B.dark, k);
   g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${c[3]})`; g.fillRect(0, 0, W, H);
   g.globalCompositeOperation = 'source-over';
-  g = tg; tg.clearRect(0, H - th, W, th); drawTrain(t, railY, bob);
+  g = tg; tg.clearRect(0, H - th, W, th); drawTrain(t, dt, railY, bob);
   g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${c[3] * mix(1, .5, dark)})`; g.fillRect(0, H - th, W, th); g.globalCompositeOperation = 'source-over';
   g = fg;
   if (dark > .05) {                                          // headlamp beam, behind the train and the traveller
@@ -204,7 +238,7 @@ function draw(t) {
     g.globalAlpha = dark;
     for (const [w, x, y] of T.glow) if (ok(w.lit)) { g.drawImage(w.lit, x, y, w.w * ws, w.h * ws); if (w.i === 6) halo(x + w.w * ws / 2, y + 60 * ws, 190 * ws, .4); if (w.i === 2) halo(x + w.w * ws * .55, y + 90 * ws, 150 * ws, .25); }
     for (const [w, x, y] of T.glow) if (w.i === 5) for (let n = 0; n < 10; n++) if (calm.matches || Math.sin(t * (3 + n % 4) + n * 2.1) > -.2) { g.fillStyle = n % 3 ? '#8dff9a' : '#ffc95e'; g.fillRect(x + (n % 2 ? 161 : 217) * ws, y + (52 + n * 11.5) * ws, 3.4 * ws + .5, 3.4 * ws + .5); }
-    if (T.lamp && out === 1 && pose === 4) halo(T.lamp[0], T.lamp[1], mh * .8, .75);
+    if (T.lamp) halo(T.lamp[0], T.lamp[1], mh * .8, .75);
     g.globalAlpha = 1;
     halo(front - 29 * s, railY - 106 * s + bob, 34 * s + 8, .8 * dark);
   }
@@ -223,23 +257,28 @@ function puff(n = 1) { if (!T) return; const x = T.front - 101 * T.s, y = H - gr
   for (let i = 0; i < n; i++) puffs.push({ x: x - i * 8, y: y - i * 11, r: (11 + Math.random() * 8) * clamp(lw / 240, .6, 1.1), age: 0, life: 2 + Math.random() }); }
 function frame(ms) {
   raf = 0; const t = ms / 1000, dt = Math.min(.05, t - last || .016); last = t;
-  const raw = where(scrollY);
-  if (calm.matches) pos = Math.round(raw); else pos = pos === null ? raw : mix(pos, raw, 1 - Math.exp(-dt * 7));
+  const y = scrollY, raw = where(y);
+  zoom = y < zin.mid ? smooth((y - zin[0]) / (zin[1] - zin[0])) : 1 - smooth((y - zout[0]) / (zout[1] - zout[0]));
+  dim = smooth((zoom - .55) / .43);
+  const snap = pos === null || calm.matches || (dim === 1 && pos !== raw);
+  if (snap) { pos = aim = calm.matches ? Math.round(raw) : raw; pv = 0; }
+  else if (u > 0) { aim = pos; pv = 0; }                     // nobody drives off before he is back on board
+  else for (let n = Math.ceil(dt / .008), h = dt / n; n--;) { aim += (raw - aim) * (1 - Math.exp(-h * 7)); pv += ((aim - pos) * 64 - pv * 16) * h; pos += pv * h; }
+  if (!snap && Math.abs(raw - pos) < .0004 && Math.abs(pv) < .002) { pos = raw; pv = 0; }
+  pos = clamp(pos, 0, LAST);
   const i = Math.min(Math.floor(pos), stops.length - 2), old = cam;
   cam = mix(stops[i].cam, stops[i + 1].cam, pos - i); vel = cam - old; wind = mix(wind, clamp(-vel / 14, -1.4, 1.4), .08);
   if (!calm.matches && t > nextPuff) { puff(); nextPuff = t + (Math.abs(vel) > 1 ? .2 : 1.5); }
   for (const p of puffs) { p.age += dt; p.y -= 24 * dt; p.x -= 14 * dt + vel * .8; }
   puffs = puffs.filter(p => p.age < p.life);
-  story(dt, t); draw(t);
-  if (!document.hidden && !calm.matches && !document.documentElement.classList.contains('indoors')) wake();
+  story(dt, snap, raw); draw(t, dt);
+  if (!document.hidden && !calm.matches && dim < 1) wake();
 }
 function wake() { if (!raf) raf = requestAnimationFrame(frame); }
 
 /* Route map in the header */
-const links = $$('.line a'), room = $('#workshop');
+const links = $$('.line a');
 function route() {
-  const r = room.getBoundingClientRect();
-  document.documentElement.classList.toggle('indoors', r.top < H * .25 && r.bottom > H * .85);
   const y = scrollY; let i = -1; while (i < navPts.length - 1 && y >= navPts[i + 1] - H * .35) i++;
   links.forEach((a, n) => { a.classList.toggle('done', n <= i); n === i ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); });
   let j = 0; while (j < navPts.length - 2 && y >= navPts[j + 1]) j++;

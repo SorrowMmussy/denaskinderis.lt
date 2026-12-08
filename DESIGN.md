@@ -5,3 +5,9 @@
 - Type: Klee One (headings), Funnel Sans (library TY-01). Rules: UX-01, UX-02, UX-04.
 - Reduced motion: scenes switch, nothing drifts. `cv.html` is the plain version and prints to one A4 page.
 - Privacy: no phone, email, addresses, client name or client OS versions on the site.
+
+## Traveller and train rules (2026-12-08)
+- `walker.js` is a jointed puppet. Arms are angles with limits: shoulders swing through the front, elbows fold forward only, knees backward only. Hands stay out of the head and the head is drawn last.
+- He climbs out when the train is parked. The train never moves until he is back in the cab.
+- Home to workshop: the camera flies through the attic window (zoom drawn on the sky canvas, `#veil` covers the switch), then back out to the night scene.
+- Public numbers (owner, 2026-12-08): 4,000+ servers, 50+ teams (up to 15 at once), 10 years in the industry, last 5 senior. Say "UK", not the city.
