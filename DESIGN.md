@@ -13,6 +13,6 @@
 - Public numbers (owner, 2026-12-08): 4,000+ servers, 50+ teams (up to 15 at once), 10 years in the industry, last 5 senior. Say "UK", not the city.
 - No scarf: nothing may cover the face. The train rides while cards change; the wagon comes down as it rolls in and lands about half a second after the card settles.
 - Workshop: auto-playing window (9 s each), pills show progress, pause button, picking one stops the tour. No autoplay with reduced motion.
-- Ending pitches Director of Engineering / VP, people first. AI art credit lives in the README, not on the page.
+- Ending sells the skill set (strategy, people, technology, numbers) and names no job titles. AI art credit lives in the README, not on the page.
 - Every deploy that changes css/js/images: bump `?v=` on the three files in `docs/index.html` (images follow it), or browsers keep old copies for 10 minutes.
 - No "Joins the train" lines on the cards; the wagon arriving says it.
