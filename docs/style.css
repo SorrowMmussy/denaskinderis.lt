@@ -62,7 +62,7 @@ main{position:relative}
 .steps li:before{content:"";position:absolute;left:0;top:.52em;width:9px;height:9px;border-radius:50%;background:var(--mustard)}
 .study{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--soft);font-size:1rem}
 
-.added{margin-top:16px;padding:10px 14px;background:#ebe1c8;border-radius:6px;font-size:1rem}
+
 .room{position:relative;z-index:8;background:var(--night);color:#eee8d6;padding:calc(var(--bar) + 48px) 0 90px}
 .roomhead,.tools{width:min(1180px,100% - 40px);margin-inline:auto}
 .roomhead h2,.tools h2{font-size:clamp(2rem,4vw,3.1rem)}
@@ -110,6 +110,6 @@ main{position:relative}
  .js .pan{transform:scale(1.3)}.dots button:before{inset:16px}.pills{gap:8px}.pills button{padding:8px 15px}
  .cols{grid-template-columns:1fr}.notes{min-height:285px}.roomhead p{margin-bottom:18px}
 }
-@media(max-height:760px){.end .title h2{font-size:clamp(2.2rem,4.4vw,3.2rem)}.end .role{font-size:1.1rem;margin-top:12px}.roomhead h2{font-size:1.9rem}.roomhead p{margin:4px 0 14px;font-size:1rem;max-width:none}.sheet{padding:18px 24px;font-size:1rem;line-height:1.45}.sheet h2{font-size:1.6rem;margin:0 0 6px}.who{margin-bottom:8px}.steps{gap:6px}.study{margin-top:10px;padding-top:8px;font-size:.9375rem}.added{margin-top:10px;padding:7px 12px;font-size:.9375rem}.facts{display:none}.hero{padding-top:calc(var(--bar) + 26px)}.title h1,.title h2{font-size:clamp(2.6rem,6vw,4.6rem)}.go{margin-top:20px}}
+@media(max-height:760px){.end .title h2{font-size:clamp(2.2rem,4.4vw,3.2rem)}.end .role{font-size:1.1rem;margin-top:12px}.roomhead h2{font-size:1.9rem}.roomhead p{margin:4px 0 14px;font-size:1rem;max-width:none}.sheet{padding:18px 24px;font-size:1rem;line-height:1.45}.sheet h2{font-size:1.6rem;margin:0 0 6px}.who{margin-bottom:8px}.steps{gap:6px}.study{margin-top:10px;padding-top:8px;font-size:.9375rem}.facts{display:none}.hero{padding-top:calc(var(--bar) + 26px)}.title h1,.title h2{font-size:clamp(2.6rem,6vw,4.6rem)}.go{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lamp,.led,.zz i,.notes article,.dots button:after{animation:none!important}.js .pan{transform:none;transition:none}.btn{transition:none}}
 @media print{#veil,#world,#stage,#toot,.bar,.pic,.pills{display:none}.sheet,.title{opacity:1!important;transform:none!important}.stop{min-height:0!important;margin:0!important;padding:12px!important}.room,.end .title{background:none;color:#000}}

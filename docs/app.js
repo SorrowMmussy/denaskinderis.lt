@@ -1,4 +1,5 @@
 (() => {
+const V = document.currentScript.src.split('?')[1] || '';      // same version for the pictures, so an update never mixes old and new
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
@@ -18,7 +19,7 @@ const LOOK = {
 const world = $('#world'), cv = $('#stage'), fg = cv.getContext('2d'), sky = $('#sky'), bg = sky.getContext('2d'), toot = $('#toot'), marker = $('#marker'), veil = $('#veil'), farewell = $('#next .title'), room = $('#workshop'), HOME = 7, LAST = 8;
 const stops = $$('.stop').map(el => ({ el, card: el.querySelector('.sheet'), id: el.dataset.scene, ...LOOK[el.dataset.scene] }));
 for (const s of stops) { s.div = document.createElement('div'); world.append(s.div); }
-const img = n => { const i = new Image(); i.onload = wake; i.src = `img/${n}.webp`; return i; };
+const img = n => { const i = new Image(); i.onload = wake; i.src = `img/${n}.webp?${V}`; return i; };
 const strip = img('strip'), loco = img('loco'), loco2 = img('loco2');
 const man = new Walker([img('head'), img('head2')]);
 /* One wagon per stop. x = wheel centres in the sprite, roof = where the balloon strings tie on */
@@ -66,7 +67,7 @@ function where(y) {
   return i + smooth(((y - stops[i].at) / (stops[i + 1].at - stops[i].at) - .27) / .42);
 }
 let pos = null, aim = 0, pv = 0, cam = 0, vel = 0, puffs = [], wind = 0, zoom = 0, dim = 0;
-const load = s => { if (!s.on) { s.on = 1; s.div.style.backgroundImage = `url(img/${s.id}${small && devicePixelRatio < 2 ? '-s' : ''}.webp)`; } };
+const load = s => { if (!s.on) { s.on = 1; s.div.style.backgroundImage = `url(img/${s.id}${small && devicePixelRatio < 2 ? '-s' : ''}.webp?${V})`; } };
 
 /* Things in the air. Kept few: one slow drift reads as weather, many read as confetti. */
 const bits = Array.from({ length: 26 }, () => ({ x: Math.random(), y: Math.random(), p: Math.random() * 6.3, s: .5 + Math.random() }));

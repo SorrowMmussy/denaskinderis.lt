@@ -14,3 +14,5 @@
 - No scarf: nothing may cover the face. The train rides while cards change; the wagon comes down as it rolls in and lands about half a second after the card settles.
 - Workshop: auto-playing window (9 s each), pills show progress, pause button, picking one stops the tour. No autoplay with reduced motion.
 - Ending pitches Director of Engineering / VP, people first. AI art credit lives in the README, not on the page.
+- Every deploy that changes css/js/images: bump `?v=` on the three files in `docs/index.html` (images follow it), or browsers keep old copies for 10 minutes.
+- No "Joins the train" lines on the cards; the wagon arriving says it.
