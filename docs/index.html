@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Denas Kinderis, technical program manager</title>
+<meta name="description" content="A train ride through the career of Denas Kinderis: technical program manager for platform reliability, former .NET engineer, and keeper of a busy home lab.">
+<meta property="og:title" content="Denas Kinderis, technical program manager">
+<meta property="og:description" content="Take the train from a support desk in Peterborough to 4,300 servers and a home lab in Kaunas.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://denaskinderis.lt/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f0df">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/klee-one-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="cv.html">Skip the ride, read the one-page CV</a>
+
+<div id="world" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="stage" aria-hidden="true"></canvas>
+<button id="toot" type="button" aria-label="Sound the train horn"></button>
+
+<header class="bar">
+  <a class="me" href="#start">Denas Kinderis</a>
+  <nav class="line" aria-label="Stops on the journey">
+    <span class="rail" aria-hidden="true"><i id="marker"></i></span>
+    <ol>
+      <li><a href="#peterborough"><b>2012</b><span>Peterborough</span></a></li>
+      <li><a href="#kaunas"><b>2014</b><span>Kaunas</span></a></li>
+      <li><a href="#pvcase"><b>2019</b><span>PVcase</span></a></li>
+      <li><a href="#adroiti"><b>2021</b><span>Adroiti</span></a></li>
+      <li><a href="#dkit"><b>2026</b><span>DK IT Solutions</span></a></li>
+      <li><a href="#proga"><b>2026</b><span>Proga.lt</span></a></li>
+      <li><a href="#workshop"><b>Nights</b><span>Workshop</span></a></li>
+      <li><a href="#next"><b>Next</b><span>Say hello</span></a></li>
+    </ol>
+  </nav>
+  <a class="btn small" href="cv.html">One-page CV</a>
+</header>
+
+<main>
+<section class="stop hero" id="start" data-scene="hero">
+  <div class="title">
+    <h1>Denas Kinderis</h1>
+    <p class="role">Technical program manager for platform reliability and infrastructure. Once a .NET engineer, still a tinkerer.</p>
+    <dl class="facts">
+      <div><dt>virtual machines in the migration I run</dt><dd>4,300+</dd></div>
+      <div><dt>Ops and Engineering teams worked with</dt><dd>15</dd></div>
+      <div><dt>data centres</dt><dd>7</dd></div>
+    </dl>
+    <p class="go"><a class="btn" href="#peterborough">Start the journey</a><a class="btn ghost" href="cv.html">One-page CV</a></p>
+  </div>
+</section>
+
+<section class="stop" id="peterborough" data-scene="fens">
+  <article class="sheet">
+    <p class="when">2012 to 2013</p>
+    <h2>First stop, a support desk in England</h2>
+    <p class="who">IT Customer Support Specialist, BGL Group, Peterborough</p>
+    <p>I kept a client-facing database system running and sorted out the complaints and technical problems that came with it.</p>
+  </article>
+</section>
+
+<section class="stop right" id="kaunas" data-scene="kaunas">
+  <article class="sheet">
+    <p class="when">2014 to 2019</p>
+    <h2>Home to Kaunas</h2>
+    <ul class="steps">
+      <li><b>UAB Lintel, 2014 to 2015.</b> Business client consultant.</li>
+      <li><b>Lithuanian Armed Forces, 2015 to 2016.</b> Volunteer service as a marksman. Finished with an honours diploma.</li>
+      <li><b>Tele2, 2016 to 2019.</b> Client business manager. Looked after business clients, spotted fraud and blocked stolen phones.</li>
+    </ul>
+    <p class="study">Studying alongside work: BSc in Informatics at Vytautas Magnus University, 2016 to 2021.</p>
+  </article>
+</section>
+
+<section class="stop" id="pvcase" data-scene="solar">
+  <article class="sheet">
+    <p class="when">2019 to 2021</p>
+    <h2>Writing code for solar parks</h2>
+    <p class="who">.NET Software Engineer and Scrum Master, PVcase</p>
+    <ul class="steps">
+      <li>Built product features in C#, WPF and AutoCAD.</li>
+      <li>Moved the company from Kanban to Scrum in three months.</li>
+      <li>Helped a startup product grow past <b>€2M in revenue</b>.</li>
+    </ul>
+    <p class="study">Professional Scrum Master II training, Edinburgh, 2020.</p>
+  </article>
+</section>
+
+<section class="stop right" id="adroiti" data-scene="viaduct">
+  <article class="sheet">
+    <p class="when">2021 to 2026</p>
+    <h2>Keeping the release train on time</h2>
+    <p class="who">Platform Reliability Lead, Program Manager and Release Train Engineer, Adroiti Technologies</p>
+    <ul class="steps">
+      <li>Ran programs across <b>6 Ops and 9 Engineering teams</b>.</li>
+      <li>Led a company-wide Linux overhaul and helped move on-prem systems to the cloud.</li>
+      <li>Brought in end-to-end monitoring and alerting, and rolled out CrowdStrike with the security teams.</li>
+    </ul>
+    <p class="study">MSc in Applied Informatics, 2023. PMI Agile Certified Practitioner, 2021. SAFe Release Train Engineer, held until 2025.</p>
+  </article>
+</section>
+
+<section class="stop" id="dkit" data-scene="lights">
+  <article class="sheet">
+    <p class="when">April 2026 to now</p>
+    <h2>Keeping the lights on, at scale</h2>
+    <p class="who">Founder and contract program lead, MB DK IT Solutions</p>
+    <ul class="steps">
+      <li>Run a global company's move to modern Linux: <b>4,300+ virtual machines, 250+ application roles, 7 data centres</b>.</li>
+      <li>Drive the Puppet 8 upgrade alongside it.</li>
+      <li>Step into projects that are on fire and get them moving again.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="stop" id="proga" data-scene="garden">
+  <article class="sheet">
+    <p class="when">May 2026 to now</p>
+    <h2>Building something to celebrate</h2>
+    <p class="who">Co-founder, <a href="https://www.proga.lt">Proga.lt</a></p>
+    <p>An app for planning weddings and celebrations, with venues, vendors, guest lists and budgets in one place. I work on product, strategy and growth with a small founding team.</p>
+  </article>
+</section>
+
+<section class="room" id="workshop">
+  <div class="roomhead">
+    <h2>After hours, the workshop</h2>
+    <p>Plans are better when you know how the machines work. So I run my own. Pick something in the room.</p>
+  </div>
+  <div class="desk">
+  <div class="scene">
+    <div class="pic">
+      <img src="img/workshop.webp" srcset="img/workshop-s.webp 1500w, img/workshop.webp 2400w" sizes="100vw" width="2400" height="1340" loading="lazy" alt="Painting of an attic workshop at night with a storage server, network switches, two monitors, a small computer and a sleeping cat.">
+      <i class="lamp" aria-hidden="true"></i><i class="led a" aria-hidden="true"></i><i class="led b" aria-hidden="true"></i><i class="led c" aria-hidden="true"></i>
+      <span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
+    </div>
+    <div class="spots" role="group" aria-label="Things in the workshop">
+      <button type="button" data-k="nas" style="--x:13.5%;--y:54%" aria-pressed="true">Home server</button>
+      <button type="button" data-k="net" style="--x:15%;--y:77.5%" aria-pressed="false">Network</button>
+      <button type="button" data-k="hub" style="--x:46%;--y:54%" aria-pressed="false">Home Hub</button>
+      <button type="button" data-k="ops" style="--x:67.5%;--y:40%" aria-pressed="false">Operations</button>
+      <button type="button" data-k="ai" style="--x:85.5%;--y:57%" aria-pressed="false">AI agents</button>
+    </div>
+  </div>
+  <div class="notes" aria-live="polite">
+    <article id="n-nas"><h3>Home server</h3><p>A Synology NAS with mirrored disks and more than 20 Docker containers. It hosts my own Git server with CI, PostgreSQL, MinIO storage, photos and films.</p><p class="kit">Synology, Docker Compose, Forgejo, PostgreSQL, MinIO, Jellyfin, PhotoPrism</p></article>
+    <article id="n-net"><h3>Network</h3><p>My machines talk over a private encrypted network, so I can reach the lab from anywhere without opening it to the internet.</p><p class="kit">Tailscale, Caddy, SSH</p></article>
+    <article id="n-hub"><h3>Home Hub</h3><p>My own web app for running a household: budget, tasks, invoices, workouts, meal plans and gifts. Each part is a plug-in module with its own repo and tests.</p><p class="kit">TypeScript, React, Python, SQLite, Playwright</p></article>
+    <article id="n-ops"><h3>Operations</h3><p>The same habits as at work, in miniature: hourly health checks, a status board, nightly clean-up, backups, a change log with a rollback for every change, and an alert on my phone only when something breaks.</p><p class="kit">Uptime Kuma, systemd timers, Bash, Telegram alerts</p></article>
+    <article id="n-ai"><h3>AI agents</h3><p>A Linux machine where AI coding agents work around the clock. I set the direction, they write most of the code, and nothing ships until the tests pass. This site was built that way too.</p><p class="kit">Ubuntu, Claude Code, Git worktrees, automated test gates</p></article>
+  </div>
+  </div>
+  <div class="tools">
+    <h2>What I work with</h2>
+    <div class="cols">
+      <div><h3>Running programs</h3><p>Roadmaps and quarterly planning, risks and dependencies, release trains, stakeholder reporting, incident management, Scrum, Kanban, Lean</p></div>
+      <div><h3>Infrastructure</h3><p>Linux (RHEL), Puppet, AWS, Docker, Kafka, RabbitMQ, Redis, Cassandra, ELK, CrowdStrike, monitoring and alerting</p></div>
+      <div><h3>Code</h3><p>C# and .NET, WPF and AutoCAD professionally. C++ and Java from university. TypeScript and Python at home, together with AI agents</p></div>
+      <div><h3>Languages</h3><p>Lithuanian (native), English (fluent), Russian (good)</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="stop hero end" id="next" data-scene="night">
+  <div class="title">
+    <h2>Where to next?</h2>
+    <p class="role">If you have a big migration, a platform that needs to stay up, or a project that has left the rails, I'd like to hear about it.</p>
+    <p class="go"><a class="btn" href="https://www.linkedin.com/in/denas-kinderis">Message me on LinkedIn</a><a class="btn ghost" href="https://github.com/SorrowMmussy">GitHub</a><a class="btn ghost" href="#start">Ride again</a></p>
+    <p class="credit">Paintings made with an AI image model, animated in code.</p>
+  </div>
+</section>
+</main>
+</body>
+</html>
