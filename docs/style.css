@@ -37,7 +37,7 @@ html:not(.js) #world{background:url(img/hero.webp) center/cover}html:not(.js) #t
 .btn.small{min-height:44px;padding:6px 14px;font-size:.9375rem;white-space:nowrap}
 
 main{position:relative;z-index:2}
-.stop{min-height:165vh;display:flex;align-items:center;padding:calc(var(--bar) + 24px) clamp(16px,7vw,120px) calc(var(--ground) + 40px)}
+.stop{min-height:165vh;display:flex;align-items:center;padding:calc(var(--bar) + 24px) clamp(16px,7vw,120px) calc(var(--ground) + 150px)}
 .stop.right{justify-content:flex-end}
 .hero{min-height:100vh;min-height:100svh;align-items:flex-start;padding-top:calc(var(--bar) + clamp(28px,8vh,90px))}
 #start{margin-bottom:45vh}
@@ -61,6 +61,7 @@ main{position:relative;z-index:2}
 .steps li:before{content:"";position:absolute;left:0;top:.52em;width:9px;height:9px;border-radius:50%;background:var(--mustard)}
 .study{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--soft);font-size:1rem}
 
+.added{margin-top:16px;padding:10px 14px;background:#ebe1c8;border-radius:6px;font-size:1rem}.fresh{margin-top:12px}
 .room{position:relative;z-index:7;background:var(--night);color:#eee8d6;padding:calc(var(--bar) + 48px) 0 90px}
 .roomhead,.notes,.tools{width:min(1180px,100% - 40px);margin-inline:auto}
 .roomhead h2,.tools h2{font-size:clamp(2rem,4vw,3.1rem)}
@@ -96,6 +97,6 @@ main{position:relative;z-index:2}
  .spots{display:flex;flex-wrap:wrap;gap:10px;padding:18px 20px 0}.spots button{position:static;transform:none}
  .cols{grid-template-columns:1fr}.notes{min-height:290px}
 }
-@media(max-height:760px){.facts{display:none}.hero{padding-top:calc(var(--bar) + 26px)}.title h1,.title h2{font-size:clamp(2.6rem,6vw,4.6rem)}.go{margin-top:20px}}
+@media(max-height:760px){.sheet{padding:18px 24px;font-size:1rem;line-height:1.45}.sheet h2{font-size:1.6rem;margin:0 0 6px}.who{margin-bottom:8px}.steps{gap:6px}.study{margin-top:10px;padding-top:8px;font-size:.9375rem}.added{margin-top:10px;padding:7px 12px;font-size:.9375rem}.facts{display:none}.hero{padding-top:calc(var(--bar) + 26px)}.title h1,.title h2{font-size:clamp(2.6rem,6vw,4.6rem)}.go{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lamp,.led,.zz i{animation:none}#stage,.btn{transition:none}}
 @media print{#world,#stage,#toot,.bar,.pic,.spots{display:none}.stop{min-height:0!important;padding:12px}.room,.end .title{background:none;color:#000}}
