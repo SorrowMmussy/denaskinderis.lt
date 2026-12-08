@@ -179,7 +179,11 @@ spots.forEach(b => b.addEventListener('click', () => pick(b.dataset.k))); pick('
 
 addEventListener('scroll', route, { passive: true });
 addEventListener('resize', () => { layout(); route(); });
-addEventListener('load', () => { layout(); route(); if (location.hash) { const a = links.find(l => l.hash === location.hash); if (a) scrollTo({ top: go(a), behavior: 'instant' }); } });
+/* Direct links (#adroiti): the browser makes its own jump too, so settle on ours unless the visitor has moved */
+let moved = false;
+for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(e, () => moved = true, { passive: true, once: true });
+const settle = () => { const a = links.find(l => l.hash === location.hash); layout(); if (a && !moved) scrollTo({ top: go(a), behavior: 'instant' }); route(); };
+addEventListener('load', () => { for (const ms of [0, 250, 800, 1500]) setTimeout(settle, ms); });
 document.addEventListener('visibilitychange', wake); calm.addEventListener('change', wake);
 new ResizeObserver(() => { layout(); route(); }).observe($('main'));
 layout(); route();
