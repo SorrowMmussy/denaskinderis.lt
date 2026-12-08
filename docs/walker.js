@@ -1,7 +1,7 @@
 /* The traveller: a jointed puppet, 100 units tall, feet at 0,0, facing right. Every joint chases its target on
    its own spring, so moves overlap and follow through instead of switching from pose to pose. */
 (() => {
-const INK = '#34201d', HOOD = '#63605d', HOOD2 = '#4b4947', LEG = '#333b41', LEG2 = '#262d32', BOOT = '#8c5a35', SKIN = '#f3bd9d', MUST = '#d9a441';
+const INK = '#34201d', HOOD = '#63605d', HOOD2 = '#4b4947', LEG = '#333b41', LEG2 = '#262d32', BOOT = '#8c5a35', SKIN = '#f3bd9d';
 const mix = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), sin = Math.sin, PI = Math.PI;
 /* Joints. Arms are angles, like real ones: r = how far the upper arm is raised (0 hanging, PI/2 forward, PI up, always
    through the front), f = how far the elbow is folded (0 straight, only ever forward). h.. near arm, f.. far arm.
@@ -78,22 +78,21 @@ class Walker {
     const j = this.j, u = size / 100, f = Math.sign(this.face || 1) * Math.max(.18, Math.abs(this.face)); this.lamp = null;
     g.save(); g.translate(x, y - this.lift * u); g.scale(u * f, u);
     const hip = -j.hip, sh = 27, sx = sin(j.lean) * sh, sy = hip - Math.cos(j.lean) * sh;
-    const tilt = j.lean * .4 + j.head; this.hx0 = sin(j.lean) * 28 + sin(tilt) * 14; this.hy0 = hip - Math.cos(j.lean) * 28 - Math.cos(tilt) * 14;   // middle of the head
+    const tilt = j.lean * .4 + j.head; this.hx0 = sin(j.lean) * 28 + sin(tilt) * 16; this.hy0 = hip - Math.cos(j.lean) * 28 - Math.cos(tilt) * 16;   // middle of the head
     const far = this.arm(g, j.fr, j.ff, HOOD2, sx - 4, sy + 2.5, false); if (this.item === 'toolbox') this.prop(g, far[0], far[1], t);
     this.leg(g, j.bx, j.by, LEG2, -3, hip); this.leg(g, j.ax, j.ay, LEG, 3, hip);
     g.save(); g.translate(0, hip); g.rotate(j.lean);
     this.shape(g, '#6b452f', () => g.roundRect(-17, -27, 11, 21, 4.5), 1);
     this.shape(g, HOOD, () => { g.moveTo(-9, 4); g.quadraticCurveTo(-11.5, -12, -8.5, -26); g.quadraticCurveTo(0, -32, 8.5, -26); g.quadraticCurveTo(11.5, -12, 9.5, 4); g.quadraticCurveTo(0, 6.5, -9, 4); });
     g.strokeStyle = INK; g.lineWidth = .9; g.beginPath(); g.moveTo(-9.6, .6); g.quadraticCurveTo(0, 3, 9.8, .6); g.moveTo(2, -7); g.lineTo(6.5, -3.4); g.stroke(); g.strokeStyle = '#6b452f'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(-5, -27); g.quadraticCurveTo(-2.6, -15, -7.8, -6); g.stroke();
-    const w = clamp(-(this.v.hip || 0) * .05 + (this.v.lean || 0) * 3 - wind * 6 + sin(t * 2.3) * 1.2, -10, 10);        // scarf tail trails behind
-    this.shape(g, MUST, () => { g.moveTo(1, -27); g.quadraticCurveTo(1 + w * .3, -19, w * .8 + 1, -10); g.lineTo(w * .8 + 7, -11); g.quadraticCurveTo(7 + w * .3, -19, 7, -27); });
+    this.shape(g, HOOD2, () => { g.moveTo(-11, -24); g.quadraticCurveTo(-13, -31, -6, -32); g.lineTo(6, -32); g.quadraticCurveTo(13, -31, 11, -24); g.quadraticCurveTo(0, -18, -11, -24); });   // hood lying round the neck
+    g.strokeStyle = '#d8d3c6'; g.lineWidth = 1; g.beginPath(); g.moveTo(1, -21); g.lineTo(.5, -14); g.moveTo(6, -22); g.lineTo(6.5, -15); g.stroke();
     g.restore();
     const near = this.arm(g, j.hr, j.hf, HOOD, sx + 4, sy + 3, true); if (!/toolbox|headset/.test(this.item)) this.prop(g, near[0], near[1], t);
     g.save(); g.translate(0, hip); g.rotate(j.lean);                   // the head comes last, so no arm ever covers the face
     g.translate(0, -28); g.rotate(j.head - j.lean * .6); const h = this.heads[this.happy ? 1 : 0];
-    if (h && h.complete && h.naturalWidth) { g.save(); if (this.happy) g.scale(-1, 1); g.drawImage(h, -14.6, -28.5, 29.2, 32); g.restore(); }   // the laughing head was painted facing left
-    if (this.item === 'headset') { g.lineCap = 'round'; for (const [w, c] of [[4, INK], [2, '#e8e2d2']]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.arc(-1, -15, 13.8, PI * .98, PI * 1.62); g.stroke(); } g.strokeStyle = INK; g.lineWidth = 1.5; g.beginPath(); g.moveTo(-11, -9); g.quadraticCurveTo(-5, -1, 5, -4); g.stroke(); this.shape(g, '#b93b31', () => g.roundRect(-15, -16, 6.5, 10, 3), 1); this.shape(g, INK, () => g.arc(6, -4.2, 1.5, 0, 7)); }
-    g.rotate(-j.head * .6); this.shape(g, MUST, () => g.roundRect(-9.4, -3.4, 18.8, 7.4, 3.7), 1); g.strokeStyle = '#a87a2a'; g.lineWidth = .9; g.beginPath(); g.moveTo(-6, 1); g.quadraticCurveTo(0, 2.6, 6, .4); g.stroke();
+    if (h && h.complete && h.naturalWidth) { g.save(); if (this.happy) g.scale(-1, 1); g.drawImage(h, -14.6, -33.6, 29.2, 35.3); g.restore(); }   // the laughing head was painted facing left
+    if (this.item === 'headset') { g.lineCap = 'round'; for (const [w, c] of [[4, INK], [2, '#e8e2d2']]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.ellipse(-.6, -15, 13.2, 18.2, 0, PI * .98, PI * 1.56); g.stroke(); } g.strokeStyle = INK; g.lineWidth = 1.5; g.beginPath(); g.moveTo(-11, -9); g.quadraticCurveTo(-7, 0, 1, -2); g.stroke(); this.shape(g, '#b93b31', () => g.roundRect(-15, -16, 6.5, 10, 3), 1); this.shape(g, INK, () => g.arc(2, -2, 1.5, 0, 7)); }
     g.restore();
     g.restore();
   }

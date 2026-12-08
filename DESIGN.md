@@ -11,3 +11,6 @@
 - He climbs out when the train is parked. The train never moves until he is back in the cab.
 - Home to workshop: the camera flies through the attic window (zoom drawn on the sky canvas, `#veil` covers the switch), then back out to the night scene.
 - Public numbers (owner, 2026-12-08): 4,000+ servers, 50+ teams (up to 15 at once), 10 years in the industry, last 5 senior. Say "UK", not the city.
+- No scarf: nothing may cover the face. The train rides while cards change; the wagon comes down as it rolls in and lands about half a second after the card settles.
+- Workshop: auto-playing window (9 s each), pills show progress, pause button, picking one stops the tour. No autoplay with reduced motion.
+- Ending pitches Director of Engineering / VP, people first. AI art credit lives in the README, not on the page.

@@ -148,29 +148,37 @@
 <section class="room" id="workshop">
   <div class="roomhead">
     <h2>After hours, the workshop</h2>
-    <p>Plans are better when you know how the machines work. So I run my own. Pick something in the room.</p>
+    <p>Plans are better when you know how the machines work. So I run my own. Take the tour, or pick something yourself.</p>
   </div>
   <div class="desk">
-  <div class="scene">
-    <div class="pic">
+  <div class="window">
+    <div class="pic"><div class="pan">
       <img src="img/workshop.webp" srcset="img/workshop-s.webp 1500w, img/workshop.webp 2400w" sizes="100vw" width="2400" height="1340" loading="lazy" alt="Painting of an attic workshop at night with a storage server, network switches, two monitors, a small computer and a sleeping cat.">
       <i class="lamp" aria-hidden="true"></i><i class="led a" aria-hidden="true"></i><i class="led b" aria-hidden="true"></i><i class="led c" aria-hidden="true"></i>
       <span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
-    </div>
-    <div class="spots" role="group" aria-label="Things in the workshop">
-      <button type="button" data-k="nas" style="--x:13.5%;--y:54%" aria-pressed="true">Home server</button>
-      <button type="button" data-k="net" style="--x:15%;--y:77.5%" aria-pressed="false">Network</button>
-      <button type="button" data-k="hub" style="--x:46%;--y:54%" aria-pressed="false">Home Hub</button>
-      <button type="button" data-k="ops" style="--x:67.5%;--y:40%" aria-pressed="false">Operations</button>
-      <button type="button" data-k="ai" style="--x:85.5%;--y:57%" aria-pressed="false">AI agents</button>
-    </div>
-  </div>
-  <div class="notes" aria-live="polite">
+      <div class="dots" role="group" aria-label="Things in the room">
+        <button type="button" data-k="nas" style="--x:13.5%;--y:54%" aria-pressed="true" aria-label="Home server"></button>
+        <button type="button" data-k="net" style="--x:15%;--y:77.5%" aria-pressed="false" aria-label="Network"></button>
+        <button type="button" data-k="hub" style="--x:46%;--y:54%" aria-pressed="false" aria-label="Home Hub"></button>
+        <button type="button" data-k="ops" style="--x:67.5%;--y:40%" aria-pressed="false" aria-label="Operations"></button>
+        <button type="button" data-k="ai" style="--x:85.5%;--y:57%" aria-pressed="false" aria-label="AI agents"></button>
+      </div>
+    </div></div>
+    <div class="notes">
     <article id="n-nas"><h3>Home server</h3><p>A Synology NAS with mirrored disks and more than 20 Docker containers. It hosts my own Git server with CI, PostgreSQL, MinIO storage, photos and films.</p><p class="kit">Synology, Docker Compose, Forgejo, PostgreSQL, MinIO, Jellyfin, PhotoPrism</p></article>
     <article id="n-net"><h3>Network</h3><p>My machines talk over a private encrypted network, so I can reach the lab from anywhere without opening it to the internet.</p><p class="kit">Tailscale, Caddy, SSH</p></article>
     <article id="n-hub"><h3>Home Hub</h3><p>My own web app for running a household: budget, tasks, invoices, workouts, meal plans and gifts. Each part is a plug-in module with its own repo and tests.</p><p class="kit">TypeScript, React, Python, SQLite, Playwright</p></article>
     <article id="n-ops"><h3>Operations</h3><p>The same habits as at work, in miniature: hourly health checks, a status board, nightly clean-up, backups, a change log with a rollback for every change, and an alert on my phone only when something breaks.</p><p class="kit">Uptime Kuma, systemd timers, Bash, Telegram alerts</p></article>
     <article id="n-ai"><h3>AI agents</h3><p>A Linux machine where AI coding agents work around the clock. I set the direction, they write most of the code, and nothing ships until the tests pass. This site was built that way too.</p><p class="kit">Ubuntu, Claude Code, Git worktrees, automated test gates</p></article>
+    </div>
+  </div>
+  <div class="pills" role="group" aria-label="Tour of the workshop">
+    <button type="button" data-k="nas" aria-pressed="true">Home server</button>
+    <button type="button" data-k="net" aria-pressed="false">Network</button>
+    <button type="button" data-k="hub" aria-pressed="false">Home Hub</button>
+    <button type="button" data-k="ops" aria-pressed="false">Operations</button>
+    <button type="button" data-k="ai" aria-pressed="false">AI agents</button>
+    <button type="button" id="play" aria-label="Pause the tour"></button>
   </div>
   </div>
   <div class="tools">
@@ -186,11 +194,10 @@
 
 <section class="stop hero end" id="next" data-scene="night">
   <div class="title">
-    <h2>Where to next?</h2>
-    <p class="role">If you have a big migration, a platform that needs to stay up, or a project that has left the rails, I'd like to hear about it.</p>
-    <p class="fresh">The old engine is out of the workshop too, good as new.</p>
-    <p class="go"><a class="btn" href="https://www.linkedin.com/in/denas-kinderis">Message me on LinkedIn</a><a class="btn ghost" href="https://github.com/SorrowMmussy">GitHub</a><a class="btn ghost" href="#start">Ride again</a></p>
-    <p class="credit">Paintings made with an AI image model, animated in code.</p>
+    <h2>Growing fast? Put me in charge.</h2>
+    <p class="role">Bring me in as Director of Engineering or VP when your company has to scale: more teams, bigger systems, higher stakes.</p>
+    <p class="role"><b>People are what I do best.</b> After 50+ teams, I know how to get engineers, operations and leadership pulling in the same direction, and delivering.</p>
+    <p class="go"><a class="btn" href="https://www.linkedin.com/in/denas-kinderis">Let's talk on LinkedIn</a><a class="btn ghost" href="https://github.com/SorrowMmussy">GitHub</a><a class="btn ghost" href="#start">Ride again</a></p>
   </div>
 </section>
 </main>

@@ -16,7 +16,7 @@ const LOOK = {
   night:   { f: .66, tint: [8, 32, 52, .72],     dark: 1,   air: 'fly', win: [.648, .616] }
 };
 const world = $('#world'), cv = $('#stage'), fg = cv.getContext('2d'), sky = $('#sky'), bg = sky.getContext('2d'), toot = $('#toot'), marker = $('#marker'), veil = $('#veil'), farewell = $('#next .title'), room = $('#workshop'), HOME = 7, LAST = 8;
-const stops = $$('.stop').map(el => ({ el, id: el.dataset.scene, ...LOOK[el.dataset.scene] }));
+const stops = $$('.stop').map(el => ({ el, card: el.querySelector('.sheet'), id: el.dataset.scene, ...LOOK[el.dataset.scene] }));
 for (const s of stops) { s.div = document.createElement('div'); world.append(s.div); }
 const img = n => { const i = new Image(); i.onload = wake; i.src = `img/${n}.webp`; return i; };
 const strip = img('strip'), loco = img('loco'), loco2 = img('loco2');
@@ -50,7 +50,7 @@ function layout() {
     s.cam = clamp(i * step + s.f * imgW - W * anchor, 0, total - W);
   });
   const r = room.getBoundingClientRect(), top = r.top + scrollY, end = r.bottom + scrollY;   // scroll ranges for flying in and out of the attic window
-  zin = [stops[HOME].at + H * .55, top - H * .9]; zout = [end - H * .4, end + H * .6]; zin.mid = (top - H + zout[0]) / 2;
+  zin = [stops[HOME].at + H * .45, top - H * .9]; zout = [end - H * .5, end + H * .3]; zin.mid = (top - H + zout[0]) / 2;
   navPts = links.map(a => { const t = $(a.hash), r = t.getBoundingClientRect();
     const c = t.querySelector('.sheet');   // a tall card on a short screen: start at its top
     return c ? scrollY + Math.min(r.top + r.height / 2 - H / 2, c.getBoundingClientRect().top - 76) : r.top + scrollY; });
@@ -58,12 +58,12 @@ function layout() {
   wake();
 }
 
-/* Journey position: 2.5 means halfway between stop 2 and stop 3. Around each stop the train stays parked. */
+/* Journey position: 2.5 means halfway between stop 2 and stop 3. It rides while the cards change and stays parked while one is being read. */
 const smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 function where(y) {
   if (y > stops[HOME].at) return y < zin.mid ? HOME : LAST;   // the last leg happens while we are indoors
   let i = 0; while (i < HOME - 1 && y >= stops[i + 1].at) i++;
-  return i + smooth(((y - stops[i].at) / (stops[i + 1].at - stops[i].at) - .15) / .7);
+  return i + smooth(((y - stops[i].at) / (stops[i + 1].at - stops[i].at) - .27) / .42);
 }
 let pos = null, aim = 0, pv = 0, cam = 0, vel = 0, puffs = [], wind = 0, zoom = 0, dim = 0;
 const load = s => { if (!s.on) { s.on = 1; s.div.style.backgroundImage = `url(img/${s.id}${small && devicePixelRatio < 2 ? '-s' : ''}.webp)`; } };
@@ -105,17 +105,17 @@ let u = 0, parked = 0, shine = 0, T = null, trip = STEP, manX = null, walked = 0
 function story(dt, snap, raw) {
   const near = Math.round(pos);
   for (const w of WAGONS) {                                  // on: 0..1 lowered by balloons, 1..2 balloons fly off
-    const want = pos > w.i + .06 || (pos > w.i - .02 && (w.on || snap || u > LAND)) ? 2 : pos < w.i - .35 ? 0 : w.on ? 2 : 0;
-    if (snap) w.on = pos > w.i - .02 ? 2 : 0; else if (want > w.on) w.on = Math.min(want, w.on + dt / (pos > w.i + .4 ? .5 : 1.9)); else if (want < w.on) w.on = Math.max(0, Math.min(1, w.on) - dt / .6);
+    const want = pos > w.i - .5 && (pv > -.05 || w.on) ? 2 : pos < w.i - .35 ? 0 : w.on ? 2 : 0;   // already coming down as the train rolls in
+    if (snap) w.on = pos > w.i - .02 ? 2 : 0; else if (want > w.on) w.on = Math.min(want, w.on + dt / (pos > w.i + .3 ? .5 : w.on < 1 ? .95 : 1.6)); else if (want < w.on) w.on = Math.max(0, Math.min(1, w.on) - dt / .6);
   }
   const fresh = pos > 7.5 ? (dim < .5 ? 1 : shine) : 0;
   shine = calm.matches ? fresh : clamp(shine + Math.sign(fresh - shine) * dt / 1.3, 0, 1);
   const front = mix(W * (small ? .64 : .31), W * .92, Math.min(1, pos / 6.5)), s = lw / 560, ws = lw / 640, L = front - lw;
-  const spot = Math.max(mh * .34, near ? L + 4 * s - (WAGONS[Math.min(near, 6) - 1].w + 4) * ws : L - mh * .3), off = L + 62 * s;
+  const spot = Math.max(mh * .34, near ? L + 4 * s - WAGONS[Math.min(near, 6) - 1].w * .62 * ws : L - mh * .3), off = L + 62 * s;
   const walk = Math.abs(off - spot) / (mh * 1.05); trip = STEP + walk;
   const leave = Math.abs(raw - pos) > .015; quick = Math.abs(raw - pos) > .3;
   parked = !leave && Math.abs(pv) < .03 ? parked + dt : 0;
-  if (snap) u = calm.matches || dim === 1 ? trip : 0; else if (leave) u = Math.max(0, Math.min(u, trip) - dt * (quick ? 2.3 : 1.35)); else if (parked > .25) u = Math.min(trip, u + dt);
+  if (snap) u = calm.matches || dim === 1 ? trip : 0; else if (leave) u = Math.max(0, Math.min(u, trip) - dt * (quick ? 4.4 : 2.6)); else if (parked > .12) u = Math.min(trip, u + dt);
   T = { front, s, ws, spot, off, leave, near };
 }
 function wheel(x, y, r, a, spokes) {
@@ -139,7 +139,7 @@ function traveller(t, dt, railY, bob) {
   g.save();
   if (u < .02) {                                             // riding: head and shoulders in the cab window
     man.pose({ still }, t, dt); g.beginPath(); g.rect(L + 79 * s, top + 58 * s, 76 * s, 66 * s); g.clip();
-    man.draw(g, L + (114 + Math.sin(t * 1.3) * 3) * s, top + 64 * s + mh * .97, mh, t, wind); g.restore(); manX = null; return;
+    man.draw(g, L + (114 + Math.sin(t * 1.3) * 3) * s, top + 64 * s + mh * 1.02, mh, t, wind); g.restore(); manX = null; return;
   }
   const inX = L + 94 * s; let x, y, k = .74, goal;
   if (u < DIP) { x = mix(L + 114 * s, inX, smooth(u / DOOR)); y = floor; goal = u < DOOR ? { walk: walked += dt * 70, face: -1 } : { crouch: .6, face: -1 };
@@ -163,14 +163,15 @@ function drawTrain(t, dt, railY, bob) {
     const up = (1 - drop((w.on - .15) / .85)) * lw * (small ? .6 : .95), b = up > 1 ? 0 : Math.sin(t * 8 + n) * .35 + Math.sin(cam * .05 + n) * Math.min(1.4, Math.abs(vel) * .1), y = railY - (w.h - 1) * ws - up + (calm.matches ? 0 : b);
     const a = clamp(w.on * 5, 0, 1), tilt = calm.matches || up < 1 ? 0 : Math.sin(t * 3) * .03;
     g.save();
-    if (up > 1) { const c = stops[w.i].el.querySelector('.sheet').getBoundingClientRect(); g.beginPath(); g.rect(0, 0, W, H); g.rect(c.x, c.y, c.width, c.height); g.clip('evenodd'); }   // comes down behind the card, not over the text
+    const behind = () => { const c = stops[w.i].card.getBoundingClientRect(); g.beginPath(); g.rect(0, 0, W, H); g.rect(c.x, c.y, c.width, c.height); g.clip('evenodd'); };
+    if (up > 1) behind();   // comes down behind the card, not over the text
     g.save(); g.globalAlpha = a; g.translate(x + w.w * ws / 2, y + w.h * ws / 2); g.rotate(tilt); g.translate(-w.w * ws / 2, -w.h * ws / 2);
     if (ok(w.img)) { g.drawImage(w.img, 0, 0, w.w * ws, w.h * ws);
       for (const c of w.x) wheel(c * ws, (w.h - 30) * ws, 29 * ws, (cam * 1.5 + x) / (29 * ws), 6); }
     g.restore();
     if (w.lit && a === 1 && !tilt) T.glow.push([w, x, y]);
     const fly = clamp(w.on - 1, 0, 1);
-    if (!calm.matches && w.on < 2) { if (fly) g = bg;         // once released they drift off behind the text
+    if (!calm.matches && w.on < 2) { if (fly) g = bg; else if (up <= 1) behind();         // once released they drift off behind the text
       balloons(x + w.w * ws / 2 + fly * 30, y + w.roof * ws - fly * fly * H * .5, lw / 200, a * (1 - fly * fly), t); g = tg; }
     g.restore();
   }
@@ -198,7 +199,8 @@ function fly() {
   cv.style.transformOrigin = `${x}px ${y}px`; cv.style.transform = z > .001 ? `translate(${dx}px,${dy}px) scale(${k})` : '';
   bg.setTransform(dpr, 0, 0, dpr, 0, 0); bg.clearRect(0, 0, W, H); if (pos > 6) { art(stops[6]); art(stops[HOME]); art(stops[LAST]); }
   if (z > .001 && dim < 1) { bg.translate(x + dx, y + dy); bg.scale(k, k); bg.translate(-x, -y); backdrop(s, n); }
-  veil.style.opacity = dim; farewell.style.opacity = smooth((scrollY - stops[LAST].at + H * .27) / (H * .24));   // appears once it is clear of the train
+  for (const s of stops) if (s.card) s.card.style.opacity = smooth(1.35 - (s.at - scrollY) / (H * .55));   // cards fade in as they rise past the train
+  veil.style.opacity = dim; const late = Math.max(0, stops[LAST].at - scrollY); farewell.style.opacity = smooth(1.25 - late / (H * .32)); farewell.style.transform = late && late < H ? `translateY(${-late}px)` : '';   // fades in where it will stay
   toot.style.visibility = zoom > .02 ? 'hidden' : '';
 }
 function draw(t, dt) {
@@ -263,7 +265,7 @@ function frame(ms) {
   const snap = pos === null || calm.matches || (dim === 1 && pos !== raw);
   if (snap) { pos = aim = calm.matches ? Math.round(raw) : raw; pv = 0; }
   else if (u > 0) { aim = pos; pv = 0; }                     // nobody drives off before he is back on board
-  else for (let n = Math.ceil(dt / .008), h = dt / n; n--;) { aim += (raw - aim) * (1 - Math.exp(-h * 7)); pv += ((aim - pos) * 64 - pv * 16) * h; pos += pv * h; }
+  else for (let n = Math.ceil(dt / .008), h = dt / n; n--;) { aim += (raw - aim) * (1 - Math.exp(-h * 10)); pv += ((aim - pos) * 100 - pv * 20) * h; pos += pv * h; }
   if (!snap && Math.abs(raw - pos) < .0004 && Math.abs(pv) < .002) { pos = raw; pv = 0; }
   pos = clamp(pos, 0, LAST);
   const i = Math.min(Math.floor(pos), stops.length - 2), old = cam;
@@ -301,10 +303,16 @@ toot.addEventListener('click', () => {
       o.connect(v).connect(ac.destination); o.start(n); o.stop(n + .85); } } catch {}
 });
 
-/* Workshop */
-const spots = $$('.spots button'), notes = $$('.notes article');
-const pick = k => { spots.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); notes.forEach(n => n.hidden = n.id !== 'n-' + k); };
-spots.forEach(b => b.addEventListener('click', () => pick(b.dataset.k))); pick('nas');
+/* Workshop: plays through the five things by itself. The fill on the pill is the clock; picking one stops the tour. */
+const desk = $('.desk'), pills = $$('.pills [data-k]'), dots = $$('.dots button'), notes = $$('.notes article'), play = $('#play'), said = $('.notes'), pan = $('.pan');
+const pick = k => { for (const b of [...pills, ...dots]) b.setAttribute('aria-pressed', b.dataset.k === k); notes.forEach(n => n.hidden = n.id !== 'n-' + k);
+  const d = dots.find(b => b.dataset.k === k); pan.style.transformOrigin = `${d.style.getPropertyValue('--x')} ${d.style.getPropertyValue('--y')}`; };
+const tour = on => { desk.classList.toggle('touring', on); play.setAttribute('aria-label', on ? 'Pause the tour' : 'Play the tour'); said.setAttribute('aria-live', on ? 'off' : 'polite'); };
+for (const b of [...pills, ...dots]) b.addEventListener('click', () => { tour(false); pick(b.dataset.k); });
+play.addEventListener('click', () => tour(!desk.classList.contains('touring')));
+pills.forEach((b, n) => b.addEventListener('animationend', () => pick(pills[(n + 1) % pills.length].dataset.k)));
+new IntersectionObserver(e => desk.classList.toggle('seen', e[e.length - 1].isIntersecting), { threshold: .45 }).observe($('.window'));
+pick('nas'); tour(!calm.matches);
 
 addEventListener('scroll', route, { passive: true });
 addEventListener('resize', () => { layout(); route(); });
