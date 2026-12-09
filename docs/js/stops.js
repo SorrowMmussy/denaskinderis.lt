@@ -6,7 +6,8 @@
      setUp      called once; given `say` (put words in his bubble) and `act` (take over his body)
      open       called with the name of the toy that is on the table now, or null
      far        draws on the painting        platform   draws behind him
-     front      draws in front of him        lights     draws after the evening wash: things that glow */
+     front      draws in front of him        lights     draws after the evening wash: things that glow
+   The four that draw are given (ctx, stop, time, { head, hand }): the last is where his head and hand are. */
 
 import { adroiti } from './stops/adroiti.js';
 import { dkit } from './stops/dkit.js';

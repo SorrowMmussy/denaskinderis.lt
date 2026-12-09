@@ -51,7 +51,7 @@ export function resizeStage() {
 export function draw(time, seconds) {
   slideThePaintings();
   const nearby = route.stops.filter((stop) => distanceTo(stop) < 1);
-  const things = (layer) => nearby.forEach((stop) => STOPS[stop.id]?.[layer]?.(layer === 'far' ? skyCtx : ctx, stop, time));
+  const things = (layer) => nearby.forEach((stop) => STOPS[stop.id]?.[layer]?.(layer === 'far' ? skyCtx : ctx, stop, time, { head, hand }));
 
   aimAtScreen(skyCtx);
   skyCtx.clearRect(0, 0, view.width, view.height);
