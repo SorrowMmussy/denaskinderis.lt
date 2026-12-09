@@ -8,7 +8,7 @@
 
 </div>
 
-I'm **Denas Kinderis**, a technical program manager for platform reliability and infrastructure, and a former developer. A list of job titles didn't say much about me, so I made this instead.
+I'm **Denas Kinderis**, a technical program manager for platform reliability and infrastructure, who still builds things, these days with AI. A list of job titles didn't say much about me, so I made this instead.
 
 You scroll, the train rides. It starts as one rusty engine. Every job adds a wagon, and by the end it's a whole train.
 
