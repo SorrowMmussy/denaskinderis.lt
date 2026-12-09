@@ -261,16 +261,18 @@ a { color: inherit; text-underline-offset: .18em; }
 }
 .top > * { pointer-events: auto; }
 
+/* His name rides along on a slip of paper: bare letters were lost on a blue noon sky and again on a night one. */
 .me {
   margin-right: auto;
-  padding: 10px 4px;
+  padding: 10px 10px;
+  border-radius: 8px;
+  background: rgb(247 246 241 / .9);
   font-weight: 750;
   font-size: 1.0625rem;
   text-decoration: none;
   white-space: nowrap;
-  transition: color 400ms linear, opacity 300ms linear;
+  transition: opacity 300ms linear;
 }
-.after-dark .me { color: var(--enamel-white); }
 /* At the doors his name is the headline; saying it twice on one screen helps nobody. */
 .js:not(.on-the-line) .me { opacity: 0; pointer-events: none; }
 
@@ -851,6 +853,18 @@ kbd {
   /* A toy needs the room the strips hang in. They are back as soon as it is put away. */
   .has-toy .is-kept { opacity: 0; pointer-events: none; }
   .glasses { width: 84px; top: calc(100% - 128px); }
+}
+
+/* Narrow phones: the strip at the top has to hold his name and both buttons, so each gives a little.
+   On the narrowest the name steps aside: the buttons are the part that does something. */
+@media (max-width: 389px) {
+  .top { gap: 6px; padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); }
+  .top .plate { padding-inline: 10px; }
+  .me { padding-inline: 6px; font-size: .9375rem; }
+}
+@media (max-width: 349px) {
+  .top { justify-content: flex-end; }
+  .me { display: none; }
 }
 
 @media (max-width: 699px) and (max-height: 800px) {

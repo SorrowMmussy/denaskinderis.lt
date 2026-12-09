@@ -80,7 +80,6 @@ export function draw(time, seconds) {
   things('front');
   drawGrass(time);
   dimForTheHour();
-  document.documentElement.classList.toggle('after-dark', nightfall() > 0.6);   // his name at the top turns white on a night sky
   drawEngineLamp(ctx, nightfall());
   things('lights');
 

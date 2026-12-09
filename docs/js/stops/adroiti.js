@@ -151,14 +151,16 @@ function drawPapers(ctx, x) {
   const top = base - size * 0.92;
   for (const leg of [-0.4, 0.4]) outlined(ctx, WOOD, () => ctx.rect(x + size * leg - size * 0.025, top, size * 0.05, base - top));
   outlined(ctx, '#c9b089', () => ctx.rect(x - size * 0.5, top, size, size * 0.52));
-  const papers = [['MSc', '2023', -0.3, -0.05], ['PMI-ACP', '2021', 0, 0.04], ['SAFe RTE', 'to 2025', 0.3, -0.03]];
+  // A long name is written on two lines: the papers are narrow.
+  const papers = [[['MSc'], '2023', -0.3, -0.05], [['PMI', 'ACP'], '2021', 0, 0.04], [['SAFe', 'RTE'], 'to 2025', 0.3, -0.03]];
   for (const [name, year, place, tilt] of papers) {
     ctx.save();
     ctx.translate(x + size * place, top + size * 0.26);
     ctx.rotate(tilt);
     outlined(ctx, PAPER, () => ctx.rect(-size * 0.135, -size * 0.19, size * 0.27, size * 0.38));
-    penWrite(ctx, name, 0, -size * 0.02, { size: size * 0.058, tilt: 0, align: 'center' });
-    penWrite(ctx, year, 0, size * 0.08, { size: size * 0.052, tilt: 0, align: 'center', colour: '#b5362a' });
+    const firstLine = name.length > 1 ? -0.058 : -0.02;
+    name.forEach((line, index) => penWrite(ctx, line, 0, size * (firstLine + index * 0.062), { size: size * 0.058, tilt: 0, align: 'center' }));
+    penWrite(ctx, year, 0, size * (name.length > 1 ? 0.098 : 0.08), { size: size * 0.05, tilt: 0, align: 'center', colour: '#b5362a' });
     outlined(ctx, '#c8402f', () => ctx.arc(0, -size * 0.15, size * 0.018, 0, TAU));   // the pin
     ctx.restore();
   }
