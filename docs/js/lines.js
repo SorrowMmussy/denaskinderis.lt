@@ -18,6 +18,7 @@ const aside = document.querySelector('#aside');   // where a toy's answer is sai
 let owner = null;                        // the stop (or the leg of the ride) whose lines are on stage
 let bubble = null;                       // the element that is the bubble now: a line, or the aside
 let bubbleSize = { width: 0, height: 0 };
+let bubbleAt = null;                     // its box on the screen: { left, top, right, bottom }
 let toyLine = null;                      // { beat, words }: a toy has put words in his mouth
 let shown = '';                          // what is staged, as a string: restaging happens when it changes
 
@@ -30,6 +31,11 @@ export function sayInstead(words) {
 export function spokenNow() {
   if (!journey.saying) return '';
   return toyLine ? toyLine.words : journey.saying.line.textContent;
+}
+
+/* Where the bubble is on the screen, or null. Toy captions keep clear of it (over.js). */
+export function bubbleBox() {
+  return bubble ? bubbleAt : null;
 }
 
 /* Called every frame with where his head is, in stage pixels. */
@@ -46,10 +52,12 @@ export function placeLines(headX, headTop) {
 
   const [x, top] = onScreen(headX, headTop);
   const { width, height } = bubbleSize;
-  const left = clamp(x - width / 2, 10, view.width - width - 10);
+  const left = Math.round(clamp(x - width / 2, 10, view.width - width - 10));
   const highest = view.small ? 58 : 66;
-  bubble.style.translate = `${Math.round(left)}px ${Math.round(Math.max(highest, top - height - GAP_ABOVE_HEAD))}px`;
+  const bubbleTop = Math.round(Math.max(highest, top - height - GAP_ABOVE_HEAD));
+  bubble.style.translate = `${left}px ${bubbleTop}px`;
   bubble.style.setProperty('--tail', `${clamp(x - left, 26, width - 26)}px`);
+  bubbleAt = { left, top: bubbleTop, right: left + width, bottom: bubbleTop + height };
 }
 
 /* Give every line of this stop its part: said already (kept), being said (the bubble), or still to come. */
@@ -83,7 +91,9 @@ function stage(nowOwner, beat) {
 /* The kept lines hang in a column under the nameboard, newest at the bottom. When there are more than
    fit, the oldest are tucked up behind the board. */
 function hangTheStrips() {
-  const strips = owner.beats.flatMap((each) => [each.label, each.line]).filter((element) => element?.classList.contains('is-kept'));
+  const kept = (element) => element?.classList.contains('is-kept');
+  const strips = owner.beats.flatMap((each) => [each.label, each.line]).filter(kept);
+  const lineOf = new Map(owner.beats.filter((each) => each.label).map((each) => [each.label, each.line]));
   const board = owner.element.querySelector('.nameboard');
   const left = board ? board.offsetLeft : 12;
   const top = (board ? board.offsetTop + board.offsetHeight : view.small ? 58 : 66) + 14;
@@ -96,7 +106,9 @@ function hangTheStrips() {
     const small = Number(getComputedStyle(strip).getPropertyValue('--small')) || 1;
     const height = strip.offsetHeight * small + GAP_BETWEEN_STRIPS;
     full = full || used + height > room;
-    strip.classList.toggle('is-old', full);
+    // A label goes with its line: a plate left hanging over nothing reads as a mistake.
+    const lineIsGone = lineOf.has(strip) && kept(lineOf.get(strip)) && lineOf.get(strip).classList.contains('is-old');
+    strip.classList.toggle('is-old', full || lineIsGone);
     if (!full) used += height;
     strip.dataset.height = height;
   }

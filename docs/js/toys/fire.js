@@ -7,7 +7,7 @@ import { clamp, easeOut, prefersLessMotion, seededRandom, TAU } from '../maths.j
 import { floor, outlined, OUTLINE, PAPER, unit, WOOD, DARK_WOOD } from '../props.js';
 import { douse, fixed } from '../sound.js';
 
-export const CRATE = 0.22;               // one crate, in man heights
+const CRATE = 0.22;               // one crate, in man heights
 const ROWS = [4, 3, 2, 1];               // a pyramid of ten
 const BURNING = [9, 7, 5, 2, 0];         // the five on fire, in the order they are put out: the top one first
 const PER_SECOND = 0.85;                 // fires put out per second of work
@@ -71,7 +71,7 @@ export function finishFire() {
   fire.hurry = 4;
 }
 
-export function fireIsOut() {
+function fireIsOut() {
   return fire.out >= BURNING.length;
 }
 

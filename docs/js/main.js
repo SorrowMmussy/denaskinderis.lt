@@ -92,6 +92,7 @@ function followTheStory() {
   // The two door signs are far behind by now. Tab should go to what is on stage, not scroll the page back to them.
   const where = journey.wanted.stop ?? route.stops[Math.round(journey.wanted.line)];
   doors.inert = where.index > 0;
+  document.documentElement.classList.toggle('on-the-line', where.index > 0);   // the small name in the top strip takes over
 
   // The switch to the CV lands on the same part of his life.
   switchLink.href = where.index > 0 && where.index < route.stops.length - 1 ? `cv.html#${where.id}` : 'cv.html';

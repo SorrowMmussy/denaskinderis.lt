@@ -15,7 +15,7 @@ function scrollTo(top) {
   window.scrollTo({ top, behavior: prefersLessMotion.matches ? 'auto' : 'smooth' });
 }
 
-export function blowWhistle() {
+function blowWhistle() {
   if (!prefersLessMotion.matches) puff(5);
   whistle();
 }

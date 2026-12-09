@@ -266,9 +266,11 @@ a { color: inherit; text-underline-offset: .18em; }
   font-size: 1.0625rem;
   text-decoration: none;
   white-space: nowrap;
-  transition: color 400ms linear;
+  transition: color 400ms linear, opacity 300ms linear;
 }
 .after-dark .me { color: var(--enamel-white); }
+/* At the doors his name is the headline; saying it twice on one screen helps nobody. */
+.js:not(.on-the-line) .me { opacity: 0; pointer-events: none; }
 
 .plate {
   display: inline-flex;
@@ -311,6 +313,8 @@ main > section { position: relative; }
   min-height: 100svh;
   padding: calc(var(--top) + clamp(12px, 5vh, 56px)) clamp(18px, 7vw, 110px) 46vh;
   margin-bottom: 55vh;                  /* the ride to the first stop happens in this gap */
+  /* Bare paper behind the words: the sky's blotches are thinned out there, so small text is not read through them. */
+  background: radial-gradient(ellipse 95% 46vh at 8% 20vh, rgb(247 243 232 / .8), rgb(247 243 232 / .55) 55%, transparent) no-repeat;
 }
 
 .doors h1 {
@@ -769,7 +773,11 @@ main > section { position: relative; }
   border-radius: 3px 8px 8px 3px;
   font-size: .9375rem;
   transform: rotate(-3deg);
+  transition: opacity 250ms linear;
 }
+/* A find tells its story for a few seconds, then leaves only the tally. Both are always in place and swap by fading. */
+#stub:not(.is-telling),
+#stub.is-telling + #tally { opacity: 0; pointer-events: none; }
 
 #keys {
   width: min(92vw, 400px);
@@ -802,6 +810,7 @@ kbd {
 @media (max-width: 699px) {
   :root { --top: 52px; }
   .me { font-size: 1rem; }
+  .stub { top: calc(var(--top) + 10px); bottom: auto; max-width: 52vw; }   /* the bottom edge belongs to the toys' captions */
   .doors { padding-bottom: 34vh; }
   .doors h1 { font-size: min(12.4vw, 9.5vh); }      /* the name on one line leaves the train its room */
   .signs { display: flex; gap: 14px; }

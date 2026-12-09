@@ -5,7 +5,7 @@
 
 import { journey, platformX } from '../journey.js';
 import { approach, prefersLessMotion, seededRandom, TAU } from '../maths.js';
-import { placeCaption, placeOver } from '../over.js';
+import { placeCard, placeOver } from '../over.js';
 import { DARK_WOOD, floor, glow, OUTLINE, outlined, outOfSight, PAPER, unit, WOOD } from '../props.js';
 import { drawEnvelope, invite, openInvite, setUpInvite } from '../toys/invite.js';
 import { view } from '../view.js';
@@ -52,7 +52,7 @@ export const proga = {
     const size = unit();
     placeOver(envelopeButton, { x: hand.x - size * 0.16, y: hand.y - size * 0.2, width: size * 0.44, height: size * 0.4 }, invite.out);
     if (view.small) card.style.translate = 'calc(50vw - 50%) 112px';
-    else placeCaption(card, hand.x + size * 1.45, floor() - size * 2.05);
+    else placeCard(card, hand.x + size * 1.45, floor() - size * 2.05);
   },
 
   /* After dark: a lantern comes on for every line he has said, and all of them if the visitor is coming. */

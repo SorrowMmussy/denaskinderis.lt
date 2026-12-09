@@ -56,6 +56,15 @@ a:hover { color: var(--red); }
   border-bottom: 2px solid var(--ink);
 }
 
+/* Whoever lands half way down the page (cv.html#adroiti) still sees whose page it is. */
+.who {
+  align-self: center;
+  margin-right: auto;
+  font-weight: 750;
+  font-size: 1.0625rem;
+  text-decoration: none;
+}
+
 /* Enamel station plates, the same ones as on the journey. */
 .plate {
   display: inline-flex;

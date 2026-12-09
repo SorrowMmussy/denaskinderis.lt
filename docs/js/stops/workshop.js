@@ -8,7 +8,7 @@ import { find, hide, isFound } from '../finds.js';
 import { penArrow, penWrite } from '../ink.js';
 import { journey, paintingX, paintingY, platformX } from '../journey.js';
 import { approach, clamp, prefersLessMotion, TAU } from '../maths.js';
-import { placeCaption, placeOver } from '../over.js';
+import { placeCaption, placeCard, placeOver } from '../over.js';
 import { captionY, CHALK, desk, floor, glow, OUTLINE, outlined, outOfSight, PAPER, stars, unit } from '../props.js';
 import { pickUp } from '../sound.js';
 import { openTerm, setUpTerm, termIsOpen } from '../toys/term.js';
@@ -53,7 +53,6 @@ export const workshop = {
 
   open(toy) {
     pillsOut = toy === 'pill';
-    says.classList.toggle('is-open', pillsOut);
     if (!pillsOut) openTerm(false);
     tellThePills();
   },
@@ -88,7 +87,7 @@ export const workshop = {
     placeOver(bluePill, { x: blue - size * 0.1, y: floor() - size * 0.8, width: size * 0.2, height: size * 0.18 }, pillsOut);
     placeCaption(says, at(DESK_AT) - size * 0.2, captionY(1.72));
     if (view.small) term.style.translate = 'calc(50vw - 50%) 112px';
-    else placeCaption(term, at(DESK_AT) + size * 1.5, floor() - size * 2.35);
+    else placeCard(term, at(DESK_AT) + size * 1.5, floor() - size * 2.35);
     placeOver(dogButton, { x: at(DOG_AT) - size * 0.36, y: floor() - size * 0.3, width: size * 0.95, height: size * 0.3 }, journey.here === stop && !outOfSight(at(DOG_AT), 0));
   },
 
@@ -123,6 +122,7 @@ export const workshop = {
 function tellThePills() {
   redPill.setAttribute('aria-expanded', termIsOpen());
   says.textContent = termIsOpen() ? 'Red. The command line is yours.' : 'Your turn. Red or blue?';
+  says.classList.toggle('is-open', pillsOut && !termIsOpen());   // once the terminal is open it speaks for itself
 }
 
 /* Where the two pills lie on the desk: red on the left, blue on the right. */

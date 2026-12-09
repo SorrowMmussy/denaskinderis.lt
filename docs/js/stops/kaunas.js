@@ -37,11 +37,21 @@ export const kaunas = {
 
   /* One word over the town, and seven birds. Both belong to the painting, so they drift with it. */
   far(ctx, stop, time) {
-    const size = Math.max(16, unit() * 0.24);
-    const wordX = paintingX(stop, 0.262);
-    const wordY = paintingY(0.44);
-    penWrite(ctx, 'home', wordX, wordY, { size, tilt: -0.06 });
-    penArrow(ctx, [wordX + size * 2.6, wordY - size * 0.1], [paintingX(stop, 0.325), paintingY(0.53)], { bend: size * 0.5, seed: 17 });
+    const tower = [paintingX(stop, 0.325), paintingY(0.53)];
+    if (view.small) {
+      // A phone's close-up cuts the painting off just left of the tower, so the word sits above it instead.
+      const size = unit() * 0.17;
+      const wordX = paintingX(stop, 0.334);
+      const wordY = paintingY(0.478);
+      penWrite(ctx, 'home', wordX, wordY, { size, tilt: -0.06 });
+      penArrow(ctx, [wordX + size * 0.2, wordY + size * 0.5], [tower[0] + size * 0.25, tower[1] - size * 0.2], { bend: -size * 0.3, seed: 17 });
+    } else {
+      const size = Math.max(16, unit() * 0.24);
+      const wordX = paintingX(stop, 0.262);
+      const wordY = paintingY(0.44);
+      penWrite(ctx, 'home', wordX, wordY, { size, tilt: -0.06 });
+      penArrow(ctx, [wordX + size * 2.6, wordY - size * 0.1], tower, { bend: size * 0.5, seed: 17 });
+    }
     if (!prefersLessMotion.matches) drawBirds(ctx, stop, time);
   },
 

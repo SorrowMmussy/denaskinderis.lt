@@ -101,7 +101,7 @@ function spread(seenLeft, seenRight) {
   bay.done = true;
   bay.reach = 2;
   for (const lamp of lamps) lamp.lit = true;
-  says.textContent = 'All 4,000+ moved. Nobody does that by hand.';
+  says.textContent = 'All 4,000+ moved, in one pull.';
   onDone();
 }
 

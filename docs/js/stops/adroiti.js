@@ -55,12 +55,13 @@ export const adroiti = {
     if (!prefersLessMotion.matches) farTrain.at = (farTrain.at + farTrain.speed * seconds) % 1;
     drawReleaseTrain(ctx, stop);
 
-    // The note, in pen, on the sky above it.
+    // The note, in pen: on the sky above it, or on a phone under the arches, where the kept lines are not in its way.
     const height = paintingY(1) - paintingY(0);
     const noteX = paintingX(stop, 0.452);
-    const noteY = paintingY(0.365);
+    const noteY = paintingY(view.small ? 0.565 : 0.365);
+    const deckY = paintingY(view.small ? DECK.y + 0.012 : DECK.y - 0.022);
     penWrite(ctx, '6 Ops + 9 Engineering', noteX, noteY, { size: height * 0.024 });
-    penArrow(ctx, [noteX + height * 0.1, noteY + height * 0.012], [noteX + height * 0.13, paintingY(DECK.y - 0.022)], { bend: -height * 0.012, seed: 4, width: 2 });
+    penArrow(ctx, [noteX + height * 0.1, noteY + height * (view.small ? -0.034 : 0.012)], [noteX + height * 0.13, deckY], { bend: -height * 0.012, seed: 4, width: 2 });
   },
 
   platform(ctx, stop, time) {
