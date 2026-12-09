@@ -1,199 +1,340 @@
 <!doctype html>
+<!--
+  Reading the source? Good.
+  Start with js/main.js: it is the table of contents, and no file it names is longer than a few screens.
+  No framework, no build step. The words are in this file; the JavaScript only moves things.
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Denas Kinderis, technical program manager</title>
-<meta name="description" content="A train ride through the career of Denas Kinderis: technical program manager for platform reliability, former developer, and keeper of a busy home lab.">
+<meta name="description" content="Denas Kinderis, technical program manager for platform reliability and infrastructure. Read the one-page CV, or take the train and meet the person.">
 <meta property="og:title" content="Denas Kinderis, technical program manager">
-<meta property="og:description" content="Take the train from a support desk in the UK to 4,000+ servers and a home lab in Kaunas.">
+<meta property="og:description" content="Two ways in: the one-page CV, or a train ride through seven stops with true stories and one dog.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://denaskinderis.lt/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f7f0df">
+<meta name="theme-color" content="#d5dcd9">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/klee-one-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2612081900">
+<link rel="preload" href="fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="style.css?v=2612090200">
 <script>document.documentElement.classList.add('js')</script>
-<script src="walker.js?v=2612081900" defer></script>
-<script src="app.js?v=2612081900" defer></script>
+<script type="module" src="js/main.js?v=2612090200"></script>
 </head>
 <body>
-<a class="skip" href="cv.html">Skip the ride, read the one-page CV</a>
+<a class="skip" href="cv.html">Skip the ride, read the CV</a>
 
+<!-- The stage. Everything in it is decoration; the story is in <main>. -->
 <div id="world" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 <canvas id="sky" aria-hidden="true"></canvas>
-<canvas id="stage" aria-hidden="true"></canvas>
-<div id="veil" aria-hidden="true"></div>
-<button id="toot" type="button" aria-label="Blow the train whistle"></button>
+<canvas id="actors" aria-hidden="true"></canvas>
 
-<header class="bar">
-  <a class="me" href="#start">Denas Kinderis</a>
-  <nav class="line" aria-label="Stops on the journey">
-    <span class="rail" aria-hidden="true"><i id="marker"></i></span>
-    <ol>
-      <li><a href="#uk"><b>2012</b><span>UK</span></a></li>
-      <li><a href="#kaunas"><b>2014</b><span>Kaunas</span></a></li>
-      <li><a href="#pvcase"><b>2019</b><span>PVcase</span></a></li>
-      <li><a href="#adroiti"><b>2021</b><span>Adroiti</span></a></li>
-      <li><a href="#dkit"><b>2026</b><span>DK IT Solutions</span></a></li>
-      <li><a href="#proga"><b>2026</b><span>Proga.lt</span></a></li>
-      <li><a href="#workshop"><b>Nights</b><span>Workshop</span></a></li>
-      <li><a href="#next"><b>Next</b><span>Say hello</span></a></li>
-    </ol>
-  </nav>
-  <a class="btn small" href="cv.html">One-page CV</a>
+<header class="top">
+  <a class="me" href="#doors">Denas Kinderis</a>
+  <button id="sound" class="plate quiet" type="button" aria-pressed="false">Sound off</button>
+  <a id="switch" class="plate" href="cv.html">Just the CV</a>
 </header>
 
 <main>
-<section class="stop hero" id="start" data-scene="hero">
-  <div class="title">
-    <h1>Denas Kinderis</h1>
-    <p class="role">Technical program manager for platform reliability and infrastructure. Former developer, and I still build things after hours.</p>
-    <dl class="facts">
-      <div><dt>servers in the migrations I lead</dt><dd>4,000+</dd></div>
-      <div><dt>teams worked with, up to 15 at once</dt><dd>50+</dd></div>
-      <div><dt>years in the industry, the last 5 in senior roles</dt><dd>10</dd></div>
-    </dl>
-    <p class="go"><a class="btn" href="#uk">Start the journey</a><a class="btn ghost" href="cv.html">One-page CV</a></p>
+<section id="doors" class="doors wide" data-scene="hero" data-focus="0.55 0.72" data-focus-small="0.55 0.5" aria-labelledby="name">
+  <h1 id="name">Denas Kinderis</h1>
+  <p class="role">Technical program manager for platform reliability and infrastructure. Former developer.</p>
+  <ul class="facts">
+    <li><b>4,000+</b> servers in the migration I lead.</li>
+    <li><b>50+</b> teams worked with, up to 15 at once.</li>
+    <li><b>10</b> years in the industry, the last 5 in senior roles.</li>
+  </ul>
+  <p class="thought hand">You'd be hiring a person. Pick how you want to meet me.</p>
+  <nav class="signs" aria-label="Two ways in">
+    <a class="sign blue" href="cv.html">
+      <strong>Just the CV</strong>
+      <span>Two minutes.<span class="more"> Dates, numbers and tools on one page. Prints on A4.</span></span>
+    </a>
+    <a class="sign red" href="#uk">
+      <strong>Meet the person</strong>
+      <span>Six minutes.<span class="more"> Seven stops, true stories, one dog.</span></span>
+    </a>
+  </nav>
+</section>
+
+<!--
+  A stop. Each .beat is one thing he says. data-spot is where on the platform it belongs (the places
+  are named in js/stops/<id>.js), data-act is what his body does there, data-toy is what comes out
+  when he gets there. With JavaScript, each paragraph becomes his speech bubble while he says it and
+  is then kept on screen under the nameboard. Without it, this is simply the story.
+-->
+<section id="uk" class="stop" data-scene="fens" data-focus="0.72 0.7" data-focus-small="0.78 0.62" aria-labelledby="uk-name">
+  <h2 id="uk-name" class="nameboard hung">UK <small>2012 to 2013</small></h2>
+  <noscript><img class="still" src="img/fens.webp" width="2400" height="1018" alt="A print of flat wet fields at dawn, with willows and a river."></noscript>
+
+  <h3 class="when">BGL Group, 2012 to 2013</h3>
+  <div class="beat" data-spot="arrive" data-act="wave">
+    <p>First stop: the UK. IT customer support at BGL Group.</p>
+  </div>
+  <div class="beat" data-spot="desk" data-act="point">
+    <p>A client-facing database system. I kept it running.</p>
+  </div>
+  <div class="beat long" data-spot="desk" data-act="talk" data-toy="drum">
+    <p>And I sorted out the complaints and the technical problems that came with it.</p>
   </div>
 </section>
 
-<section class="stop" id="uk" data-scene="fens">
-  <article class="sheet">
-    <p class="when">2012 to 2013</p>
-    <h2>First stop, a support desk in the UK</h2>
-    <p class="who">IT Customer Support Specialist, BGL Group, UK</p>
-    <p>I kept a client-facing database system running and sorted out the complaints and technical problems that came with it.</p>
-  </article>
-</section>
+<section id="kaunas" class="stop" data-scene="kaunas" data-focus="0.335 0.6" data-focus-small="0.335 0.5" aria-labelledby="kaunas-name">
+  <h2 id="kaunas-name" class="nameboard hung">Kaunas <small>2014 to 2019</small></h2>
+  <noscript><img class="still" src="img/kaunas.webp" width="2400" height="1018" alt="A print of Kaunas from across the river: red roofs, the castle tower and a white church."></noscript>
 
-<section class="stop right" id="kaunas" data-scene="kaunas">
-  <article class="sheet">
-    <p class="when">2014 to 2019</p>
-    <h2>Home to Kaunas</h2>
-    <ul class="steps">
-      <li><b>UAB Lintel, 2014 to 2015.</b> Business client consultant.</li>
-      <li><b>Lithuanian Armed Forces, 2015 to 2016.</b> Volunteer service as a marksman. Finished with an honours diploma.</li>
-      <li><b>Tele2, 2016 to 2019.</b> Client business manager. Looked after business clients, spotted fraud and blocked stolen phones.</li>
-    </ul>
-    <p class="study">Studying alongside work: BSc in Informatics at Vytautas Magnus University, 2016 to 2021.</p>
-  </article>
-</section>
-
-<section class="stop" id="pvcase" data-scene="solar">
-  <article class="sheet">
-    <p class="when">2019 to 2021</p>
-    <h2>Writing code for solar parks</h2>
-    <p class="who">.NET Software Engineer and Scrum Master, PVcase</p>
-    <ul class="steps">
-      <li>Built product features in C#, WPF and AutoCAD.</li>
-      <li>Moved the company from Kanban to Scrum in three months.</li>
-      <li>Helped a startup product grow past <b>€2M in revenue</b>.</li>
-    </ul>
-    <p class="study">Professional Scrum Master II training, Edinburgh, 2020.</p>
-  </article>
-</section>
-
-<section class="stop right" id="adroiti" data-scene="viaduct">
-  <article class="sheet">
-    <p class="when">2021 to 2026</p>
-    <h2>Keeping the release train on time</h2>
-    <p class="who">Platform Reliability Lead, Program Manager and Release Train Engineer, Adroiti Technologies</p>
-    <ul class="steps">
-      <li>Ran programs across <b>6 Ops and 9 Engineering teams</b>.</li>
-      <li>Led a company-wide Linux overhaul and helped move on-prem systems to the cloud.</li>
-      <li>Brought in end-to-end monitoring and alerting, and rolled out CrowdStrike with the security teams.</li>
-    </ul>
-    <p class="study">MSc in Applied Informatics, 2023. PMI Agile Certified Practitioner, 2021. SAFe Release Train Engineer, held until 2025.</p>
-  </article>
-</section>
-
-<section class="stop" id="dkit" data-scene="lights">
-  <article class="sheet">
-    <p class="when">April 2026 to now</p>
-    <h2>Keeping the lights on, at scale</h2>
-    <p class="who">Founder and contract program lead, MB DK IT Solutions</p>
-    <ul class="steps">
-      <li>Run a global company's move to modern Linux: <b>4,000+ servers across several data centres</b>.</li>
-      <li>Drive the upgrade of the automation that manages them.</li>
-      <li>Step into projects that are on fire and get them moving again.</li>
-    </ul>
-  </article>
-</section>
-
-<section class="stop" id="proga" data-scene="garden">
-  <article class="sheet">
-    <p class="when">May 2026 to now</p>
-    <h2>Building something to celebrate</h2>
-    <p class="who">Co-founder, <a href="https://www.proga.lt">Proga.lt</a></p>
-    <p>An app for planning weddings and celebrations, with venues, vendors, guest lists and budgets in one place. I work on product, strategy and growth with a small founding team.</p>
-  </article>
-</section>
-
-<section class="stop" id="home" data-scene="home">
-  <article class="sheet">
-    <p class="when">Evenings</p>
-    <h2>Last stop of the day, home</h2>
-    <p>The light in the attic is still on. Come on up.</p>
-  </article>
-</section>
-
-<section class="room" id="workshop">
-  <div class="roomhead">
-    <h2>After hours, the workshop</h2>
-    <p>Plans are better when you know how the machines work. So I run my own. Take the tour, or pick something yourself.</p>
+  <div class="beat" data-spot="arrive" data-act="wave">
+    <p>Customers, the army, more customers.</p>
   </div>
-  <div class="desk">
-  <div class="window">
-    <div class="pic"><div class="pan">
-      <img src="img/workshop.webp?v=2612081900" srcset="img/workshop-s.webp?v=2612081900 1500w, img/workshop.webp?v=2612081900 2400w" sizes="100vw" width="2400" height="1340" loading="lazy" alt="Painting of an attic workshop at night with a glass-door server rack, two monitors, a small computer and a Bohemian Shepherd asleep on the rug.">
-      <i class="lamp" aria-hidden="true"></i><i class="led a" aria-hidden="true"></i><i class="led b" aria-hidden="true"></i><i class="led c" aria-hidden="true"></i>
-      <span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
-      <div class="dots" role="group" aria-label="Things in the room">
-        <button type="button" data-k="nas" style="--x:19.6%;--y:65.5%" aria-pressed="true" aria-label="Home server"></button>
-        <button type="button" data-k="net" style="--x:15.4%;--y:49.5%" aria-pressed="false" aria-label="Network"></button>
-        <button type="button" data-k="hub" style="--x:46%;--y:54%" aria-pressed="false" aria-label="Home Hub"></button>
-        <button type="button" data-k="ops" style="--x:67.5%;--y:40%" aria-pressed="false" aria-label="Operations"></button>
-        <button type="button" data-k="ai" style="--x:85.5%;--y:57%" aria-pressed="false" aria-label="AI agents"></button>
+
+  <h3 class="when">Lintel, 2014 to 2015</h3>
+  <div class="beat" data-spot="lintel" data-act="talk">
+    <p>Business client consultant at Lintel. One year.</p>
+  </div>
+
+  <h3 class="when">The army, 2015 to 2016</h3>
+  <div class="beat" data-spot="range" data-act="salute">
+    <p>I volunteered. They made me a marksman.</p>
+  </div>
+  <div class="beat" data-spot="range" data-act="idle">
+    <p>Yes, with glasses.</p>
+  </div>
+  <div class="beat long" data-spot="range" data-act="point" data-toy="range">
+    <p>I shot quite well.</p>
+    <div id="range" class="toy range">
+      <canvas id="range-view" width="840" height="840" tabindex="0" role="application"
+        aria-label="A paper target down the range. Aim with the pointer or the arrow keys. Click, tap, space or Enter fires."></canvas>
+      <svg class="glasses" viewBox="0 0 120 44" aria-hidden="true">
+        <path class="arm" d="M4 16 L20 20 M116 16 L100 20"/>
+        <rect class="lens" x="18" y="10" width="36" height="26" rx="8"/>
+        <rect class="lens" x="66" y="10" width="36" height="26" rx="8"/>
+        <path class="bridge" d="M54 20 Q60 15 66 20"/>
+      </svg>
+      <p id="range-says" class="hand" aria-live="polite">Your turn. Five shots.</p>
+      <div class="row">
+        <button id="glasses" class="plate" type="button" aria-pressed="false">Take my glasses off</button>
+        <button id="range-again" class="plate quiet" type="button" hidden>Again</button>
       </div>
-    </div></div>
-    <div class="notes">
-    <article id="n-nas"><h3>Home server</h3><p>A rack cabinet in the attic with a Synology NAS, mirrored disks, battery backup and more than 20 Docker containers. It hosts my own Git server with CI, PostgreSQL, MinIO storage, photos and films.</p><p class="kit">Synology, Docker Compose, Forgejo, PostgreSQL, MinIO, Jellyfin, PhotoPrism</p></article>
-    <article id="n-net"><h3>Network</h3><p>A 24-port PoE switch and a Wi-Fi 6 router share the rack. My machines talk over a private encrypted network, so I can reach the lab from anywhere without opening it to the internet.</p><p class="kit">Managed PoE switch, Tailscale, Caddy, SSH</p></article>
-    <article id="n-hub"><h3>Home Hub</h3><p>My own web app for running a household: budget, tasks, invoices, workouts, meal plans and gifts. Each part is a plug-in module with its own repo and tests.</p><p class="kit">TypeScript, React, Python, SQLite, Playwright</p></article>
-    <article id="n-ops"><h3>Operations</h3><p>The same habits as at work, in miniature: hourly health checks, a status board, nightly clean-up, backups, a change log with a rollback for every change, and an alert on my phone only when something breaks.</p><p class="kit">Uptime Kuma, systemd timers, Bash, Telegram alerts</p></article>
-    <article id="n-ai"><h3>AI agents</h3><p>A Linux machine where AI coding agents work around the clock. I set the direction, they write most of the code, and nothing ships until the tests pass. This site was built that way too.</p><p class="kit">Ubuntu, Claude Code, Git worktrees, automated test gates</p></article>
     </div>
   </div>
-  <div class="pills" role="group" aria-label="Tour of the workshop">
-    <button type="button" data-k="nas" aria-pressed="true">Home server</button>
-    <button type="button" data-k="net" aria-pressed="false">Network</button>
-    <button type="button" data-k="hub" aria-pressed="false">Home Hub</button>
-    <button type="button" data-k="ops" aria-pressed="false">Operations</button>
-    <button type="button" data-k="ai" aria-pressed="false">AI agents</button>
-    <button type="button" id="play" aria-label="Pause the tour"></button>
+  <div class="beat" data-spot="range" data-act="proud">
+    <p>Finished the service with an honours diploma.</p>
   </div>
+
+  <h3 class="when">Tele2, 2016 to 2019</h3>
+  <div class="beat" data-spot="desk" data-act="talk">
+    <p>Client business manager at Tele2: business clients, sales, catching fraud, blocking stolen phones.</p>
   </div>
-  <div class="tools">
-    <h2>What I work with</h2>
-    <div class="cols">
-      <div><h3>Running programs</h3><p>Roadmaps and quarterly planning, risks and dependencies, release trains, stakeholder reporting, incident management, Scrum, Kanban, Lean</p></div>
-      <div><h3>Infrastructure</h3><p>Linux (RHEL), Puppet, AWS, Docker, Kafka, RabbitMQ, Redis, Cassandra, ELK, CrowdStrike, monitoring and alerting</p></div>
-      <div><h3>Code</h3><p>C# and .NET, WPF and AutoCAD professionally. C++ and Java from university. TypeScript and Python at home, together with AI agents</p></div>
-      <div><h3>Languages</h3><p>Lithuanian (native), English (fluent), Russian (good)</p></div>
-    </div>
+  <div class="beat" data-spot="desk" data-act="proud">
+    <p>I was good at it. I like talking to people.</p>
+  </div>
+  <div class="beat" data-spot="desk" data-act="talk">
+    <p>The rules let us use any surname on a call.</p>
+  </div>
+  <div class="beat long" data-spot="desk" data-act="idle" data-toy="call">
+    <p>So I used a new one every time. Famous ones too.</p>
+    <form id="call" class="toy badge" novalidate>
+      <p id="call-count" class="badge-count">Call 1</p>
+      <p class="badge-name hand">Denas <output id="call-name" for="surname"></output></p>
+      <label for="surname">Your turn. Who am I on the next call?</label>
+      <input id="surname" name="surname" type="text" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="any famous surname" aria-describedby="call-note">
+      <button class="plate" type="submit">Take the call</button>
+      <p id="call-note" class="badge-note" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <div class="beat" data-spot="books" data-act="point">
+    <p>Alongside work: BSc in Informatics, Vytautas Magnus University, 2016 to 2021.</p>
   </div>
 </section>
 
-<section class="stop hero end" id="next" data-scene="night">
-  <div class="title">
-    <h2>I make big plans happen.</h2>
-    <p class="role">Strategy, people and technology in one seat. I turn company goals into clear plans, bring the right teams together and stay until it's delivered.</p>
-    <p class="role"><b>50+ teams. 4,000+ servers. One habit:</b> everyone knows where we're going, why it matters and what comes next.</p>
-    <p class="go"><a class="btn" href="https://www.linkedin.com/in/denas-kinderis">Let's talk on LinkedIn</a><a class="btn ghost" href="https://github.com/SorrowMmussy">GitHub</a><a class="btn ghost" href="#start">Ride again</a></p>
+<section id="pvcase" class="stop" data-scene="solar" data-focus="0.5 0.5" aria-labelledby="pvcase-name">
+  <h2 id="pvcase-name" class="nameboard hung">PVcase <small>2019 to 2021</small></h2>
+  <noscript><img class="still" src="img/solar.webp" width="2400" height="1018" alt="A print of green hills at noon with long rows of solar panels."></noscript>
+
+  <div class="beat" data-spot="arrive" data-act="wave">
+    <p>Then I became a developer.</p>
   </div>
+  <h3 class="when">PVcase, 2019 to 2021</h3>
+  <div class="beat" data-spot="board" data-act="talk">
+    <p>.NET engineer and Scrum Master at PVcase. C#, WPF and AutoCAD.</p>
+  </div>
+  <div class="beat long" data-spot="hill" data-act="pointUp" data-toy="park">
+    <p>The product designs solar parks.</p>
+  </div>
+  <div class="beat" data-spot="board" data-act="proud">
+    <p>I moved the company from Kanban to Scrum in three months.</p>
+  </div>
+  <div class="beat" data-spot="board" data-act="talk">
+    <p>The product grew from a startup to more than €2M in revenue.</p>
+  </div>
+  <div class="beat" data-spot="books" data-act="point">
+    <p>And one trip to Edinburgh: Professional Scrum Master II training, 2020.</p>
+  </div>
+</section>
+
+<section id="adroiti" class="stop" data-scene="viaduct" data-focus="0.5 0.5" aria-labelledby="adroiti-name">
+  <h2 id="adroiti-name" class="nameboard hung">Adroiti <small>2021 to 2026</small></h2>
+  <noscript><img class="still" src="img/viaduct.webp" width="2400" height="1018" alt="A print of a wide valley at golden hour with a long stone viaduct."></noscript>
+
+  <h3 class="when">Adroiti Technologies, 2021 to 2026</h3>
+  <div class="beat" data-spot="arrive" data-act="wave">
+    <p>Adroiti. Five years: platform reliability lead, program manager, release train engineer.</p>
+  </div>
+  <div class="beat" data-spot="signal" data-act="pointUp">
+    <p>6 Ops teams and 9 Engineering teams, on one timetable.</p>
+  </div>
+  <div class="beat" data-spot="signal" data-act="talk">
+    <p>A company-wide Linux overhaul. On-prem systems to the cloud. Monitoring, alerting, CrowdStrike.</p>
+  </div>
+
+  <h3 class="when">The project on fire</h3>
+  <div class="beat" data-spot="crates" data-act="point">
+    <p>Then a US food bank project. I stepped in two days before go-live.</p>
+  </div>
+  <div class="beat long" data-spot="crates" data-act="idle" data-toy="fire">
+    <p>Half of it was not working.</p>
+  </div>
+  <div class="beat" data-spot="crates" data-act="talk">
+    <p>About 18 hours a day, for nearly two months. Then it was done.</p>
+  </div>
+  <div class="beat" data-spot="crates" data-act="proud">
+    <p>The client was so happy that the project came back to Adroiti from another vendor.</p>
+  </div>
+  <div class="beat" data-spot="books" data-act="point">
+    <p>Along the way: MSc in Applied Informatics, 2023. PMI Agile Certified Practitioner, 2021. SAFe Release Train Engineer, held until 2025.</p>
+  </div>
+</section>
+
+<!-- Not a stop: this is said on board, while the train rides on. -->
+<section id="serbia" class="leg" aria-labelledby="serbia-name">
+  <h2 id="serbia-name" class="when">In between: Serbia</h2>
+  <div class="beat"><p>In between, I flew to Serbia quite often, for planning weeks.</p></div>
+  <div class="beat"><p>New cultures, new people, hard work.</p></div>
+  <div class="beat"><p>Then back to Lithuania.</p></div>
+</section>
+
+<section id="dkit" class="stop" data-scene="lights" data-focus="0.5 0.5" aria-labelledby="dkit-name">
+  <h2 id="dkit-name" class="nameboard hung">DK IT Solutions <small>2026 to now</small></h2>
+  <noscript><img class="still" src="img/lights.webp" width="2400" height="1018" alt="A print of a bay at dusk with small islands and lighthouses."></noscript>
+
+  <h3 class="when">MB DK IT Solutions, April 2026 to now</h3>
+  <div class="beat" data-spot="arrive" data-act="wave">
+    <p>Now I work for myself: DK IT Solutions.</p>
+  </div>
+  <div class="beat" data-spot="bay" data-act="pointUp">
+    <p>One global company is moving to modern Linux. 4,000+ servers, several data centres. I run the move.</p>
+  </div>
+  <div class="beat long" data-spot="lever" data-act="idle" data-toy="lights">
+    <p>Nobody does that by hand. I drive the upgrade of the automation that manages them.</p>
+  </div>
+  <div class="beat" data-spot="lever" data-act="talk">
+    <p>And I still step into projects that are on fire, and get them moving again.</p>
+  </div>
+</section>
+
+<section id="proga" class="stop" data-scene="garden" data-focus="0.5 0.5" aria-labelledby="proga-name">
+  <h2 id="proga-name" class="nameboard hung">Proga.lt <small>2026 to now</small></h2>
+  <noscript><img class="still" src="img/garden.webp" width="2400" height="1018" alt="A print of an orchard in the evening, set for a celebration, with lanterns between the trees."></noscript>
+
+  <h3 class="when">Proga.lt, May 2026 to now</h3>
+  <div class="beat" data-spot="arrive" data-act="wave">
+    <p>Proga.lt. Four of us: me, a friend, and a married couple.</p>
+  </div>
+  <div class="beat" data-spot="arch" data-act="talk">
+    <p>At their wedding, the invite was a simple website. The groom is a developer. He made it himself.</p>
+  </div>
+  <div class="beat" data-spot="arch" data-act="point">
+    <p>I loved it. I told him: you should make it a product.</p>
+  </div>
+  <div class="beat" data-spot="arch" data-act="shrug">
+    <p>He never got round to it.</p>
+  </div>
+  <div class="beat" data-spot="table" data-act="talk">
+    <p>Later the other friend said: let's start a company, but I have no idea what.</p>
+  </div>
+  <div class="beat" data-spot="table" data-act="idea">
+    <p>I had one. I asked the groom if he minded.</p>
+  </div>
+  <div class="beat" data-spot="table" data-act="proud">
+    <p>He joined, happily, to turn his own wedding invite into a product.</p>
+  </div>
+  <div class="beat long" data-spot="table" data-act="give" data-toy="invite">
+    <p>Now it is a wedding planner with smart invites.</p>
+  </div>
+</section>
+
+<section id="workshop" class="stop" data-scene="home" data-focus="0.5 0.5" aria-labelledby="workshop-name">
+  <h2 id="workshop-name" class="nameboard hung">The workshop <small>Nights</small></h2>
+  <noscript><img class="still" src="img/home.webp" width="2400" height="1018" alt="A print of a wooden house at night with one round attic window lit."></noscript>
+
+  <div class="beat" data-spot="arrive" data-act="pointUp">
+    <p>Home. The nights belong to the workshop in the attic.</p>
+  </div>
+  <div class="beat" data-spot="rack" data-act="point">
+    <p>It started as one NAS.</p>
+  </div>
+  <div class="beat" data-spot="rack" data-act="talk">
+    <p>Then Jellyfin for the TVs. Then containers, to learn how they work.</p>
+  </div>
+  <div class="beat" data-spot="rack" data-act="proud">
+    <p>Now it is a full rack.</p>
+  </div>
+  <div class="beat long" data-spot="desk" data-act="idle" data-toy="pill">
+    <p>Then the AI boom came, and I took the pill.</p>
+  </div>
+  <div class="beat" data-spot="desk" data-act="talk">
+    <p>A self-hosted AI command line, and many projects cooking.</p>
+  </div>
+  <div class="beat" data-spot="dog" data-act="pet">
+    <p>The dog sleeps here.</p>
+  </div>
+  <div class="beat" data-spot="dog" data-act="talk">
+    <p>Off work: trekking. I walked 100 km in 24 hours. Also PC games, and cooking.</p>
+  </div>
+</section>
+
+<section id="hello" class="hello wide" data-scene="night" data-focus="0.5 0.5" aria-labelledby="hello-name">
+  <h2 id="hello-name">I make big plans happen.</h2>
+  <p class="role">Strategy, people and technology in one seat. I turn company goals into clear plans, bring the right teams together and stay until it's delivered.</p>
+  <p class="role"><b>50+ teams. 4,000+ servers. One habit:</b> everyone knows where we're going, why it matters and what comes next.</p>
+  <nav class="signs" aria-label="Say hello">
+    <a class="sign blue" href="https://www.linkedin.com/in/denas-kinderis">
+      <strong>Say hello</strong>
+      <span>On LinkedIn.</span>
+    </a>
+    <a class="sign red" href="https://github.com/SorrowMmussy">
+      <strong>Read the code</strong>
+      <span>On GitHub.</span>
+    </a>
+  </nav>
+  <p class="row">
+    <a class="plate" href="cv.html">Just the CV</a>
+    <a class="plate quiet" href="#doors">Ride again</a>
+  </p>
 </section>
 </main>
+
+<!-- What a toy answers is said here, in his bubble: "Denas Anyone speaking." -->
+<p id="aside" class="hand" aria-live="polite"></p>
+
+<!-- Some things drawn on the stage can be pressed. These invisible buttons sit over them, for keyboards too. -->
+<button id="whistle" class="over" type="button" aria-label="Blow the train whistle"></button>
+<button id="diploma" class="over" type="button" aria-label="A roll of paper is leaning against the target" hidden></button>
+<p id="stub" class="stub hand" aria-live="polite" hidden></p>
+
+<dialog id="keys" aria-labelledby="keys-name">
+  <h2 id="keys-name">Keys</h2>
+  <dl>
+    <div><dt><kbd>?</kbd></dt><dd>This list</dd></div>
+    <div><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next and previous thing he says</dd></div>
+    <div><dt><kbd>w</kbd></dt><dd>Blow the whistle</dd></div>
+    <div><dt><kbd>s</kbd></dt><dd>Sound on or off</dd></div>
+  </dl>
+  <form method="dialog"><button class="plate">Close</button></form>
+</dialog>
 </body>
 </html>

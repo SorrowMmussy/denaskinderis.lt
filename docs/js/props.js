@@ -1,0 +1,79 @@
+/* What the things on the platforms have in common: flat shapes with a brown outline, like the train,
+   standing a little behind where he walks. The stops draw their own props with these. */
+
+import { TAU } from './maths.js';
+import { seen, view } from './view.js';
+
+export const OUTLINE = '#34201d';
+export const WOOD = '#a0703f';
+export const DARK_WOOD = '#7d5530';
+export const PAPER = '#f7f6f1';
+export const CHALK = '#fbfaf4';          // a white paint marker, for notes over the dark half of a painting
+export const NAVY = '#1c2642';
+
+/* One man height: every prop is sized in these, so it fits him on any screen. */
+export function unit() {
+  return view.manHeight;
+}
+
+/* Everything stands a little behind where he walks, so he passes in front of it. */
+export function floor() {
+  return view.earthY - view.manHeight * 0.05;
+}
+
+/* Is this x too far off the edge of the picture to be worth drawing? */
+export function outOfSight(x, margin = 2) {
+  const { left, right } = seen();
+  return x < left - view.manHeight * margin || x > right + view.manHeight * margin;
+}
+
+export function outlined(ctx, colour, shape) {
+  ctx.beginPath();
+  shape();
+  ctx.fillStyle = colour;
+  ctx.fill();
+  ctx.strokeStyle = OUTLINE;
+  ctx.lineWidth = Math.max(0.8, view.manHeight * 0.016);
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+}
+
+/* Like the distance posts beside a railway, but counting years. */
+export function yearPost(ctx, x, year) {
+  if (outOfSight(x)) return;
+  const size = unit();
+  const base = floor();
+  outlined(ctx, '#e9e6da', () => ctx.rect(x - size * 0.025, base - size * 0.36, size * 0.05, size * 0.36));
+  outlined(ctx, PAPER, () => ctx.roundRect(x - size * 0.19, base - size * 0.52, size * 0.38, size * 0.17, size * 0.025));
+  ctx.fillStyle = NAVY;
+  ctx.font = `800 ${size * 0.115}px "Funnel Sans", system-ui, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(year, x, base - size * 0.43);
+}
+
+/* A plain desk: two legs and a top. Returns the height of the top, for what stands on it. */
+export function desk(ctx, x, width = 0.92) {
+  const size = unit();
+  const base = floor();
+  const top = base - size * 0.6;
+  outlined(ctx, DARK_WOOD, () => ctx.rect(x - size * (width / 2 - 0.08), top, size * 0.07, size * 0.6));
+  outlined(ctx, DARK_WOOD, () => ctx.rect(x + size * (width / 2 - 0.15), top, size * 0.07, size * 0.6));
+  outlined(ctx, WOOD, () => ctx.roundRect(x - size * width / 2, top - size * 0.07, size * width, size * 0.08, size * 0.02));
+  return top - size * 0.07;
+}
+
+/* Light, for after dusk: drawn over the evening wash, so it is the one thing that is not dimmed. */
+export function glow(ctx, x, y, radius, colour, strength = 1) {
+  if (strength <= 0) return;
+  const light = ctx.createRadialGradient(x, y, 0, x, y, radius);
+  light.addColorStop(0, `rgb(${colour} / ${0.55 * strength})`);
+  light.addColorStop(1, `rgb(${colour} / 0)`);
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.fillStyle = light;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, TAU);
+  ctx.fill();
+  ctx.restore();
+}

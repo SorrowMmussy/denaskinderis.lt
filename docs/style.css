@@ -1,115 +1,740 @@
-@font-face{font-family:Klee;src:url(fonts/klee-one-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:Funnel;src:url(fonts/funnel-sans-latin-wght-normal.woff2) format("woff2");font-weight:300 800;font-display:swap}
-:root{--paper:#f7f0df;--ink:#26352f;--soft:#4c5b52;--moss:#35593f;--mustard:#d9a93a;--brick:#9c3f2a;--line:#cfc4a8;--night:#0d2327;--bar:60px;--ground:120px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding:var(--bar) 0 calc(var(--ground) + 20px);background:#cfdcd6;-webkit-text-size-adjust:100%}
-body{margin:0;font:400 1.0625rem/1.55 Funnel,system-ui,sans-serif;color:var(--ink);overflow-x:hidden}
-h1,h2,h3{font-family:Klee,Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance;-webkit-text-stroke:.02em currentColor}
-p,ul,dl,dd,ol{margin:0;padding:0}
-a{color:var(--moss);text-underline-offset:.18em}
-:focus-visible{outline:3px solid var(--brick);outline-offset:3px;border-radius:4px}
-.skip{position:fixed;left:12px;top:-80px;z-index:30;background:var(--paper);padding:12px 18px;border-radius:6px}
-.skip:focus{top:8px}
+@import url(fonts/fonts.css);
 
-#world{position:fixed;inset:0;overflow:hidden;background:#cfdcd6}
-#world div{position:absolute;top:0;left:0;height:100%;background-size:cover;background-position:center;will-change:transform}
-#world div+div{-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-#stage{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
-#toot{position:fixed;z-index:6;left:0;bottom:0;border:0;background:none;cursor:pointer;padding:0}
-#veil{position:fixed;inset:0;z-index:6;background:var(--night);opacity:0;pointer-events:none}
-html:not(.js) #world{background:url(img/hero.webp) center/cover}html:not(.js) #toot{display:none}
+/* The ride, played. One stylesheet for index.html; the CV has its own (cv.css).
 
-.bar{position:fixed;inset:0 0 auto;height:var(--bar);z-index:10;background:var(--paper);border-bottom:2px solid var(--moss);display:flex;align-items:center;gap:28px;padding:0 20px}
-.me{font:600 1.15rem Klee,serif;color:var(--ink);text-decoration:none;white-space:nowrap}
-.line{position:relative;flex:1;min-width:0}
-.line ol{list-style:none;display:grid;grid-template-columns:repeat(8,1fr)}
-.line a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:56px;padding-bottom:5px;text-decoration:none;color:var(--soft);font-size:.8125rem;line-height:1.2;white-space:nowrap}
-.line a b{display:none}
-.line a:before{content:"";position:absolute;top:13px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:3px solid var(--moss)}
-.line a:hover,.line a[aria-current]{color:var(--ink)}.line a[aria-current]{font-weight:650}
-.line a.done:before{background:var(--moss)}
-.rail{position:absolute;top:18px;left:6.25%;right:6.25%;height:3px;background:var(--moss)}
-#marker{position:absolute;left:0;top:-8px;width:28px;height:18px;margin-left:-14px;border-radius:2px;background:linear-gradient(#fdb913 33.4%,#006a44 33.4% 66.7%,#c1272d 66.7%);border:2px solid var(--ink);z-index:1;pointer-events:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:8px;background:var(--moss);color:#fffaf0;text-decoration:none;font-weight:600;border:2px solid var(--moss);transition:background-color .16s}
-.btn:hover{background:#274530}
-.btn.ghost{background:var(--paper);color:var(--moss)}.btn.ghost:hover{background:#ebe1c8}
-.btn.small{min-height:44px;padding:6px 14px;font-size:.9375rem;white-space:nowrap}
+   Colours: navy is every line a pen would draw, red is the pencil that underlines (and the arms of
+   his glasses). The enamel colours are for station signs, which is what every control here is. */
+:root {
+  --ink: #1c2642;
+  --red: #b5362a;
+  --enamel-blue: #1f3f77;
+  --enamel-red: #b5362a;
+  --enamel-white: #f7f6f1;
+  --paper: #fff;
+  --sky: #cfdcd6;
+  --muted: #4d566f;
 
-main{position:relative}
-.stop{position:relative;z-index:2;min-height:165vh;display:flex;align-items:center;padding:calc(var(--bar) + 24px) clamp(16px,7vw,120px) calc(var(--ground) + 150px)}
-.stop.right{justify-content:flex-end}
-.hero{min-height:100vh;min-height:100svh;align-items:flex-start;padding-top:calc(var(--bar) + clamp(28px,8vh,90px))}
-#start{margin-bottom:45vh}
-.end{min-height:100vh;margin-top:65vh}
-#home{min-height:235vh;align-items:flex-start;padding-top:60vh}#home .sheet{width:min(100%,420px)}
-.title{max-width:660px}
-.title h1,.title h2{font-size:clamp(2.9rem,7.2vw,5.6rem);letter-spacing:-.02em;line-height:1.02}
-.role{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.4;max-width:34em;margin-top:18px;font-weight:450;text-wrap:pretty}
-.facts{display:flex;gap:clamp(18px,3vw,40px);margin-top:26px}
-.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;max-width:11.5em}
-.facts dd{-webkit-text-stroke:.02em currentColor;margin-bottom:4px;font:600 clamp(1.7rem,3vw,2.4rem)/1.1 Klee,serif}
-.facts dt{font-size:.9375rem;line-height:1.3;font-weight:450}
-.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.end .title{color:#f4efdf}.end .title h2{font-size:clamp(2.5rem,5.6vw,4.6rem)}.end .title{max-width:720px}.end .role+.role{margin-top:12px}
-
-.sheet{width:min(100%,540px);background:var(--paper);border-radius:6px;padding:clamp(22px,3vw,36px);border-top:8px solid var(--moss);box-shadow:0 14px 34px rgb(20 34 30/.24)}
-.when{font:600 1.1rem Klee,serif;color:var(--brick)}
-.sheet h2{font-size:clamp(1.65rem,2.8vw,2.2rem);margin:4px 0 10px}
-.who{color:var(--soft);margin-bottom:14px;font-weight:500}
-.steps{list-style:none;display:grid;gap:10px}
-.steps li{padding-left:20px;position:relative}
-.steps li:before{content:"";position:absolute;left:0;top:.52em;width:9px;height:9px;border-radius:50%;background:var(--mustard)}
-.study{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--soft);font-size:1rem}
-
-
-.room{position:relative;z-index:8;background:var(--night);color:#eee8d6;padding:calc(var(--bar) + 48px) 0 90px}
-.roomhead,.tools{width:min(1180px,100% - 40px);margin-inline:auto}
-.roomhead h2,.tools h2{font-size:clamp(2rem,4vw,3.1rem)}
-.roomhead p{margin:10px 0 26px;font-size:1.15rem;max-width:36em}
-.pic{position:relative;overflow:hidden}.pic img{display:block;width:100%;height:auto}
-.lamp{position:absolute;left:24%;top:30%;width:28%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#ffc46a70,#ffb04a00 68%);mix-blend-mode:screen;animation:lamp 5s ease-in-out infinite}
-.led{position:absolute;width:.4%;aspect-ratio:1;border-radius:50%;background:#c9ff7a;box-shadow:0 0 8px 2px #9be24a;animation:led 1.7s steps(2) infinite}
-.led.a{left:21.4%;top:70.6%}.led.b{left:18.2%;top:47.9%;animation-duration:.9s}.led.c{left:12.1%;top:50.6%;animation-duration:2.6s}
-.zz{position:absolute;left:47.5%;top:76%;font:600 clamp(14px,2vw,24px) Klee,serif;color:#eee8d6}
-.zz i{position:absolute;font-style:normal;opacity:0;animation:zz 4.5s linear infinite}.zz i:nth-child(2){animation-delay:1.5s}.zz i:nth-child(3){animation-delay:3s}
-@keyframes lamp{50%{opacity:.72}}@keyframes led{50%{opacity:.15}}
-@keyframes zz{0%{transform:none;opacity:0}20%{opacity:.8}100%{transform:translate(-26px,-64px) scale(1.4);opacity:0}}
-.room :focus-visible{outline-color:#ffd877}
-.desk{width:min(1180px,100% - 40px);margin-inline:auto}
-.window{border:1px solid #35514f;border-radius:12px;overflow:hidden;background:#143034;box-shadow:0 18px 50px rgb(0 0 0/.35)}
-.pan{position:relative;transition:transform 1.6s cubic-bezier(.4,0,.2,1),transform-origin 1.6s cubic-bezier(.4,0,.2,1)}.js .pan{transform:scale(1.16)}
-.dots button{position:absolute;left:var(--x);top:var(--y);width:44px;height:44px;margin:-22px;border:0;padding:0;background:none;cursor:pointer}
-.dots button:before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--paper);border:3px solid #26352f;transition:inset .25s,background-color .25s}
-.dots button:hover:before{inset:11px}.dots button[aria-pressed=true]:before{inset:10px;background:var(--mustard)}
-.dots button[aria-pressed=true]:after{content:"";position:absolute;inset:10px;border-radius:50%;border:2px solid #ffd877;animation:ring 2.2s ease-out infinite}
-@keyframes ring{to{transform:scale(2.4);opacity:0}}
-.notes{padding:clamp(20px,2.4vw,34px);min-height:230px}
-.js .notes article[hidden]{display:none}.notes article{animation:note .5s}@keyframes note{from{opacity:0;transform:translateY(8px)}}
-.notes h3{font-size:1.6rem;margin-bottom:6px}.notes p{max-width:44em;font-size:1.0625rem}
-.notes .kit{margin-top:10px;color:#e6c271;font-size:1rem}
-.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}html:not(.js) .pills,html:not(.js) .dots{display:none}
-.pills button{position:relative;overflow:hidden;isolation:isolate;min-height:44px;padding:8px 20px;border-radius:22px;border:1px solid #35514f;background:#1b3b3f;color:#eee8d6;font:500 1rem Funnel,sans-serif;cursor:pointer}
-.pills button:hover{border-color:#e6c271}.pills [aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-.pills [data-k]:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--mustard);transform:scaleX(0);transform-origin:left}
-.touring .pills [aria-pressed=true]:before{animation:fill 9s linear forwards paused}.touring.seen .pills [aria-pressed=true]:before{animation-play-state:running}.touring .window:hover~.pills [aria-pressed=true]:before{animation-play-state:paused}
-@keyframes fill{to{transform:scaleX(1)}}
-#play{width:44px;padding:0;border-radius:50%}#play:before{content:"";position:absolute;left:50%;top:50%;width:13px;height:14px;transform:translate(-40%,-50%);background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
-.touring #play:before{transform:translate(-50%,-50%);clip-path:none;background:linear-gradient(90deg,currentColor 35%,transparent 35% 65%,currentColor 65%)}
-.tools{margin-top:70px;padding-top:50px;border-top:1px solid #35514f}
-.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 56px;margin-top:26px}
-.cols h3{font-size:1.35rem;color:#e6c271;margin-bottom:6px}
-
-@media(min-width:1000px){.desk,.roomhead,.tools{width:min(1360px,100% - 80px,164vh)}@media(max-height:760px){.desk,.roomhead,.tools{width:min(1360px,100% - 80px,146vh)}.room{padding-top:calc(var(--bar) + 18px)}.pills{margin-top:12px}}.window{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);align-items:stretch}.notes{align-self:center}.room{padding-top:calc(var(--bar) + 30px)}.cols{grid-template-columns:repeat(4,1fr);gap:36px}}
-@media(max-width:1080px){.line a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.line a b{display:block;font-weight:500}}
-@media(max-width:700px){
- :root{--ground:84px}
- .bar{gap:10px;padding:0 12px}.me{display:none}.line a b{font-size:0}.line a:before,.rail{margin-top:8px}
- .facts{gap:14px}.facts dt{font-size:.875rem}
- .stop:not(.hero,#home){min-height:175vh}
- .js .pan{transform:scale(1.3)}.dots button:before{inset:16px}.pills{gap:8px}.pills button{padding:8px 15px}
- .cols{grid-template-columns:1fr}.notes{min-height:285px}.roomhead p{margin-bottom:18px}
+  --top: 56px;               /* height of the strip with the name and the CV switch */
+  --hand-edge: 255px 15px 225px 15px / 15px 225px 15px 255px;   /* an outline nobody drew with a ruler */
+  --ease-out: cubic-bezier(.2, 0, 0, 1);
+  --swing: cubic-bezier(.3, 1.6, .5, 1);
 }
-@media(max-height:760px){.end .title h2{font-size:clamp(2.2rem,4.4vw,3.2rem)}.end .role{font-size:1.1rem;margin-top:12px}.roomhead h2{font-size:1.9rem}.roomhead p{margin:4px 0 14px;font-size:1rem;max-width:none}.sheet{padding:18px 24px;font-size:1rem;line-height:1.45}.sheet h2{font-size:1.6rem;margin:0 0 6px}.who{margin-bottom:8px}.steps{gap:6px}.study{margin-top:10px;padding-top:8px;font-size:.9375rem}.facts{display:none}.hero{padding-top:calc(var(--bar) + 26px)}.title h1,.title h2{font-size:clamp(2.6rem,6vw,4.6rem)}.go{margin-top:20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lamp,.led,.zz i,.notes article,.dots button:after{animation:none!important}.js .pan{transform:none;transition:none}.btn{transition:none}}
-@media print{#veil,#world,#stage,#toot,.bar,.pic,.pills{display:none}.sheet,.title{opacity:1!important;transform:none!important}.stop{min-height:0!important;margin:0!important;padding:12px!important}.room,.end .title{background:none;color:#000}}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--sky);
+  -webkit-text-size-adjust: 100%;
+}
+/* Links inside the page glide, and the train rides along. main.js adds this once the page has settled:
+   someone arriving by a link to a stop should land on it at once. */
+html.glides { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 "Funnel Sans", system-ui, sans-serif;
+}
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+
+a { color: inherit; text-underline-offset: .18em; }
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* His handwriting. Shantell Sans can bounce letters off the baseline and loosen their shapes. */
+.hand {
+  font-family: "Shantell Sans", "Segoe Print", "Bradley Hand", cursive;
+  font-variation-settings: "BNCE" 12, "INFM" 40;
+  font-weight: 500;
+}
+
+.skip {
+  position: fixed;
+  left: 12px;
+  top: -80px;
+  z-index: 30;
+  padding: 12px 18px;
+  background: var(--enamel-white);
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+}
+.skip:focus { top: 8px; }
+
+
+/* ---- The stage: paintings, two canvases, and the few things that float over them ---- */
+
+#world {
+  position: fixed;
+  inset: 0;
+  background: var(--sky);
+  will-change: transform;               /* stage.js moves the camera in on it at every stop */
+}
+
+/* One screen print per stop, side by side. stage.js makes them, slides them and fetches each when it is near. */
+.painting {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+}
+
+/* Each print fades in over the one before it along its left third, so the ride has no seam. */
+.painting + .painting {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%);
+  mask-image: linear-gradient(90deg, transparent, #000 30%);
+}
+
+/* Paper grain: specks of ink, drawn once as a tile. Baked into the pictures it would triple their size. */
+.grain {
+  position: fixed;
+  inset: 0;
+  opacity: .14;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .13  0 0 0 0 .22  0 0 0 1.5 -.25'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+#sky, #actors {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#sky { z-index: 1; }
+#actors { z-index: 5; }
+
+/* Invisible buttons that sit over things drawn on the canvas, so a keyboard can reach them too (js/over.js). */
+.over {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.over[hidden] { display: none; }
+
+
+/* ---- His words ----
+   A line is a paragraph of the page. lines.js gives it one of two parts to play, and its place:
+   .is-bubble while he says it, .is-kept once he has. */
+
+.js .beat > p,
+.js .when,
+#aside {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 7;
+  width: max-content;
+  margin: 0;
+  overflow-wrap: anywhere;              /* a visitor can type one very long word */
+}
+
+/* Still to come, or of another stop: on the page for a screen reader and for find-in-page, but not in the picture. */
+.js .beat > p:not(.is-bubble, .is-kept),
+.js .when:not(.is-kept),
+#aside:not(.is-bubble) {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.is-bubble {
+  max-width: min(350px, 78vw);
+  padding: 10px 16px 12px;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--hand-edge);
+  font-family: "Shantell Sans", "Segoe Print", "Bradley Hand", cursive;
+  font-variation-settings: "BNCE" 12, "INFM" 40;
+  font-weight: 500;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  text-wrap: balance;
+  /* It grows out of his mouth; it never just appears. */
+  transform-origin: var(--tail, 50%) calc(100% + 14px);
+  animation: say 240ms var(--swing);
+}
+.is-bubble::after {            /* the tail, pointing down at him */
+  content: "";
+  position: absolute;
+  left: calc(var(--tail, 50%) - 9px);
+  bottom: -11px;
+  width: 18px;
+  height: 18px;
+  background: var(--paper);
+  border: solid var(--ink);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) skew(8deg, 8deg);
+}
+@keyframes say {
+  from { scale: .4; opacity: 0; }
+  30% { opacity: 1; }
+}
+
+/* Said already: a strip of paper under the nameboard. It flies there from above his head. */
+.js .beat > p.is-kept {
+  max-width: min(330px, 80vw);
+  padding: 3px 11px 4px;
+  background: var(--enamel-white);
+  box-shadow: 1px 2px 0 rgb(28 38 66 / .3);
+  border-radius: 2px 7px 3px 6px;
+  font-family: "Shantell Sans", "Segoe Print", "Bradley Hand", cursive;
+  font-variation-settings: "BNCE" 8, "INFM" 30;
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.3;
+  rotate: -.6deg;
+  transform-origin: 0 50%;
+  transition: translate 380ms var(--ease-out), opacity 200ms linear;
+}
+.js .beat:nth-of-type(even) > p.is-kept { rotate: .5deg; margin-left: 5px; }
+.js .beat:nth-of-type(3n) > p.is-kept { rotate: -1.1deg; margin-left: 2px; }
+
+/* Who and when: a small enamel plate between the strips. */
+.js .when.is-kept {
+  padding: 2px 9px 3px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--enamel-white);
+  font: 650 .8125rem/1.35 "Funnel Sans", system-ui, sans-serif;
+  transition: translate 380ms var(--ease-out), opacity 200ms linear;
+}
+
+/* More strips than fit: the oldest are tucked up behind the board. Leaving the stop, they all lift away. */
+.js .is-kept.is-old,
+.js .is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+.js .is-bubble.is-leaving { scale: .4; transition: scale 90ms cubic-bezier(.3, 0, 1, 1), opacity 90ms linear; }
+
+
+/* ---- Enamel: the strip at the top, and every button ---- */
+
+.top {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  height: var(--top);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+  pointer-events: none;                 /* the strip has no background, so clicks pass between its parts */
+}
+.top > * { pointer-events: auto; }
+
+.me {
+  margin-right: auto;
+  padding: 10px 4px;
+  font-weight: 750;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--enamel-blue);
+  box-shadow: inset 0 0 0 2px var(--enamel-blue), inset 0 0 0 3.5px var(--enamel-white), 2px 3px 0 rgb(28 38 66 / .35);
+  color: var(--enamel-white);
+  font: 650 .9375rem/1.2 "Funnel Sans", system-ui, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 100ms;
+}
+.plate:hover { background: #17325f; }
+.plate:active { transform: translate(1px, 2px); box-shadow: inset 0 0 0 2px var(--enamel-blue), inset 0 0 0 3.5px var(--enamel-white); }
+
+.plate.quiet {
+  background: var(--enamel-white);
+  box-shadow: inset 0 0 0 2px var(--enamel-white), inset 0 0 0 3.5px var(--ink), 2px 3px 0 rgb(28 38 66 / .35);
+  color: var(--ink);
+}
+.plate.quiet:hover { background: #e9e7de; }
+.plate[hidden] { display: none; }
+
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+
+/* ---- First screen: the two doors ---- */
+
+main > section { position: relative; }
+
+.doors {
+  z-index: 2;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--top) + clamp(12px, 5vh, 56px)) clamp(18px, 7vw, 110px) 46vh;
+  margin-bottom: 55vh;                  /* the ride to the first stop happens in this gap */
+}
+
+.doors h1 {
+  font: 800 clamp(2.5rem, 9.5vh, 5.2rem)/1 "Funnel Sans", system-ui, sans-serif;
+  letter-spacing: -.025em;
+}
+
+.role {
+  max-width: 31em;
+  margin-top: clamp(8px, 1.6vh, 16px);
+  font-size: clamp(1.0625rem, 1.5vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.thought {
+  width: fit-content;
+  margin-top: clamp(14px, 3.4vh, 34px);
+  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+  line-height: 1.25;
+  transform: rotate(-1.3deg);
+  transform-origin: left center;
+}
+
+/* Two station signs hanging from one bar. */
+.signs {
+  position: relative;
+  display: inline-flex;
+  gap: 26px;
+  max-width: 100%;
+  margin-top: clamp(12px, 2.4vh, 22px);
+  padding-top: 20px;
+}
+.signs::before {
+  content: "";
+  position: absolute;
+  inset: 0 -12px auto;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ink);
+}
+
+.sign {
+  --tilt: -1.1deg;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 318px;
+  padding: 18px 24px 20px;
+  border-radius: 12px;
+  color: var(--enamel-white);
+  text-decoration: none;
+  /* The white keyline, four screws, and a hard shadow: enamel signs are flat. */
+  box-shadow: inset 0 0 0 4px var(--plate), inset 0 0 0 6.5px var(--enamel-white), 4px 6px 0 rgb(28 38 66 / .32);
+  background-color: var(--plate);
+  background-image:
+    radial-gradient(circle at 15px 15px, rgb(10 16 34 / .6) 0 2.6px, transparent 3.2px),
+    radial-gradient(circle at calc(100% - 15px) 15px, rgb(10 16 34 / .6) 0 2.6px, transparent 3.2px),
+    radial-gradient(circle at 15px calc(100% - 15px), rgb(10 16 34 / .6) 0 2.6px, transparent 3.2px),
+    radial-gradient(circle at calc(100% - 15px) calc(100% - 15px), rgb(10 16 34 / .6) 0 2.6px, transparent 3.2px);
+  transform: rotate(var(--tilt));
+  transform-origin: 50% -20px;          /* it swings from the bar, not from its own middle */
+}
+.sign.blue { --plate: var(--enamel-blue); }
+.sign.red { --plate: var(--enamel-red); --tilt: .9deg; }
+
+.sign::before, .sign::after {           /* the two hooks */
+  content: "";
+  position: absolute;
+  top: -20px;
+  width: 3px;
+  height: 22px;
+  background: var(--ink);
+}
+.sign::before { left: 34px; }
+.sign::after { right: 34px; }
+
+.sign strong {
+  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+}
+.sign span { font-size: .9688rem; line-height: 1.35; font-weight: 450; }
+
+.sign:hover, .sign:focus-visible { animation: swing 900ms var(--ease-out); }
+.sign:active { box-shadow: inset 0 0 0 4px var(--plate), inset 0 0 0 6.5px var(--enamel-white), 2px 3px 0 rgb(28 38 66 / .32); }
+
+@keyframes swing {
+  0% { transform: rotate(var(--tilt)); }
+  22% { transform: rotate(calc(var(--tilt) + 2.6deg)); }
+  48% { transform: rotate(calc(var(--tilt) - 1.7deg)); }
+  72% { transform: rotate(calc(var(--tilt) + .8deg)); }
+  100% { transform: rotate(var(--tilt)); }
+}
+
+/* The three numbers, as three plain sentences. They sit in the sky, where dark text is easy to read. */
+.facts {
+  list-style: none;
+  max-width: 34em;
+  margin-top: clamp(6px, 1.2vh, 12px);
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.45;
+  font-weight: 450;
+  text-wrap: pretty;
+}
+.facts li { display: inline; }
+.facts b { font-weight: 800; }
+
+
+/* ---- A stop ---- */
+
+/* The page is as long as the ride. Each stop is a stretch of it; how tall a stop is decides how much
+   scrolling it takes. Nothing in a stop is in the way of the stage behind it, except its toys. */
+.stop, .leg {
+  pointer-events: none;
+}
+.stop { padding-bottom: 34vh; margin-bottom: 34vh; }   /* the last line gets its moment; then the ride to the next stop */
+.toy, .is-bubble, .is-kept { pointer-events: auto; }
+
+/* The station nameboard is the heading. */
+.nameboard {
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  padding: 9px 22px 11px;
+  border-radius: 9px;
+  background: var(--enamel-white);
+  box-shadow: inset 0 0 0 3px var(--enamel-white), inset 0 0 0 5.5px var(--ink), 3px 5px 0 rgb(28 38 66 / .32);
+  font: 800 clamp(1.5rem, 2.6vw, 2.1rem)/1.1 "Funnel Sans", system-ui, sans-serif;
+  letter-spacing: -.01em;
+}
+.nameboard small {
+  font-size: .9375rem;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+
+/* On the stage a nameboard hangs under the top strip. It drops in when he steps out at its stop
+   and lifts away again when he leaves, so it never rides up the screen across the train. */
+.js .hung {
+  position: fixed;
+  top: calc(var(--top) + 6px);
+  left: clamp(12px, 3vw, 40px);
+  z-index: 6;
+  visibility: hidden;
+  transform: translateY(calc(-100% - var(--top) - 24px)) rotate(-5deg);
+  transform-origin: 18% 0;
+  transition: transform 200ms cubic-bezier(.4, 0, 1, 1), visibility 0s 200ms;
+}
+.js .is-here > .hung {
+  visibility: visible;
+  transform: none;
+  transition: transform 520ms var(--swing);
+}
+
+/* How much scrolling one line takes: a notch or two of a mouse wheel. A line with a toy gets more. */
+.beat { position: relative; min-height: 17vh; }   /* relative: a line that is not on stage waits inside its own beat */
+.beat.long { min-height: 44vh; }
+
+/* The ride between two stops that has something said on it. */
+.leg { padding-block: 16vh; }
+.leg .beat { min-height: 24vh; }
+
+/* The last screen: the same two signs as the first, leading out. */
+.hello {
+  z-index: 2;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--top) + clamp(12px, 5vh, 56px)) clamp(18px, 7vw, 110px) 46vh;
+  color: var(--enamel-white);
+}
+.hello h2 {
+  font: 800 clamp(2.2rem, 8vh, 4.4rem)/1.02 "Funnel Sans", system-ui, sans-serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.hello .role { max-width: 34em; }
+.hello .role b { font-weight: 800; }
+.hello .signs { margin-top: clamp(18px, 3.4vh, 34px); }
+.hello .signs::before { background: var(--enamel-white); }
+.hello .sign::before, .hello .sign::after { background: var(--enamel-white); }
+.hello .row { margin-top: 26px; }
+
+
+/* ---- The toys ---- */
+
+.toy {
+  position: fixed;
+  z-index: 7;
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(.94);
+  transition: opacity 110ms linear, transform 110ms cubic-bezier(.3, 0, 1, 1), visibility 0s 110ms;
+}
+.toy.is-open {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 140ms linear, transform 300ms var(--swing);
+}
+
+/* The range: a small window looking down it. */
+.range {
+  right: clamp(20px, 6vw, 96px);
+  top: calc(var(--top) + clamp(10px, 2vh, 24px));
+  width: min(400px, 30vw, 44vh);
+  transform-origin: 20% 100%;
+}
+#range-view {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 3px solid var(--ink);
+  border-radius: var(--hand-edge);
+  background: #9fcbe6;
+  cursor: crosshair;
+  touch-action: manipulation;           /* a tap fires; a drag still scrolls the page */
+  transition: filter 260ms var(--ease-out);
+}
+.range.no-glasses #range-view { filter: blur(7px); }
+
+/* His glasses, lying on the sill while they are off. */
+.glasses {
+  position: absolute;
+  left: 8%;
+  top: calc(100% - 132px);
+  width: 108px;
+  overflow: visible;
+  opacity: 0;
+  transform: translateY(-46px) scale(1.5);
+  transition: transform 150ms cubic-bezier(.3, 0, 1, 1), opacity 120ms linear;
+  pointer-events: none;
+}
+.range.no-glasses .glasses {
+  opacity: 1;
+  transform: rotate(-7deg);
+  transition: transform 420ms var(--swing), opacity 60ms linear;
+}
+.glasses .lens { fill: rgb(255 255 255 / .35); stroke: #1d2f63; stroke-width: 5; }
+.glasses .bridge { fill: none; stroke: #1d2f63; stroke-width: 5; stroke-linecap: round; }
+.glasses .arm { fill: none; stroke: #c8402f; stroke-width: 5; stroke-linecap: round; }
+
+#range-says {
+  margin: 10px 4px 8px;
+  padding: 2px 10px;
+  width: fit-content;
+  background: var(--paper);
+  border-radius: 8px;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+/* The name badge: a clip, a red band with the call number, the name, and a line to write the next one on. */
+.badge {
+  right: clamp(20px, 7vw, 110px);
+  top: calc(var(--top) + clamp(56px, 12vh, 120px));
+  width: min(330px, 86vw);
+  padding: 0 18px 16px;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 4px 6px 0 rgb(28 38 66 / .3);
+  transform-origin: 50% 0;
+}
+.badge::before {                        /* the clip */
+  content: "";
+  position: absolute;
+  left: calc(50% - 22px);
+  top: -16px;
+  width: 44px;
+  height: 22px;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  background: #aab2c2;
+}
+.badge-count {
+  margin: 0 -18px;
+  padding: 12px 18px 6px;
+  border-radius: 11px 11px 0 0;
+  background: var(--enamel-red);
+  color: var(--enamel-white);
+  font-weight: 700;
+  font-size: .9375rem;
+}
+.badge-name {
+  margin: 10px 0 12px;
+  font-size: 1.7rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.badge-name output:empty::after {       /* nothing typed yet: a line to write on */
+  content: "";
+  display: inline-block;
+  width: 5.5em;
+  border-bottom: 2.5px solid var(--ink);
+}
+.badge label { display: block; font-weight: 650; line-height: 1.3; }
+.badge input {
+  width: 100%;
+  min-height: 46px;
+  margin: 6px 0 10px;
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 1.0625rem "Funnel Sans", system-ui, sans-serif;
+}
+.badge input::placeholder { color: var(--muted); opacity: 1; }
+.badge-note:empty { display: none; }
+.badge-note { margin-top: 8px; color: var(--red); font-weight: 600; font-size: .9375rem; }
+
+/* What has been found so far: a ticket stub lying in the grass. */
+.stub {
+  position: fixed;
+  right: 12px;
+  bottom: 10px;
+  z-index: 8;
+  padding: 3px 12px 4px 16px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-left-style: dashed;
+  border-radius: 3px 8px 8px 3px;
+  font-size: .9375rem;
+  transform: rotate(-3deg);
+}
+
+#keys {
+  width: min(92vw, 400px);
+  padding: 22px 24px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: var(--enamel-white);
+  color: var(--ink);
+}
+#keys::backdrop { background: rgb(28 38 66 / .5); }
+#keys h2 { font-size: 1.4rem; font-weight: 800; }
+#keys dl { margin: 12px 0 18px; }
+#keys dl div { display: flex; gap: 14px; padding: 5px 0; }
+#keys dt { flex: 0 0 4.2em; }
+kbd {
+  display: inline-block;
+  min-width: 1.7em;
+  padding: 0 6px;
+  border: 1.5px solid var(--ink);
+  border-bottom-width: 3px;
+  border-radius: 5px;
+  background: var(--paper);
+  font: 650 .9375rem/1.5 "Funnel Sans", system-ui, sans-serif;
+  text-align: center;
+}
+
+
+/* ---- Phones ---- */
+
+@media (max-width: 699px) {
+  :root { --top: 52px; }
+  .me { font-size: 1rem; }
+  .doors { padding-bottom: 34vh; }
+  .doors h1 { font-size: min(12.4vw, 9.5vh); }      /* the name on one line leaves the train its room */
+  .signs { display: flex; gap: 14px; }
+  .signs::before { inset-inline: -6px; }
+  .sign { flex: 1 1 0; width: auto; padding: 14px 16px 15px; }
+  .sign.red { --tilt: .8deg; }
+  .sign::before { left: 22px; }
+  .sign::after { right: 22px; }
+  .sign strong { font-size: 1.1875rem; }
+  .sign span { font-size: .875rem; }
+  .facts { font-size: 1rem; }
+
+  .range {
+    left: 50%;
+    right: auto;
+    top: calc(var(--top) + 66px);
+    width: min(74vw, 40vh);
+    margin-left: calc(min(74vw, 40vh) / -2);
+  }
+  .badge {
+    left: 50%;
+    right: auto;
+    top: calc(var(--top) + 84px);
+    margin-left: calc(min(330px, 86vw) / -2);
+  }
+  .is-bubble { font-size: 1.0625rem; }
+  .js .beat > p.is-kept { font-size: .9375rem; }
+  /* A toy needs the room the strips hang in. They are back as soon as it is put away. */
+  .has-toy .is-kept { opacity: 0; pointer-events: none; }
+  .glasses { width: 84px; top: calc(100% - 128px); }
+}
+
+/* A short phone: the signs keep their price in minutes and drop the small print, so they clear the train. */
+@media (max-width: 699px) and (max-height: 739px) {
+  .doors { padding-top: calc(var(--top) + 6px); }
+  .role { font-size: 1rem; }
+  .facts { font-size: .9375rem; }
+  .thought { margin-top: 12px; font-size: 1.125rem; }
+  .sign .more { display: none; }
+}
+
+
+/* ---- Less motion: scenes switch, nothing swings or drifts ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  html, html.glides { scroll-behavior: auto; }
+  .sign:hover, .sign:focus-visible { animation: none; }
+  .toy, .toy.is-open, .glasses, .range.no-glasses .glasses, #range-view,
+  .js .hung, .js .is-here > .hung, .js .is-kept, .js .is-leaving { transition: none; }
+  .is-bubble { animation: none; }
+}
+
+
+/* ---- No JavaScript: the same words, as a page ---- */
+
+html:not(.js) #world { background: url(img/hero.webp) center / cover; }
+html:not(.js) #sky,
+html:not(.js) #actors,
+html:not(.js) #aside,
+html:not(.js) .over,
+html:not(.js) #sound,
+html:not(.js) .stub,
+html:not(.js) .toy { display: none; }
+html:not(.js) .doors { margin-bottom: 0; padding-bottom: 60px; min-height: 0; }
+html:not(.js) .stop, html:not(.js) .leg, html:not(.js) .hello {
+  z-index: 2;
+  max-width: 720px;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+  background: var(--enamel-white);
+  color: var(--ink);
+  pointer-events: auto;
+}
+html:not(.js) .nameboard { margin: 0 0 16px; }
+html:not(.js) .still { display: block; width: 100%; height: auto; margin-bottom: 18px; border: 3px solid var(--ink); }
+html:not(.js) .beat { min-height: 0; margin: 6px 0; }
+html:not(.js) .when { margin-top: 20px; font-size: 1.125rem; }
+html:not(.js) .hello .signs::before,
+html:not(.js) .hello .sign::before, html:not(.js) .hello .sign::after { background: var(--ink); }
+
+@media print {
+  #world, .grain, #sky, #actors, #aside, .top, .stub, .toy, .signs, .over { display: none; }
+  .doors, .stop, .leg, .hello, .beat { min-height: 0; margin: 0; padding: 0; color: #000; }
+  .js .beat > p, .js .when { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; white-space: normal !important; translate: none !important; }
+}
