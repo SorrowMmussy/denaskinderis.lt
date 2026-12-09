@@ -50,6 +50,7 @@ main{position:relative}
 .facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;max-width:11.5em}
 .facts dd{-webkit-text-stroke:.02em currentColor;margin-bottom:4px;font:600 clamp(1.7rem,3vw,2.4rem)/1.1 Klee,serif}
 .facts dt{font-size:.9375rem;line-height:1.3;font-weight:450}
+#start .title{max-width:860px}#start .role+.role{margin-top:10px;font-size:clamp(1.05rem,1.45vw,1.2rem)}.role.lead{font-weight:600;max-width:none}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .end .title{color:#f4efdf}.end .title h2{font-size:clamp(2.5rem,5.6vw,4.6rem)}.end .title{max-width:720px}.end .role+.role{margin-top:12px}
 
