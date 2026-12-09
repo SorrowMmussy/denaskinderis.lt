@@ -55,13 +55,13 @@ export const kaunas = {
   far(ctx, stop, time) {
     const [tipX, tipY] = [paintingX(stop, TOWER[0]), paintingY(TOWER[1])];
     const high = paintingY(1) - paintingY(0);
-    noteAt(ctx, stop, [tipX - high * 0.04, tipX + high * 0.04], () => inkTheCastle(ctx, [tipX, tipY], high));
+    noteAt(ctx, stop, 'castle', [tipX - high * 0.04, tipX + high * 0.04], () => inkTheCastle(ctx, [tipX, tipY], high));
 
     // The word sits up and to the left of the tower. A phone's close-up cuts the painting off there, so on a phone it is to the right.
     const size = view.small ? high * 0.024 : Math.max(16, unit() * 0.24);
     const wordX = view.small ? tipX + high * 0.034 : paintingX(stop, 0.262);
     const wordY = view.small ? tipY - high * 0.03 : paintingY(0.44);
-    noteAt(ctx, stop, [wordX, wordX + writingWidth('home', size)], () => {
+    noteAt(ctx, stop, 'home', [Math.min(wordX, tipX - high * 0.03), Math.max(wordX + writingWidth('home', size), tipX + high * 0.03)], () => {
       penWrite(ctx, 'home', wordX, wordY, { size, tilt: -0.06 });
       if (view.small) penArrow(ctx, [wordX + size * 0.9, wordY + size * 0.35], [tipX + high * 0.024, tipY + high * 0.02], { bend: -size * 0.5, seed: 17, width: 2 });
       else penArrow(ctx, [wordX + size * 2.6, wordY - size * 0.1], [tipX - high * 0.024, tipY - high * 0.012], { bend: size * 0.5, seed: 17 });

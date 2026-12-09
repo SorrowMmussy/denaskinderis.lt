@@ -528,6 +528,11 @@ main > section { position: relative; }
 /* The words stand between the sky and the train, like the ones on the first screen. The section itself must
    not be a layer, or his goodbye bubble would be shut in under the train with them. */
 .hello > :not(.beat) { position: relative; z-index: 2; }
+
+/* The last words wait for him. While the train is still on its way they would slide up over it and
+   could not be read; they appear when he steps out (main.js sets the class, so without it they are simply there). */
+.hello > :not(.beat) { transition: opacity 350ms linear; }
+.still-riding .hello > :not(.beat) { opacity: 0; pointer-events: none; }
 /* His goodbye is said from the platform. It takes no room on the page, so the last screen is exactly one screen. */
 .hello .beat { position: absolute; left: 0; bottom: 0; min-height: 0; }
 @media (max-height: 800px) {             /* a short screen: the same words, closer together */

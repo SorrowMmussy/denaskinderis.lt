@@ -61,7 +61,7 @@ export const adroiti = {
     const deckY = paintingY(view.small ? DECK.y + 0.012 : DECK.y - 0.022);
     const words = '6 Ops + 9 Engineering';
     const size = height * 0.024;
-    noteAt(ctx, stop, [noteX, noteX + writingWidth(words, size)], () => {
+    noteAt(ctx, stop, 'teams', [noteX, noteX + writingWidth(words, size)], () => {
       penWrite(ctx, words, noteX, noteY, { size });
       penArrow(ctx, [noteX + height * 0.1, noteY + height * (view.small ? -0.034 : 0.012)], [noteX + height * 0.13, deckY], { bend: -height * 0.012, seed: 4, width: 2 });
     });

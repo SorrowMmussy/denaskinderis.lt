@@ -67,7 +67,7 @@ export const workshop = {
     const noteY = paintingY(view.small ? 0.6 : 0.34);
     const arrowTo = view.small ? [x - height * 0.02, y + height * 0.075] : [x - height * 0.05, y - height * 0.04];
     const size = height * 0.027;
-    noteAt(ctx, stop, [noteX, noteX + writingWidth('the workshop', size)], () => {
+    noteAt(ctx, stop, 'workshop', [Math.min(noteX, arrowTo[0]), Math.max(noteX + writingWidth('the workshop', size), arrowTo[0])], () => {
       penWrite(ctx, 'the workshop', noteX, noteY, { size, colour: CHALK });
       penArrow(ctx, [noteX + height * 0.09, noteY + (view.small ? -height * 0.03 : height * 0.015)], arrowTo, { bend: height * 0.02, seed: 31, width: 2, colour: CHALK });
     });

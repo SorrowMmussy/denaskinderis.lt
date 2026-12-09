@@ -95,6 +95,9 @@ function followTheStory() {
   doors.inert = where.index > 0;
   document.documentElement.classList.toggle('on-the-line', where.index > 0);   // the small name in the top strip takes over
 
+  // The last words wait for him: they appear when he steps out at the end of the line, not while the train is still on its way.
+  document.documentElement.classList.toggle('still-riding', journey.here !== route.stops.at(-1));
+
   // The switch to the CV lands on the same part of his life.
   switchLink.href = where.index > 0 && where.index < route.stops.length - 1 ? `cv.html#${where.id}` : 'cv.html';
 }

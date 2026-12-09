@@ -45,7 +45,7 @@ Then open DevTools. There is a note in the console.
 
 ## Who made what
 
-The stories, the facts and the direction are mine. AI coding agents wrote most of the code. The landscapes, the engine and its wagons began as pictures from an AI image model; a filter written for this site reprints them as screen prints, with a handful of inks and a dot screen. The traveller, the dog and the props at each stop are drawn in code.
+The stories, the facts and the direction are mine. AI coding agents wrote most of the code. The landscapes, the engine and its wagons began as pictures from an AI image model; a filter written for this site reprints them as flat screen prints: paper, three inks per scene and a navy plate, with no gradients left. The traveller, the dog and the props at each stop are drawn in code.
 
 Fonts: [Shantell Sans](https://github.com/arrowtype/shantell-sans) and [Funnel Sans](https://github.com/Dicotype/Funnel), both under the SIL Open Font License. The licences are in [`docs/fonts`](docs/fonts).
 

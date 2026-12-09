@@ -67,14 +67,15 @@ export function draw(time, seconds) {
   ctx.clearRect(0, 0, view.width, view.height);
   aimAtStage(ctx);
   drawRails();
-  things('platform');
 
-  // Order matters: in the cab he is behind the engine's side; on the ground he is in front of everything.
+  // Order matters. In the cab he is behind the engine's side. What stands on a platform is nearer than the rails,
+  // so a train pulling out passes behind it. On the ground he is in front of everything.
   const man = travellerNow(time);
   traveller.pose({ ...man.goal, says: spokenNow() }, seconds);
   drawWagons(ctx, time);
   if (man.inCab) drawTraveller(man);
   drawEngine(ctx);
+  things('platform');
   if (!man.inCab) drawTraveller(man);
   things('front');
   drawGrass(time);

@@ -68,7 +68,7 @@ export const dkit = {
     const noteY = paintingY(view.small ? 0.44 : 0.462);
     const size = height * 0.026;
     const lamps = at(houseX - (view.small ? 0.02 : 0.03), WATER.top + 0.012);
-    noteAt(ctx, stop, [noteX, noteX + writingWidth('4,000+ servers', size)], () => {
+    noteAt(ctx, stop, 'servers', [Math.min(noteX, lamps[0] - height * 0.02), noteX + writingWidth('4,000+ servers', size)], () => {
       penWrite(ctx, '4,000+ servers', noteX, noteY, { size, colour: NAVY });
       penArrow(ctx, [noteX + height * 0.07, noteY + height * 0.014], lamps, { bend: -height * 0.03, seed: 9, width: 2, colour: NAVY });
     });

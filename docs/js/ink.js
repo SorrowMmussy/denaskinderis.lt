@@ -3,7 +3,8 @@
    The wander comes from a seed, so a line looks the same in every frame instead of wriggling. */
 
 import { distanceTo } from './journey.js';
-import { clamp, seededRandom } from './maths.js';
+import { approach, clamp, seededRandom } from './maths.js';
+import { frame } from './props.js';
 import { backFromScreen, view } from './view.js';
 
 export const INK = '#1c2642';
@@ -99,16 +100,21 @@ export function writingWidth(text, size) {
 }
 
 /* A note on a painting belongs to its stop. It is there while the train stands at the stop and fades as it
-   pulls out, so that nothing written about one place is left hanging over the next. It also fades when the
-   edge of the screen would cut through it: `left` and `right` are its ends, in painting pixels. */
-export function noteAt(ctx, stop, [left, right], write) {
-  const [seenLeft] = backFromScreen(0, 0);
-  const [seenRight] = backFromScreen(view.width, 0);
-  const cutOff = Math.max(seenLeft - left, right - seenRight, 0);
-  const ink = clamp(1 - distanceTo(stop) * 4, 0, 1) * clamp(1 - cutOff / 40, 0, 1);
-  if (ink === 0) return;
+   pulls out, so that nothing written about one place is left hanging over the next. It is also only there
+   whole: when an edge of the screen would cut through it, it fades away, and comes back when there is room.
+   `left` and `right` are its ends, arrow included, in painting pixels. */
+const inkOf = new Map();                 // how much of each note is there now, 0 to 1, by name
+
+export function noteAt(ctx, stop, name, [left, right], write) {
+  const [seenLeft] = backFromScreen(8, 0);
+  const [seenRight] = backFromScreen(view.width - 8, 0);
+  const whole = left >= seenLeft && right <= seenRight;
+  const ink = approach(inkOf.get(name) ?? (whole ? 1 : 0), whole ? 1 : 0, 6, frame.seconds);
+  inkOf.set(name, ink);
+  const there = ink * clamp(1 - distanceTo(stop) * 4, 0, 1);
+  if (there < 0.02) return;
   ctx.save();
-  ctx.globalAlpha *= ink;
+  ctx.globalAlpha *= there;
   write();
   ctx.restore();
 }
