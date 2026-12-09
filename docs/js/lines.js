@@ -92,7 +92,9 @@ function hangTheStrips() {
   let used = 0;
   let full = false;
   for (const strip of strips.reverse()) {              // from the newest up, so it is the old ones that give way
-    const height = strip.offsetHeight + GAP_BETWEEN_STRIPS;
+    // A strip is the bubble's box drawn smaller (see style.css), so it takes up less room than it measures.
+    const small = Number(getComputedStyle(strip).getPropertyValue('--small')) || 1;
+    const height = strip.offsetHeight * small + GAP_BETWEEN_STRIPS;
     full = full || used + height > room;
     strip.classList.toggle('is-old', full);
     if (!full) used += height;
@@ -100,13 +102,20 @@ function hangTheStrips() {
   }
   let y = top;
   for (const strip of strips.reverse()) {
-    if (strip.classList.contains('is-old')) {
-      strip.style.translate = `${left}px ${top - 30}px`;
-    } else {
-      strip.style.translate = `${left}px ${Math.round(y)}px`;
-      y += Number(strip.dataset.height);
-    }
+    const place = strip.classList.contains('is-old') ? top - 30 : Math.round(y);
+    if (!strip.style.translate) putStraightAt(strip, left, place);
+    else strip.style.translate = `${left}px ${place}px`;
+    if (!strip.classList.contains('is-old')) y += Number(strip.dataset.height);
   }
+}
+
+/* A strip that was never a bubble has nowhere to fly from: it starts in its place instead of gliding
+   there from the corner of the screen. */
+function putStraightAt(strip, left, top) {
+  strip.style.transition = 'none';
+  strip.style.translate = `${left}px ${top}px`;
+  strip.getBoundingClientRect();                       // the browser takes note of the place before gliding is allowed again
+  strip.style.transition = '';
 }
 
 /* He has left this stop: its lines lift away with him, then go back to being part of the page. */
