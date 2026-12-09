@@ -114,3 +114,14 @@ main{position:relative}
 @media(max-height:760px){.end .title h2{font-size:clamp(2.2rem,4.4vw,3.2rem)}.end .role{font-size:1.1rem;margin-top:12px}.roomhead h2{font-size:1.9rem}.roomhead p{margin:4px 0 14px;font-size:1rem;max-width:none}.sheet{padding:18px 24px;font-size:1rem;line-height:1.45}.sheet h2{font-size:1.6rem;margin:0 0 6px}.who{margin-bottom:8px}.steps{gap:6px}.study{margin-top:10px;padding-top:8px;font-size:.9375rem}.facts{display:none}.hero{padding-top:calc(var(--bar) + 26px)}.title h1,.title h2{font-size:clamp(2.6rem,6vw,4.6rem)}.go{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lamp,.led,.zz i,.notes article,.dots button:after{animation:none!important}.js .pan{transform:none;transition:none}.btn{transition:none}}
 @media print{#veil,#world,#stage,#toot,.bar,.pic,.pills{display:none}.sheet,.title{opacity:1!important;transform:none!important}.stop{min-height:0!important;margin:0!important;padding:12px!important}.room,.end .title{background:none;color:#000}}
+/* First-visit hint: he says it, an arrow shows it. Leaves for good after the first scroll */
+#hint{opacity:0;transition:opacity .6s;pointer-events:none}
+#hint.on{opacity:1}
+#hint .say{position:fixed;z-index:7;left:0;bottom:0;white-space:nowrap;background:var(--paper);color:var(--ink);font:600 1.05rem/1.3 Klee,serif;padding:9px 14px;border-radius:14px;box-shadow:0 6px 18px rgb(20 34 30/.22)}
+#hint .say::after{content:'';position:absolute;left:16px;bottom:-9px;border:10px solid transparent;border-bottom:0;border-top-color:var(--paper)}
+#hint .down{position:fixed;z-index:7;left:50%;bottom:14px;translate:-50% 0;background:var(--paper);color:var(--ink);font-weight:600;font-size:.95rem;padding:7px 16px 6px;border-radius:99px;text-align:center;box-shadow:0 4px 14px rgb(20 34 30/.2)}
+#hint .down::after{content:'';display:block;width:9px;height:9px;margin:2px auto 3px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;rotate:45deg;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{translate:0 4px}}
+@media(prefers-reduced-motion:reduce){#hint{transition:none}#hint .down::after{animation:none}}
+@media print{#hint{display:none}}
+@media(max-width:560px){#hint .say{font-size:.92rem;padding:7px 12px}}

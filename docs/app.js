@@ -274,7 +274,7 @@ function frame(ms) {
   if (!calm.matches && t > nextPuff) { puff(); nextPuff = t + (Math.abs(vel) > 1 ? .2 : 1.5); }
   for (const p of puffs) { p.age += dt; p.y -= 24 * dt; p.x -= 14 * dt + vel * .8; }
   puffs = puffs.filter(p => p.age < p.life);
-  story(dt, snap, raw); draw(t, dt);
+  story(dt, snap, raw); draw(t, dt); placeHint();
   if (!document.hidden && !calm.matches && dim < 1) wake();
 }
 function wake() { if (!raf) raf = requestAnimationFrame(frame); }
@@ -324,5 +324,16 @@ const settle = () => { const a = links.find(l => l.hash === location.hash); layo
 addEventListener('load', () => { for (const ms of [0, 250, 800, 1500]) setTimeout(settle, ms); });
 document.addEventListener('visibilitychange', wake); calm.addEventListener('change', wake);
 new ResizeObserver(() => { layout(); route(); }).observe($('main'));
+/* First visit: if nobody has scrolled after 3 seconds, he says so and an arrow points down. Both leave for good on the first scroll */
+const hint = $('#hint'), say = hint.querySelector('.say');
+let hintGone = false;
+function placeHint() {
+  if (!hint.classList.contains('on')) return;
+  say.style.visibility = manX === null ? 'hidden' : '';     // only once he is out of the cab and standing on the ground
+  if (manX !== null) say.style.transform = `translate(${Math.round(manX - 22)}px, ${-Math.round(ground * .74 + mh * 1.12)}px)`;
+}
+setTimeout(() => { if (!hintGone && scrollY < 20) { hint.classList.add('on'); placeHint(); wake(); } }, 3000);
+addEventListener('scroll', () => { if (!hintGone && scrollY > 60) { hintGone = true; hint.classList.remove('on'); } }, { passive: true });
+
 layout(); route();
 })();
