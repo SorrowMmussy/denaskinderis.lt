@@ -1,38 +1,37 @@
-<div align="center">
-
 # My CV is a train ride
 
-**[Hop on](https://sorrowmmussy.github.io/denaskinderis.lt/)** &nbsp;·&nbsp; [One-page CV](https://sorrowmmussy.github.io/denaskinderis.lt/cv.html) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/denas-kinderis)
+**[Take the ride](https://denaskinderis.lt)**, or read the [one-page CV](https://denaskinderis.lt/cv.html).
 
-<a href="https://sorrowmmussy.github.io/denaskinderis.lt/"><img src=".github/media/ride.webp" width="800" alt="An old steam engine rides through painted landscapes. At every stop the traveller climbs out and a new wagon floats down on balloons."></a>
+[![The first screen: my name, two station signs that say "Just the CV" and "Meet the person", and a small green steam engine waiting on the rails.](docs/img/share.jpg)](https://denaskinderis.lt)
 
-</div>
+I'm **Denas Kinderis**, a technical program manager for platform reliability and infrastructure, and a former developer. A list of job titles says little about a person, so the site has two doors. One is the CV: one page, two minutes, prints on A4. The other is a train ride through seven stops of my working life, with true stories and one dog.
 
-I'm **Denas Kinderis**, a technical program manager for platform reliability and infrastructure, and a former developer. A list of job titles didn't say much about me, so I made this instead.
+## The ride
 
-You scroll, the train rides. It starts as one rusty engine. Every job adds a wagon, and by the end it's a whole train.
+You scroll, the train rides. At each stop I climb out and tell that part in a few lines, and a wagon joins the train. Every stop has one thing to play with:
 
-| Stop | Years | What joins the train |
+| Stop | Years | What you can do there |
 |---|---|---|
-| UK | 2012 to 2013 | A tool van, from the support desk |
-| Kaunas | 2014 to 2019 | A field wagon, half army, half customer support |
-| PVcase | 2019 to 2021 | A solar wagon, for the .NET years |
-| Adroiti | 2021 to 2026 | A signal wagon, for 15 teams on one timetable |
-| DK IT Solutions | 2026 to now | A server wagon, for 4,000+ machines |
-| Proga.lt | 2026 to now | A party wagon, for weddings and celebrations |
-| Workshop | Nights | My home lab up in the attic, guarded by a Bohemian Shepherd |
+| UK | 2012 to 2013 | Get a fallen database running again |
+| Kaunas | 2014 to 2019 | Shoot five rounds, with my glasses and without |
+| PVcase | 2019 to 2021 | Lay out a solar park on a hill |
+| Adroiti | 2021 to 2026 | Put out a project that is on fire two days before go-live |
+| DK IT Solutions | 2026 to now | Move 4,000+ servers one by one, or pull the lever |
+| Proga.lt | 2026 to now | Open a wedding invitation |
+| The workshop | Nights | Take the red pill, or the blue one |
 
-<div align="center">
-<img src=".github/media/workshop.webp" width="800" alt="The workshop: a painted attic at night with a server rack, two monitors and a Bohemian Shepherd asleep on the rug, next to a short text about each part.">
-</div>
+Four more things are hidden along the line. The engine whistles if you press it.
 
-## Under the hood
+![Three stops of the ride: the shooting range in Kaunas, the burning project at Adroiti, and the attic workshop at night with its small terminal.](docs/img/stops.webp)
 
-Plain HTML, CSS and JavaScript on two canvases. No framework, no build step, no trackers.
+## How it is built
 
-- **The traveller is a puppet with real joints.** Elbows and knees only bend the way yours do, and his feet follow the distance he walks. See [`walker.js`](docs/walker.js).
-- **The train has manners.** It never leaves until he's back in the cab, then it speeds up and brakes smoothly. See [`app.js`](docs/app.js).
-- **Nobody gets left behind.** It works on phones and with a keyboard, and it stays calm if you prefer less motion. In a hurry? Take the [one-page CV](https://sorrowmmussy.github.io/denaskinderis.lt/cv.html).
+Plain HTML, CSS and JavaScript modules on two canvases. No framework, no build step, no trackers, and nothing is loaded from another site.
+
+- **The story is ordinary text.** Every line he says is a paragraph in [`docs/index.html`](docs/index.html). The script only moves it: a paragraph becomes his speech bubble, then a strip of paper under the station sign. With JavaScript off, the page is simply the story.
+- **Start reading at [`docs/js/main.js`](docs/js/main.js).** It is the table of contents. Each stop has a file in [`docs/js/stops`](docs/js/stops), and each toy a file in [`docs/js/toys`](docs/js/toys).
+- **He is a puppet, not a film.** His joints sit on springs and his feet follow the distance he walks ([`traveller.js`](docs/js/traveller.js)). The train never leaves until he is back in the cab ([`journey.js`](docs/js/journey.js)).
+- **Scrolling is the only control you need.** It also works with a keyboard (press `?` for the keys), on a phone, and with reduced motion switched on.
 
 Run it yourself:
 
@@ -42,10 +41,12 @@ cd denaskinderis.lt/docs
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-Click the engine. It whistles.
+Then open DevTools. There is a note in the console.
 
-## Credits
+## Who made what
 
-I set the direction and AI coding agents wrote most of the code. The paintings come from an AI image model and are animated in code. Fonts: [Klee One](https://github.com/fontworks-fonts/Klee) and [Funnel Sans](https://github.com/Dicotype/Funnel), both under the SIL Open Font License.
+The stories, the facts and the direction are mine. AI coding agents wrote most of the code. The landscapes, the engine and its wagons began as pictures from an AI image model; a filter written for this site reprints them as screen prints, with a handful of inks and a dot screen. The traveller, the dog and the props at each stop are drawn in code.
 
-Have a look around and borrow ideas. Please don't reuse the artwork or my CV.
+Fonts: [Shantell Sans](https://github.com/arrowtype/shantell-sans) and [Funnel Sans](https://github.com/Dicotype/Funnel), both under the SIL Open Font License. The licences are in [`docs/fonts`](docs/fonts).
+
+Look around and borrow ideas. Please don't reuse the artwork or my CV.

@@ -27,7 +27,7 @@ export const serbia = {
   /* `ride` is what the scroll position asks for while the page is on this leg, and null the rest of the time. */
   far(ctx, ride, time) {
     now = time;
-    const seconds = clamp(time - plane.last, 0, 0.05);
+    const seconds = clamp(time - plane.last, 0, 0.25);   // real seconds on a slow screen; a long pause is cut short
     plane.last = time;
     if (!ride) {
       button.hidden = true;

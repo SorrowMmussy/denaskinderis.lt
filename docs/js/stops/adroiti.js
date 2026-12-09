@@ -49,7 +49,7 @@ export const adroiti = {
   },
 
   far(ctx, stop, time) {
-    const seconds = clamp(time - farTrain.last, 0, 0.05);
+    const seconds = clamp(time - farTrain.last, 0, 0.25);   // real seconds on a slow screen; a long pause is cut short
     farTrain.last = time;
     farTrain.speed = approach(farTrain.speed, signal.clear ? CRUISE : 0, 1.6, seconds);
     if (!prefersLessMotion.matches) farTrain.at = (farTrain.at + farTrain.speed * seconds) % 1;

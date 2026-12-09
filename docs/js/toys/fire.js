@@ -77,7 +77,7 @@ export function fireIsOut() {
 
 /* One step of the clock. `time` is the animation clock, in seconds. */
 function work(time) {
-  const seconds = clamp(time - last, 0, 0.05);
+  const seconds = clamp(time - last, 0, 0.25);      // a slow screen still gets real seconds; only a long pause is cut short
   last = time;
   const limit = fire.held ? BURNING.length : fire.goal;
   if (fire.out >= limit) {
