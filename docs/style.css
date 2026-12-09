@@ -430,7 +430,11 @@ main > section { position: relative; }
 .stop, .leg {
   pointer-events: none;
 }
-.stop { padding-bottom: 34vh; margin-bottom: 34vh; }   /* the last line gets its moment; then the ride to the next stop */
+.stop {
+  padding-bottom: 34vh;                 /* the last line gets its moment; */
+  margin-bottom: 34vh;                  /* then the ride to the next stop */
+  scroll-margin-top: 21vh;              /* a link to a stop lands on its first line, not on its second (see sayAt in route.js) */
+}
 .toy, .over, .is-bubble, .is-kept { pointer-events: auto; }
 
 /* The station nameboard is the heading. */

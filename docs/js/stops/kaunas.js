@@ -12,7 +12,7 @@ import { openRange, range, setUpRange } from '../toys/range.js';
 import { view } from '../view.js';
 
 const SPOTS = { arrive: 0.9, lintel: 2.4, range: 4.4, desk: 7.6, books: 9.9 };
-const TARGET_AT = SPOTS.range + 1.3;
+const targetAt = () => SPOTS.range + (view.small ? 0.72 : 1.3);   // nearer on a phone, or the screen's edge cuts it off
 const rollButton = document.querySelector('#diploma');
 let unrolledAt = 0;                      // seconds on the animation clock
 let now = 0;
@@ -50,8 +50,8 @@ export const kaunas = {
     const at = (manHeights) => platformX(stop, manHeights);
     yearPost(ctx, at(1.65), '2014');
     yearPost(ctx, at(3.4), '2015');
-    drawTargetStand(ctx, at(TARGET_AT));
-    drawDiploma(ctx, at(TARGET_AT + 0.45), stop);
+    drawTargetStand(ctx, at(targetAt()));
+    drawDiploma(ctx, at(targetAt() + 0.45), stop);
     yearPost(ctx, at(SPOTS.desk - 0.85), '2016');
     drawPhoneDesk(ctx, at(SPOTS.desk + 0.95), time);
     drawBooks(ctx, at(SPOTS.books + 0.85));

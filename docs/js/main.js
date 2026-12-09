@@ -145,7 +145,9 @@ document.fonts.ready.then(() => layOut({ fresh: false }));
 document.addEventListener('click', (event) => {
   const link = event.target.closest?.('a[href^="#"]');
   const target = link && document.getElementById(link.hash.slice(1));
-  if (target) headFor(target.getBoundingClientRect().top + window.scrollY);
+  if (!target) return;
+  const landsAbove = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;   // a stop's link lands a little above it
+  headFor(target.getBoundingClientRect().top + window.scrollY - landsAbove);
 });
 for (const takingOver of ['wheel', 'touchstart']) {
   window.addEventListener(takingOver, stopHeading, { passive: true });
