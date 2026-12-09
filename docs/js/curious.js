@@ -53,11 +53,13 @@ function goTo(id) {
 export function setUpCurious() {
   soundButton.addEventListener('click', toggleSound);
   document.querySelector('#whistle').addEventListener('click', blowWhistle);
+  document.querySelector('#next-line').addEventListener('click', () => stepLine(1));
 
   document.addEventListener('keydown', (event) => {
     const typing = event.target.closest?.('input, textarea, [role="application"]');
     if (typing || event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.key === '?') keys.open ? keys.close() : keys.showModal();
+    else if (keys.open) return;          // the list is being read: the train stays where it is
     else if (event.key === 'j') stepLine(1);
     else if (event.key === 'k') stepLine(-1);
     else if (event.key === 'w') blowWhistle();
@@ -75,7 +77,7 @@ export function setUpCurious() {
 
   console.log(
     '%cYou opened DevTools. Good.%c\n' +
-      'Start with js/main.js: it is the table of contents, and no file is longer than a few screens.\n' +
+      'Start with js/main.js: it is the table of contents, and the longest file it names is about 330 lines.\n' +
       'Try train.stops, train.goto("workshop") or train.whistle(). Press ? on the page for the keys.',
     'font: 700 16px system-ui; color: #1f3f77',
     'font: 13px system-ui',

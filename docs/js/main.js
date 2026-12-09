@@ -13,6 +13,7 @@
    over.js       invisible buttons over things drawn on the canvas
    finds.js      the hidden things, counted       sound.js  a handful of sounds, off until asked for
    curious.js    console note, window.train, keyboard shortcuts
+   dog.js        the dog                          maths.js  easing, springs, a seeded dice
 
    The words of the story are in index.html. Nothing here invents text, except the lines that
    answer the visitor (their score on the range, the surname they typed, what the terminal prints). */

@@ -170,7 +170,8 @@ function drawHeadset(ctx) {
   outlined(ctx, INK, () => ctx.arc(-4.4, -4.6, 1.5, 0, TAU));
 }
 
-function outlined(ctx, colour, shape) {
+/* Every part of him is a flat shape with a pen line round it. In the puppet's units: he is 100 tall. */
+export function outlined(ctx, colour, shape) {
   ctx.beginPath();
   shape();
   ctx.fillStyle = colour;

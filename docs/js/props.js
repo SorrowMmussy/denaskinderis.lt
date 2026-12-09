@@ -12,6 +12,10 @@ export const PAPER = '#f7f6f1';
 export const CHALK = '#fbfaf4';          // a white paint marker, for notes over the dark half of a painting
 export const NAVY = '#1c2642';
 
+/* How long the frame being drawn lasted, in seconds; stage.js sets it. Whatever eases towards its place
+   while it is drawn uses this, so it takes the same time on a slow screen and on a 120 Hz one. */
+export const frame = { seconds: 1 / 60 };
+
 /* One man height: every prop is sized in these, so it fits him on any screen. */
 export function unit() {
   return view.manHeight;
@@ -26,6 +30,22 @@ export function floor() {
    already there, so the words lie on the verge under the toy instead. */
 export function captionY(above) {
   return view.small ? floor() + view.manHeight * 0.1 : floor() - view.manHeight * above;
+}
+
+/* A crate with books lying on it: what he studied alongside a job. Each book is [colour, width, shift sideways]. */
+export function crateOfBooks(ctx, x, books) {
+  if (outOfSight(x)) return;
+  const size = unit();
+  const base = floor();
+  outlined(ctx, WOOD, () => ctx.rect(x - size * 0.27, base - size * 0.34, size * 0.54, size * 0.34));
+  ctx.beginPath();                                      // the gap between its two planks
+  ctx.moveTo(x - size * 0.27, base - size * 0.17);
+  ctx.lineTo(x + size * 0.27, base - size * 0.17);
+  ctx.stroke();
+  books.forEach(([colour, width, shift], index) => {
+    const bottom = base - size * (0.34 + index * 0.085);
+    outlined(ctx, colour, () => ctx.rect(x + size * (shift - width / 2), bottom - size * 0.08, size * width, size * 0.08));
+  });
 }
 
 /* Is this x too far off the edge of the picture to be worth drawing? */

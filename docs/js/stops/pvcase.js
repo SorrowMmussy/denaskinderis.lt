@@ -6,10 +6,11 @@ import { penWrite } from '../ink.js';
 import { journey, paintingPointAt, paintingX, paintingY, platformX } from '../journey.js';
 import { approach, mix, prefersLessMotion } from '../maths.js';
 import { placeCaption, placeOver } from '../over.js';
-import { floor, NAVY, OUTLINE, outlined, outOfSight, PAPER, unit, WOOD, yearPost } from '../props.js';
+import { crateOfBooks, floor, frame, NAVY, OUTLINE, outlined, outOfSight, PAPER, unit, WOOD, yearPost } from '../props.js';
 import { drawPark, HILL, hillOnScreen, openPark, setUpPark } from '../toys/park.js';
 
 const SPOTS = { arrive: 0.9, board: 2.7, hill: 4.7, books: 6.5 };
+const TRAINING_BOOKS = [['#1f3f77', 0.4, 0], ['#3f7d4f', 0.36, 0.02]];   // the Scrum Master training in Edinburgh
 const SCRUM_FROM = 3;                    // the line (counted from 0) at which the board changes
 const field = document.querySelector('#park');
 const says = document.querySelector('#park-says');
@@ -59,7 +60,7 @@ export const pvcase = {
     const at = (manHeights) => platformX(stop, manHeights);
     yearPost(ctx, at(1.75), '2019');
     drawBoard(ctx, at(SPOTS.board + 0.88), stop, time);
-    drawBooks(ctx, at(SPOTS.books + 0.85));
+    crateOfBooks(ctx, at(SPOTS.books + 0.85), TRAINING_BOOKS);
     yearPost(ctx, at(SPOTS.books + 1.6), '2021');
   },
 };
@@ -107,7 +108,7 @@ function drawBoard(ctx, x, stop, time) {
   NOTES.forEach((note, index) => {
     // The notes move one after another, not as a block.
     const wanted = scrum ? 1 : 0;
-    note.at = prefersLessMotion.matches ? wanted : approach(note.at, wanted, 7 - index * 0.45, 1 / 60);
+    note.at = prefersLessMotion.matches ? wanted : approach(note.at, wanted, 7 - index * 0.45, frame.seconds);
     const noteX = left + width * mix(note.kanban[0], note.scrum[0], note.at);
     const noteY = top + height * mix(note.kanban[1], note.scrum[1], note.at);
     const hop = Math.sin(note.at * Math.PI) * size * 0.06;
@@ -117,14 +118,4 @@ function drawBoard(ctx, x, stop, time) {
     outlined(ctx, note.colour, () => ctx.rect(-size * 0.055, -size * 0.045, size * 0.11, size * 0.09));
     ctx.restore();
   });
-}
-
-/* A crate and two books: the Scrum Master training in Edinburgh. */
-function drawBooks(ctx, x) {
-  if (outOfSight(x)) return;
-  const size = unit();
-  const base = floor();
-  outlined(ctx, WOOD, () => ctx.rect(x - size * 0.27, base - size * 0.34, size * 0.54, size * 0.34));
-  outlined(ctx, '#1f3f77', () => ctx.rect(x - size * 0.2, base - size * 0.42, size * 0.4, size * 0.08));
-  outlined(ctx, '#3f7d4f', () => ctx.rect(x - size * 0.16, base - size * 0.5, size * 0.36, size * 0.08));
 }

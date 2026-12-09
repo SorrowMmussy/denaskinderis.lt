@@ -179,13 +179,13 @@ function drawGround() {
 
   ctx.fillStyle = '#3f5a36';                                   // a line of trees, far off
   ctx.beginPath();
-  ctx.moveTo(0, 330);
+  ctx.moveTo(0, HORIZON);
   for (let x = 0; x <= SIZE; x += 40) ctx.lineTo(x, 262 + random() * 34);
-  ctx.lineTo(SIZE, 330);
+  ctx.lineTo(SIZE, HORIZON);
   ctx.fill();
 
   ctx.fillStyle = '#8fa86a';                                   // the field
-  ctx.fillRect(0, 322, SIZE, SIZE);
+  ctx.fillRect(0, HORIZON - 8, SIZE, SIZE);                    // it starts a little up the trees' feet
 
   ctx.fillStyle = '#6f7f4e';                                   // the bank of earth behind the target
   ctx.beginPath();

@@ -7,7 +7,7 @@
 
 import { approach, clamp, mix, prefersLessMotion, smooth } from './maths.js';
 import { route, wantedAt } from './route.js';
-import { backFromScreen, moveCamera, view } from './view.js';
+import { backFromScreen, moveCamera, PAINTING_SHAPE, view } from './view.js';
 
 /* Climbing out of the cab, in seconds since he left his seat. Boarding runs the same film backwards. */
 export const OUT = { atDoor: 0.3, jump: 0.48, land: 0.9, upright: 1.05 };
@@ -244,7 +244,7 @@ export function paintingX(stop, fraction) {
 
 /* The same for the height: the paintings are centred on the screen. */
 export function paintingY(fraction) {
-  const paintingHeight = view.paintingWidth * (1018 / 2400);
+  const paintingHeight = view.paintingWidth / PAINTING_SHAPE;
   return (view.height - paintingHeight) / 2 + fraction * paintingHeight;
 }
 

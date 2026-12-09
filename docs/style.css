@@ -65,6 +65,8 @@ a { color: inherit; text-underline-offset: .18em; }
   border-radius: 8px;
 }
 .skip:focus { top: 8px; }
+.skip.step { top: auto; bottom: -80px; cursor: pointer; font: inherit; color: inherit; }
+.skip.step:focus { bottom: 12px; }
 
 
 /* ---- The stage: paintings, two canvases, and the few things that float over them ---- */

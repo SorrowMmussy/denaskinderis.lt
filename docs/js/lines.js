@@ -97,7 +97,7 @@ function hangTheStrips() {
   const board = owner.element.querySelector('.nameboard');
   const left = board ? board.offsetLeft : 12;
   const top = (board ? board.offsetTop + board.offsetHeight : view.small ? 58 : 66) + 14;
-  const room = view.height * (view.small ? 0.34 : 0.56) - top;   // a phone keeps fewer: the painting needs the room
+  const room = view.height * (view.small ? 0.34 : 0.4) - top;   // a few, not a column: the painting needs the room
 
   let used = 0;
   let full = false;

@@ -7,7 +7,7 @@
 
 import { clamp, mix } from './maths.js';
 
-const PAINTING_SHAPE = 2400 / 1018;   // the paintings are this much wider than they are tall
+export const PAINTING_SHAPE = 2400 / 1018;   // the paintings are this much wider than they are tall
 const BACK_SHARE = 0.14;              // how much of the zoom the far landscape takes part in
 
 export const view = {

@@ -5,11 +5,11 @@
 
 import { drawDogAsleep } from '../dog.js';
 import { find, hide, isFound } from '../finds.js';
-import { penArrow, penWrite } from '../ink.js';
+import { noteAt, penArrow, penWrite, writingWidth } from '../ink.js';
 import { journey, paintingX, paintingY, platformX } from '../journey.js';
 import { approach, clamp, prefersLessMotion, TAU } from '../maths.js';
 import { placeCaption, placeCard, placeOver } from '../over.js';
-import { captionY, CHALK, desk, floor, glow, OUTLINE, outlined, outOfSight, PAPER, stars, unit } from '../props.js';
+import { captionY, CHALK, desk, floor, frame, glow, OUTLINE, outlined, outOfSight, PAPER, stars, unit } from '../props.js';
 import { pickUp } from '../sound.js';
 import { openTerm, setUpTerm, termIsOpen } from '../toys/term.js';
 import { view } from '../view.js';
@@ -66,8 +66,11 @@ export const workshop = {
     const noteX = paintingX(stop, view.small ? 0.588 : 0.5);
     const noteY = paintingY(view.small ? 0.6 : 0.34);
     const arrowTo = view.small ? [x - height * 0.02, y + height * 0.075] : [x - height * 0.05, y - height * 0.04];
-    penWrite(ctx, 'the workshop', noteX, noteY, { size: height * 0.027, colour: CHALK });
-    penArrow(ctx, [noteX + height * 0.09, noteY + (view.small ? -height * 0.03 : height * 0.015)], arrowTo, { bend: height * 0.02, seed: 31, width: 2, colour: CHALK });
+    const size = height * 0.027;
+    noteAt(ctx, stop, [noteX, noteX + writingWidth('the workshop', size)], () => {
+      penWrite(ctx, 'the workshop', noteX, noteY, { size, colour: CHALK });
+      penArrow(ctx, [noteX + height * 0.09, noteY + (view.small ? -height * 0.03 : height * 0.015)], arrowTo, { bend: height * 0.02, seed: 31, width: 2, colour: CHALK });
+    });
   },
 
   platform(ctx, stop, time) {
@@ -143,7 +146,7 @@ function drawRack(ctx, x, wanted) {
 
   inRack.forEach((home, slot) => {
     const target = slot < wanted ? 1 : 0;
-    inRack[slot] = prefersLessMotion.matches ? target : approach(home, target, 9 - slot * 0.6, 1 / 60);
+    inRack[slot] = prefersLessMotion.matches ? target : approach(home, target, 9 - slot * 0.6, frame.seconds);
     if (inRack[slot] < 0.03) return;
     const wide = half * 1.56 * (0.55 + 0.45 * inRack[slot]);       // it arrives small, from further away, and grows into place
     const y = base - size * (0.25 + slot * 0.135);

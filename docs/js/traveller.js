@@ -5,7 +5,7 @@
    This file knows how his body works. Where he goes is decided in journey.js. */
 
 import { ACTS, crouching, inTheAir, REST, walking } from './acts.js';
-import { drawFace } from './face.js';
+import { drawFace, outlined } from './face.js';
 import { approach, clamp, TAU } from './maths.js';
 
 const INK = '#34201d';
@@ -146,7 +146,7 @@ export class Traveller {
   draw(ctx, x, y, size) {
     const joints = this.joints;
     const unit = size / 100;
-    // Turning squeezes him flat and opens him out the other way. Never thinner than a fifth, or he vanishes.
+    // Turning squeezes him flat and opens him out the other way. Never thinner than 18%, or he vanishes.
     const turn = Math.sign(this.facing || 1) * Math.max(0.18, Math.abs(this.facing));
 
     ctx.save();
@@ -180,9 +180,9 @@ export class Traveller {
     ctx.translate(0, hipY);
     ctx.rotate(lean);
 
-    fillAndOutline(ctx, BACKPACK, () => ctx.roundRect(-17, -27, 11, 21, 4.5));
+    outlined(ctx, BACKPACK, () => ctx.roundRect(-17, -27, 11, 21, 4.5));
 
-    fillAndOutline(ctx, HOODIE, () => {
+    outlined(ctx, HOODIE, () => {
       ctx.moveTo(-9, 4);
       ctx.quadraticCurveTo(-11.5, -12, -8.5, -26);
       ctx.quadraticCurveTo(0, -32, 8.5, -26);
@@ -209,7 +209,7 @@ export class Traveller {
     ctx.stroke();
 
     // the hood, lying round his neck
-    fillAndOutline(ctx, HOODIE_FAR, () => {
+    outlined(ctx, HOODIE_FAR, () => {
       ctx.moveTo(-11, -24);
       ctx.quadraticCurveTo(-13, -31, -6, -32);
       ctx.lineTo(6, -32);
@@ -264,7 +264,7 @@ export class Traveller {
 
     const handX = arm.handX + (arm.handX - arm.elbowX) * 0.13;
     const handY = arm.handY + (arm.handY - arm.elbowY) * 0.13;
-    fillAndOutline(ctx, SKIN, () => ctx.arc(handX, handY, 3.7, 0, TAU));
+    outlined(ctx, SKIN, () => ctx.arc(handX, handY, 3.7, 0, TAU));
     return { x: handX, y: handY };
   }
 
@@ -291,7 +291,7 @@ export class Traveller {
     ctx.save();
     ctx.translate(leg.endX, leg.endY);
     ctx.rotate(footY > 1 ? Math.min(0.5, footY * 0.035) : 0);   // a lifted foot points its toe down
-    fillAndOutline(ctx, BOOT, () => {
+    outlined(ctx, BOOT, () => {
       ctx.moveTo(-4.4, -4);
       ctx.lineTo(4, -4);
       ctx.lineTo(4.6, 0.2);
@@ -313,14 +313,4 @@ function strokeLimb(ctx, points, width, colour) {
     for (let i = 2; i < points.length; i += 2) ctx.lineTo(points[i], points[i + 1]);
     ctx.stroke();
   }
-}
-
-function fillAndOutline(ctx, colour, shape) {
-  ctx.beginPath();
-  shape();
-  ctx.fillStyle = colour;
-  ctx.fill();
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = 1.35;
-  ctx.stroke();
 }

@@ -5,15 +5,19 @@
    and the light spreads from where he stands until all of them are done. */
 
 import { clamp, prefersLessMotion, seededRandom } from '../maths.js';
+import { PAINTING_SHAPE } from '../view.js';
 
 export const HOUSES = [[0.14, 0.598], [0.33, 0.6], [0.665, 0.585], [0.87, 0.598]];   // the lighthouses' lamps, in the painting
 export const WATER = { left: 0.03, right: 0.97, top: 0.622, bottom: 0.775 };
 const COUNT = 4000;
 const SPREADS_IN = 3.4;                  // seconds for the light to cross the screen
 const STARTS_AFTER = 0.4;                // the lever has to come down first
-const OLD = 'rgb(38 44 84 / .72)';       // not moved yet: unlit
+const OLD = '#262c54';                   // not moved yet: unlit
+const OLD_RIM = 'rgb(247 243 232 / .62)';   // a pale rim, or a dark lamp is lost among the dots of the print
 const MOVED = '#fff6cf';
 const HALO = 'rgb(255 226 150 / .2)';
+const FADES_IN = 0.3;                    // the print fades in over its left third (style.css), and what is drawn on it does too
+const SHADES = 5;                        // in this many steps
 
 /* Each lamp is a place in the painting, as fractions of it. They heap up around the lighthouses. */
 const lamps = scatter();
@@ -40,8 +44,13 @@ function scatter() {
     // Two random numbers added together make a soft heap, not a box.
     const x = clamp(house + (random() + random() - 1) * 0.1, WATER.left, WATER.right);
     const y = WATER.top + random() ** 0.8 * (WATER.bottom - WATER.top);
-    return { x, y, lit: false };
+    return { x, y, lit: false, shade: Math.min(SHADES, Math.ceil(inkAt(x) * SHADES)) };
   });
+}
+
+/* How much of the print is there at this place across it: 0 at its left edge, 1 from a third of the way in. */
+export function inkAt(x) {
+  return clamp(x / FADES_IN, 0, 1);
 }
 
 export function setUpBay({ fromScreen, whenDone }) {
@@ -62,7 +71,7 @@ function moveOne(x, y) {
   let best = Infinity;
   for (const lamp of lamps) {
     if (lamp.lit) continue;
-    const gap = Math.hypot((lamp.x - x) * 2.36, lamp.y - y);    // the painting is 2.36 times wider than tall
+    const gap = Math.hypot((lamp.x - x) * PAINTING_SHAPE, lamp.y - y);    // x and y are fractions of a painting that is wider than tall
     if (gap < best) [nearest, best] = [lamp, gap];
   }
   if (!nearest) return;
@@ -87,7 +96,7 @@ export function openBay(open) {
 
 /* How far the light has spread past a place in the painting: above 0, it is lit. */
 export function lightAt(x, y) {
-  return bay.reach - Math.hypot(x - bay.from[0], (y - bay.from[1]) / 2.36);
+  return bay.reach - Math.hypot(x - bay.from[0], (y - bay.from[1]) / PAINTING_SHAPE);
 }
 
 function spread(seenLeft, seenRight) {
@@ -115,18 +124,23 @@ export function drawBay(ctx, at, time, seenLeft, seenRight) {
   const dot = Math.max(1.6, (bottom - top) * 0.014);
   const seen = lamps.filter((lamp) => lamp.x > seenLeft - 0.01 && lamp.x < seenRight + 0.01);
 
-  // Three passes, one colour each: the old lamps, then a halo and a bright middle for the moved ones.
+  // A few passes, one colour each: the old lamps on their pale rims, then a halo and a bright middle for the moved ones.
   const pass = (colour, size, wanted) => {
     ctx.fillStyle = colour;
-    ctx.beginPath();
-    for (const lamp of seen) {
-      if (lamp.lit !== wanted) continue;
-      const [x, y] = at(lamp.x, lamp.y);
-      ctx.rect(x - size / 2, y - size / 2, size, size);
+    for (let shade = 1; shade <= SHADES; shade++) {
+      ctx.globalAlpha = shade / SHADES;
+      ctx.beginPath();
+      for (const lamp of seen) {
+        if (lamp.lit !== wanted || lamp.shade !== shade) continue;
+        const [x, y] = at(lamp.x, lamp.y);
+        ctx.rect(x - size / 2, y - size / 2, size, size);
+      }
+      ctx.fill();
     }
-    ctx.fill();
+    ctx.globalAlpha = 1;
   };
-  pass(OLD, dot * 1.15, false);
+  pass(OLD_RIM, dot * 2.1, false);
+  pass(OLD, dot * 1.25, false);
   pass(HALO, dot * 3.4, true);
   pass(MOVED, dot * 1.25, true);
 

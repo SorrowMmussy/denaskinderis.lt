@@ -20,7 +20,7 @@ You scroll, the train rides. At each stop I climb out and tell that part in a fe
 | Proga.lt | 2026 to now | Open a wedding invitation |
 | The workshop | Nights | Take the red pill, or the blue one |
 
-Four more things are hidden along the line. The engine whistles if you press it.
+Four more things are hidden along the line. Press the engine and it puffs; with the sound on, it whistles.
 
 ![Three stops of the ride: the shooting range in Kaunas, the burning project at Adroiti, and the attic workshop at night with its small terminal.](docs/img/stops.webp)
 
@@ -28,7 +28,7 @@ Four more things are hidden along the line. The engine whistles if you press it.
 
 Plain HTML, CSS and JavaScript modules on two canvases. No framework, no build step, no trackers, and nothing is loaded from another site.
 
-- **The story is ordinary text.** Every line he says is a paragraph in [`docs/index.html`](docs/index.html). The script only moves it: a paragraph becomes his speech bubble, then a strip of paper under the station sign. With JavaScript off, the page is simply the story.
+- **The story is ordinary text.** Every line he says is a paragraph in [`docs/index.html`](docs/index.html). The script only moves it: a paragraph becomes his speech bubble, then a strip of paper under the station sign. With JavaScript off, the page is simply the story. Only the extras are drawn by script: the pen notes on the landscape and what a toy answers.
 - **Start reading at [`docs/js/main.js`](docs/js/main.js).** It is the table of contents. Each stop has a file in [`docs/js/stops`](docs/js/stops), and each toy a file in [`docs/js/toys`](docs/js/toys).
 - **He is a puppet, not a film.** His joints sit on springs and his feet follow the distance he walks ([`traveller.js`](docs/js/traveller.js)). The train never leaves until he is back in the cab ([`journey.js`](docs/js/journey.js)).
 - **Scrolling is the only control you need.** It also works with a keyboard (press `?` for the keys), on a phone, and with reduced motion switched on.

@@ -4,13 +4,13 @@
    The bay in the painting is the estate: a lamp for every server (toys/lights.js). On the platform stands
    a signal-box lever, which is the automation. */
 
-import { penArrow, penWrite } from '../ink.js';
+import { noteAt, penArrow, penWrite, writingWidth } from '../ink.js';
 import { journey, paintingPointAt, paintingX, paintingY, platformX } from '../journey.js';
 import { approach, prefersLessMotion } from '../maths.js';
 import { placeCaption, placeOver } from '../over.js';
-import { captionY, floor, glow, NAVY, outlined, outOfSight, unit, yearPost } from '../props.js';
+import { captionY, floor, frame, glow, NAVY, outlined, outOfSight, unit, yearPost } from '../props.js';
 import { fixed, thump } from '../sound.js';
-import { bay, drawBay, HOUSES, lightAt, openBay, runTheAutomation, setUpBay, WATER } from '../toys/lights.js';
+import { bay, drawBay, HOUSES, inkAt, lightAt, openBay, runTheAutomation, setUpBay, WATER } from '../toys/lights.js';
 import { view } from '../view.js';
 
 const SPOTS = { arrive: 0.9, bay: 2.6, lever: 4.4 };
@@ -59,13 +59,19 @@ export const dkit = {
     const height = paintingY(1) - paintingY(0);
     for (const [x, y] of HOUSES) {
       const on = lightAt(x, y) > 0;
-      glow(ctx, ...at(x, y), height * (on ? 0.075 : 0.028), on ? '255 236 170' : '255 170 110', on ? 1.5 : 0.9);
+      glow(ctx, ...at(x, y), height * (on ? 0.075 : 0.028), on ? '255 236 170' : '255 170 110', (on ? 1.5 : 0.9) * inkAt(x));
     }
 
-    const noteX = paintingX(stop, view.small ? 0.345 : 0.585);
+    // The note points at the lamps heaped round one lighthouse: the one a phone's close-up can see, or the one a wide screen has room beside.
+    const [houseX] = HOUSES[view.small ? 1 : 2];
+    const noteX = paintingX(stop, houseX - (view.small ? 0.012 : 0.085));
     const noteY = paintingY(view.small ? 0.44 : 0.462);
-    penWrite(ctx, '4,000+ servers', noteX, noteY, { size: height * 0.026, colour: NAVY });
-    penArrow(ctx, [noteX + height * 0.07, noteY + height * 0.014], [noteX + height * 0.1, noteY + height * 0.1], { bend: -height * 0.012, seed: 9, width: 2, colour: NAVY });
+    const size = height * 0.026;
+    const lamps = at(houseX - (view.small ? 0.02 : 0.03), WATER.top + 0.012);
+    noteAt(ctx, stop, [noteX, noteX + writingWidth('4,000+ servers', size)], () => {
+      penWrite(ctx, '4,000+ servers', noteX, noteY, { size, colour: NAVY });
+      penArrow(ctx, [noteX + height * 0.07, noteY + height * 0.014], lamps, { bend: -height * 0.03, seed: 9, width: 2, colour: NAVY });
+    });
 
     // The bay can be pressed while the toy is out, wherever it is on the screen.
     const [left, top] = at(Math.max(WATER.left, seenLeft), WATER.top);
@@ -98,7 +104,7 @@ function drawLever(ctx, x) {
   const size = unit();
   const base = floor();
   const wanted = lever.pulled ? -0.32 : 0.25;
-  lever.lean = prefersLessMotion.matches ? wanted : approach(lever.lean, wanted, 11, 1 / 60);
+  lever.lean = prefersLessMotion.matches ? wanted : approach(lever.lean, wanted, 11, frame.seconds);
   const long = size * 1.05;
 
   outlined(ctx, '#3a3f4a', () => ctx.roundRect(x - size * 0.2, base - size * 0.16, size * 0.4, size * 0.16, size * 0.03));

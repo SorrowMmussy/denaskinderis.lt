@@ -36,6 +36,7 @@ function press() {
   clearTimeout(armTimer);
   armTimer = setTimeout(() => act(null), THUMP_LASTS);
   drum.shakenAt = now + 0.2;             // the hit lands a moment after his arm starts
+  says.ariaLive = 'polite';              // what their own press did is always worth saying
   if (!drum.down) {
     says.textContent = 'It was running.';
     return;
@@ -73,6 +74,7 @@ export const uk = {
     if (drum.open && !drum.down && time > drum.failsAt) {
       drum.down = true;
       drum.changedAt = time;
+      says.ariaLive = drum.sorted ? 'off' : 'polite';      // said aloud the first time only; it keeps happening
       says.textContent = 'It is down. Press it.';
       alarm();
     }

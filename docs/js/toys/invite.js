@@ -3,7 +3,7 @@
    an invitation asks. Nothing is sent anywhere. */
 
 import { approach, prefersLessMotion } from '../maths.js';
-import { OUTLINE, PAPER, unit } from '../props.js';
+import { frame, OUTLINE, PAPER, unit } from '../props.js';
 import { fixed, pickUp } from '../sound.js';
 
 export const invite = {
@@ -53,9 +53,8 @@ export function openInvite(out) {
 
 /* Drawn in his hand, in front of him. (x, y) is where the hand is. */
 export function drawEnvelope(ctx, x, y) {
-  const step = 1 / 60;
-  invite.shown = prefersLessMotion.matches ? Number(invite.out) : approach(invite.shown, Number(invite.out), 12, step);
-  invite.flap = prefersLessMotion.matches ? Number(invite.opened) : approach(invite.flap, Number(invite.opened), 12, step);
+  invite.shown = prefersLessMotion.matches ? Number(invite.out) : approach(invite.shown, Number(invite.out), 12, frame.seconds);
+  invite.flap = prefersLessMotion.matches ? Number(invite.opened) : approach(invite.flap, Number(invite.opened), 12, frame.seconds);
   if (invite.shown < 0.02) return;
 
   const size = unit() * invite.shown;                  // it comes out of his pocket small and grows into his hand

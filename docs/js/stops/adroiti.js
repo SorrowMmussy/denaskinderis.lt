@@ -5,11 +5,11 @@
    as the signal on the platform is clear. The signal is a find: press it and the whole train waits. */
 
 import { find, hide } from '../finds.js';
-import { penArrow, penWrite } from '../ink.js';
+import { noteAt, penArrow, penWrite, writingWidth } from '../ink.js';
 import { journey, paintingX, paintingY, platformX } from '../journey.js';
-import { approach, clamp, prefersLessMotion, TAU } from '../maths.js';
+import { approach, prefersLessMotion, TAU } from '../maths.js';
 import { placeCaption, placeOver } from '../over.js';
-import { captionY, floor, outlined, outOfSight, PAPER, unit, WOOD, yearPost } from '../props.js';
+import { captionY, floor, frame, outlined, outOfSight, PAPER, unit, WOOD, yearPost } from '../props.js';
 import { drawClock, drawFire, fireBox, finishFire, openFire, setUpFire } from '../toys/fire.js';
 import { view } from '../view.js';
 
@@ -29,7 +29,7 @@ const fireSays = document.querySelector('#fire-says');
 const signalButton = document.querySelector('#signal');
 
 const signal = { clear: true, arm: 1 };  // arm: 1 raised (go), 0 level (stop)
-const farTrain = { at: 0.3, speed: CRUISE, last: 0 };
+const farTrain = { at: 0.3, speed: CRUISE };
 
 export const adroiti = {
   spots: SPOTS,
@@ -49,8 +49,7 @@ export const adroiti = {
   },
 
   far(ctx, stop, time) {
-    const seconds = clamp(time - farTrain.last, 0, 0.25);   // real seconds on a slow screen; a long pause is cut short
-    farTrain.last = time;
+    const { seconds } = frame;
     farTrain.speed = approach(farTrain.speed, signal.clear ? CRUISE : 0, 1.6, seconds);
     if (!prefersLessMotion.matches) farTrain.at = (farTrain.at + farTrain.speed * seconds) % 1;
     drawReleaseTrain(ctx, stop);
@@ -60,8 +59,12 @@ export const adroiti = {
     const noteX = paintingX(stop, 0.452);
     const noteY = paintingY(view.small ? 0.565 : 0.365);
     const deckY = paintingY(view.small ? DECK.y + 0.012 : DECK.y - 0.022);
-    penWrite(ctx, '6 Ops + 9 Engineering', noteX, noteY, { size: height * 0.024 });
-    penArrow(ctx, [noteX + height * 0.1, noteY + height * (view.small ? -0.034 : 0.012)], [noteX + height * 0.13, deckY], { bend: -height * 0.012, seed: 4, width: 2 });
+    const words = '6 Ops + 9 Engineering';
+    const size = height * 0.024;
+    noteAt(ctx, stop, [noteX, noteX + writingWidth(words, size)], () => {
+      penWrite(ctx, words, noteX, noteY, { size });
+      penArrow(ctx, [noteX + height * 0.1, noteY + height * (view.small ? -0.034 : 0.012)], [noteX + height * 0.13, deckY], { bend: -height * 0.012, seed: 4, width: 2 });
+    });
   },
 
   platform(ctx, stop, time) {
@@ -118,7 +121,7 @@ function drawSignal(ctx, x) {
   const size = unit();
   const base = floor();
   const top = base - size * 1.36;
-  signal.arm = prefersLessMotion.matches ? Number(signal.clear) : approach(signal.arm, Number(signal.clear), 9, 1 / 60);
+  signal.arm = prefersLessMotion.matches ? Number(signal.clear) : approach(signal.arm, Number(signal.clear), 9, frame.seconds);
   placeOver(signalButton, { x: x - size * 0.48, y: top - size * 0.3, width: size * 0.6, height: size * 0.6 }, journey.here !== null && !outOfSight(x, 0));
   if (outOfSight(x)) return;
 

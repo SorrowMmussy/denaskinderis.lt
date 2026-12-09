@@ -15,7 +15,8 @@ function print(name) {
   return image;
 }
 
-const engine = print('loco');                    // drawn 560 x 291 units, buffers at the right edge
+const engine = print('loco');                    // buffers at the right edge
+const ENGINE = { wide: 560, tall: 291, belowRail: 1 };   // the print's own units; its wheels dip a unit under the rail line
 const ENGINE_WHEELS = [156, 275, 393];
 
 /* One wagon per stop, in the order they join. Sizes and wheel centres are in the units of the print;
@@ -75,12 +76,12 @@ export function puff(count = 1) {
 
 /* Where the engine is on screen. */
 export function engineBox() {
-  const scale = view.engineWidth / 560;
+  const scale = view.engineWidth / ENGINE.wide;
   return {
     x: journey.trainFront - journey.camera - view.engineWidth,
-    y: view.railY - 290 * scale + journey.bob,
+    y: view.railY - (ENGINE.tall - ENGINE.belowRail) * scale + journey.bob,
     width: view.engineWidth,
-    height: 291 * scale,
+    height: ENGINE.tall * scale,
     scale,
   };
 }

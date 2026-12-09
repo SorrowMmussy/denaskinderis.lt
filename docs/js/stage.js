@@ -7,6 +7,7 @@ import { travellerNow } from './boarding.js';
 import { distanceTo, journey, paintingLeft } from './journey.js';
 import { spokenNow } from './lines.js';
 import { prefersLessMotion } from './maths.js';
+import { frame } from './props.js';
 import { route } from './route.js';
 import { LEGS, STOPS } from './stops.js';
 import { drawEngine, drawEngineLamp, drawSmoke, drawWagons, engineBox } from './train.js';
@@ -35,7 +36,7 @@ let wind = 0;
 
 /* Where his head and his near hand are this frame, in stage pixels: for his bubble, and for what he holds. */
 export const head = { x: 0, top: 0 };
-export const hand = traveller.hand;
+const hand = traveller.hand;
 
 export function resizeStage() {
   for (const canvas of [sky, actors]) {
@@ -49,6 +50,7 @@ export function resizeStage() {
 }
 
 export function draw(time, seconds) {
+  frame.seconds = seconds;
   slideThePaintings();
   const nearby = route.stops.filter((stop) => distanceTo(stop) < 1);
   const things = (layer) => nearby.forEach((stop) => STOPS[stop.id]?.[layer]?.(layer === 'far' ? skyCtx : ctx, stop, time, { head, hand }));

@@ -2,7 +2,9 @@
    lines wander a little, arrows have uneven barbs, writing sits slightly off the level.
    The wander comes from a seed, so a line looks the same in every frame instead of wriggling. */
 
-import { seededRandom } from './maths.js';
+import { distanceTo } from './journey.js';
+import { clamp, seededRandom } from './maths.js';
+import { backFromScreen, view } from './view.js';
 
 export const INK = '#1c2642';
 export const RED_PENCIL = '#b5362a';
@@ -88,6 +90,26 @@ export function penWrite(ctx, text, x, y, { size = 20, tilt = -0.04, colour = IN
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = colour;
   ctx.fillText(text, 0, 0);
+  ctx.restore();
+}
+
+/* Roughly how wide a piece of handwriting comes out. */
+export function writingWidth(text, size) {
+  return text.length * size * 0.56;
+}
+
+/* A note on a painting belongs to its stop. It is there while the train stands at the stop and fades as it
+   pulls out, so that nothing written about one place is left hanging over the next. It also fades when the
+   edge of the screen would cut through it: `left` and `right` are its ends, in painting pixels. */
+export function noteAt(ctx, stop, [left, right], write) {
+  const [seenLeft] = backFromScreen(0, 0);
+  const [seenRight] = backFromScreen(view.width, 0);
+  const cutOff = Math.max(seenLeft - left, right - seenRight, 0);
+  const ink = clamp(1 - distanceTo(stop) * 4, 0, 1) * clamp(1 - cutOff / 40, 0, 1);
+  if (ink === 0) return;
+  ctx.save();
+  ctx.globalAlpha *= ink;
+  write();
   ctx.restore();
 }
 

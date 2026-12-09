@@ -6,13 +6,13 @@ import { find, hide } from '../finds.js';
 import { penLine, penWrite } from '../ink.js';
 import { approach, clamp, prefersLessMotion, smooth, TAU } from '../maths.js';
 import { placeOver } from '../over.js';
-import { NAVY, OUTLINE, PAPER } from '../props.js';
+import { frame, NAVY, OUTLINE, PAPER } from '../props.js';
 import { view } from '../view.js';
 
 const WHERE = [0.5, 1, 0];               // how far along the route the plane is by each of the three lines
 const LOOP_LASTS = 1.1;                  // seconds
 const button = document.querySelector('#plane');
-const plane = { at: 0, heading: 1, loopedAt: -10, last: 0 };
+const plane = { at: 0, heading: 1, loopedAt: -10 };
 let now = 0;
 
 export const serbia = {
@@ -27,8 +27,7 @@ export const serbia = {
   /* `ride` is what the scroll position asks for while the page is on this leg, and null the rest of the time. */
   far(ctx, ride, time) {
     now = time;
-    const seconds = clamp(time - plane.last, 0, 0.25);   // real seconds on a slow screen; a long pause is cut short
-    plane.last = time;
+    const { seconds } = frame;
     if (!ride) {
       button.hidden = true;
       return;

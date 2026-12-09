@@ -4,12 +4,11 @@
 
 import { journey, man, OUT } from './journey.js';
 import { mix, prefersLessMotion, smooth } from './maths.js';
+import { engineBox } from './train.js';
 import { view } from './view.js';
 
 export function travellerNow(time) {
-  const scale = view.engineWidth / 560;             // the engine painting is 560 units wide
-  const cabLeft = journey.trainFront - journey.camera - view.engineWidth;
-  const cabTop = view.railY - 290 * scale + journey.bob;
+  const { x: cabLeft, y: cabTop, scale } = engineBox();   // places in the cab are in the engine print's own units
   const cabFloor = cabTop + 200 * scale;
   const size = view.manHeight;
   const still = prefersLessMotion.matches;

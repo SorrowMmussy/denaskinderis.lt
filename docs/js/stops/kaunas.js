@@ -2,11 +2,11 @@
    Two toys (the range, the phone) and one find (the honours diploma, rolled up against the target). */
 
 import { find, hide, isFound } from '../finds.js';
-import { INK, penArrow, penLine, penWrite, RED_PENCIL } from '../ink.js';
+import { INK, noteAt, penArrow, penLine, penWrite, RED_PENCIL, writingWidth } from '../ink.js';
 import { journey, paintingX, paintingY, platformX } from '../journey.js';
 import { easeOut, prefersLessMotion, TAU } from '../maths.js';
 import { placeOver } from '../over.js';
-import { desk, floor, outlined, outOfSight, PAPER, unit, WOOD, yearPost, OUTLINE } from '../props.js';
+import { crateOfBooks, desk, floor, OUTLINE, outlined, outOfSight, PAPER, unit, WOOD, yearPost } from '../props.js';
 import { call, openCall, setUpCall } from '../toys/call.js';
 import { openRange, range, setUpRange } from '../toys/range.js';
 import { view } from '../view.js';
@@ -14,6 +14,22 @@ import { view } from '../view.js';
 const SPOTS = { arrive: 0.9, lintel: 2.4, range: 4.4, desk: 7.6, books: 9.9 };
 const targetAt = () => SPOTS.range + (view.small ? 0.72 : 1.3);   // nearer on a phone, or the screen's edge cuts it off
 const rollButton = document.querySelector('#diploma');
+const TOWER = [0.34, 0.516];            // the tip of the castle tower's roof, in the painting
+
+/* The castle, as pen strokes: each is a run of points measured from the tip of the roof, in painting heights. */
+const CASTLE = [
+  [[-0.036, 0.058], [0, 0], [0.036, 0.058]],                                         // the roof
+  [[-0.041, 0.061], [0.041, 0.058]],                                                 // its eaves
+  [[-0.028, 0.061], [-0.03, 0.135]],                                                 // the round tower
+  [[0.03, 0.06], [0.034, 0.135]],
+  [[-0.004, 0.08], [-0.004, 0.093]],                                                 // two slits for windows
+  [[0.013, 0.1], [0.013, 0.113]],
+  [[0, 0], [0.001, -0.026], [0.019, -0.02], [0.002, -0.013]],                        // a pennant
+  [[-0.031, 0.096], [-0.045, 0.096], [-0.045, 0.085], [-0.06, 0.085], [-0.06, 0.096], [-0.075, 0.096], [-0.075, 0.085],
+    [-0.09, 0.085], [-0.09, 0.096], [-0.105, 0.096], [-0.105, 0.085], [-0.12, 0.085], [-0.121, 0.13]],   // the wall and its battlements
+];
+
+const DEGREE_BOOKS = [['#1f3f77', 0.42, 0], ['#b5362a', 0.36, 0.03], ['#d9a93a', 0.4, -0.02]];   // the degree he did alongside the job
 let unrolledAt = 0;                      // seconds on the animation clock
 let now = 0;
 
@@ -37,21 +53,19 @@ export const kaunas = {
 
   /* One word over the town, and seven birds. Both belong to the painting, so they drift with it. */
   far(ctx, stop, time) {
-    const tower = [paintingX(stop, 0.325), paintingY(0.53)];
-    if (view.small) {
-      // A phone's close-up cuts the painting off just left of the tower, so the word sits above it instead.
-      const size = unit() * 0.17;
-      const wordX = paintingX(stop, 0.334);
-      const wordY = paintingY(0.478);
+    const [tipX, tipY] = [paintingX(stop, TOWER[0]), paintingY(TOWER[1])];
+    const high = paintingY(1) - paintingY(0);
+    noteAt(ctx, stop, [tipX - high * 0.04, tipX + high * 0.04], () => inkTheCastle(ctx, [tipX, tipY], high));
+
+    // The word sits up and to the left of the tower. A phone's close-up cuts the painting off there, so on a phone it is to the right.
+    const size = view.small ? high * 0.024 : Math.max(16, unit() * 0.24);
+    const wordX = view.small ? tipX + high * 0.034 : paintingX(stop, 0.262);
+    const wordY = view.small ? tipY - high * 0.03 : paintingY(0.44);
+    noteAt(ctx, stop, [wordX, wordX + writingWidth('home', size)], () => {
       penWrite(ctx, 'home', wordX, wordY, { size, tilt: -0.06 });
-      penArrow(ctx, [wordX + size * 0.2, wordY + size * 0.5], [tower[0] + size * 0.25, tower[1] - size * 0.2], { bend: -size * 0.3, seed: 17 });
-    } else {
-      const size = Math.max(16, unit() * 0.24);
-      const wordX = paintingX(stop, 0.262);
-      const wordY = paintingY(0.44);
-      penWrite(ctx, 'home', wordX, wordY, { size, tilt: -0.06 });
-      penArrow(ctx, [wordX + size * 2.6, wordY - size * 0.1], tower, { bend: size * 0.5, seed: 17 });
-    }
+      if (view.small) penArrow(ctx, [wordX + size * 0.9, wordY + size * 0.35], [tipX + high * 0.024, tipY + high * 0.02], { bend: -size * 0.5, seed: 17, width: 2 });
+      else penArrow(ctx, [wordX + size * 2.6, wordY - size * 0.1], [tipX - high * 0.024, tipY - high * 0.012], { bend: size * 0.5, seed: 17 });
+    });
     if (!prefersLessMotion.matches) drawBirds(ctx, stop, time);
   },
 
@@ -64,10 +78,18 @@ export const kaunas = {
     drawDiploma(ctx, at(targetAt() + 0.45), stop);
     yearPost(ctx, at(SPOTS.desk - 0.85), '2016');
     drawPhoneDesk(ctx, at(SPOTS.desk + 0.95), time);
-    drawBooks(ctx, at(SPOTS.books + 0.85));
+    crateOfBooks(ctx, at(SPOTS.books + 0.85), DEGREE_BOOKS);
     yearPost(ctx, at(SPOTS.books + 1.6), '2019');
   },
 };
+
+/* The print leaves the castle a red shape. A few pen lines over it make it a castle again. */
+function inkTheCastle(ctx, [tipX, tipY], high) {
+  CASTLE.forEach((stroke, index) => {
+    const points = stroke.map(([x, y]) => [tipX + x * high, tipY + y * high]);
+    penLine(ctx, points, { seed: 40 + index, width: Math.max(1.6, high * 0.0024), wander: 0.9 });
+  });
+}
 
 function drawBirds(ctx, stop, time) {
   const left = paintingX(stop, 0.1);
@@ -202,22 +224,4 @@ function drawPhoneDesk(ctx, x, time) {
         { seed: 40 + i + side, width: size * 0.022, wander: 0.5 });
     }
   }
-}
-
-/* A crate and three books: the degree he did alongside the job. */
-function drawBooks(ctx, x) {
-  if (outOfSight(x)) return;
-  const size = unit();
-  const base = floor();
-  outlined(ctx, WOOD, () => ctx.rect(x - size * 0.27, base - size * 0.34, size * 0.54, size * 0.34));
-  ctx.beginPath();
-  ctx.moveTo(x - size * 0.27, base - size * 0.17);
-  ctx.lineTo(x + size * 0.27, base - size * 0.17);
-  ctx.stroke();
-
-  const BOOKS = [['#1f3f77', 0.42, 0], ['#b5362a', 0.36, 0.03], ['#d9a93a', 0.4, -0.02]];
-  BOOKS.forEach(([colour, width, shift], index) => {
-    const bottom = base - size * (0.34 + index * 0.085);
-    outlined(ctx, colour, () => ctx.rect(x + size * (shift - width / 2), bottom - size * 0.08, size * width, size * 0.08));
-  });
 }

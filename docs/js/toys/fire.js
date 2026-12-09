@@ -4,7 +4,7 @@
    A short press still does something: it puts out the next fire. Holding is only quicker. */
 
 import { clamp, easeOut, prefersLessMotion, seededRandom, TAU } from '../maths.js';
-import { floor, outlined, OUTLINE, PAPER, unit, WOOD, DARK_WOOD } from '../props.js';
+import { DARK_WOOD, floor, frame, OUTLINE, outlined, PAPER, unit, WOOD } from '../props.js';
 import { douse, fixed } from '../sound.js';
 
 const CRATE = 0.22;               // one crate, in man heights
@@ -13,7 +13,7 @@ const BURNING = [9, 7, 5, 2, 0];         // the five on fire, in the order they 
 const PER_SECOND = 0.85;                 // fires put out per second of work
 const CHEER_LASTS = 1500;                // milliseconds
 
-export const fire = {
+const fire = {
   open: false,
   held: false,
   out: 0,                                // fires put out so far; 2.5 is two and a half
@@ -27,7 +27,6 @@ const button = document.querySelector('#fire');
 const says = document.querySelector('#fire-says');
 let act = () => {};
 let cheerTimer = 0;
-let last = 0;
 
 function press() {
   if (!fire.open || fire.out >= BURNING.length) return;
@@ -77,8 +76,7 @@ function fireIsOut() {
 
 /* One step of the clock. `time` is the animation clock, in seconds. */
 function work(time) {
-  const seconds = clamp(time - last, 0, 0.25);      // a slow screen still gets real seconds; only a long pause is cut short
-  last = time;
+  const { seconds } = frame;
   const limit = fire.held ? BURNING.length : fire.goal;
   if (fire.out >= limit) {
     if (fire.open && !fireIsOut()) act(null);

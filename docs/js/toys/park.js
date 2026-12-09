@@ -13,7 +13,7 @@ const ROW_GAP = 0.02;                    // between rows, as a fraction of the p
 const PANEL = 0.0058;                    // one panel's width, as a fraction of the painting's width
 const MOST = 1200;                       // panels: a hill has room for no more
 
-export const park = {
+const park = {
   blocks: [],                            // { left, top, columns, rows, laidAt }
   drag: null,                            // { fromX, fromY, toX, toY } while a pointer is down
   panels: 0,

@@ -1,6 +1,6 @@
-/* The red pill: a small command line into the workshop. Everything it prints is already said on this
-   site or on the CV; it invents nothing. It can be typed into, and every command is also a button,
-   so it works on a phone and without a keyboard. */
+/* The red pill: a small command line into the workshop. What it prints about the lab is his own text
+   from the earlier version of this site, almost word for word. It can be typed into, and every command
+   is also a button, so it works on a phone and without a keyboard. */
 
 const PROMPT = 'denas@attic:~$';
 const KEEPS = 40;                        // lines of output it remembers
@@ -26,7 +26,7 @@ const COMMANDS = {
   help: () => 'help   ls   cat <name>   whoami   cv   clear   exit',
   ls: () => Object.keys(FILES).join('   '),
   cat: (name) => FILES[name] ?? (name ? `cat: ${name}: no such file. Try ls.` : 'cat what? Try: cat rack'),
-  whoami: () => 'denas. I make big plans happen.',
+  whoami: () => 'denas. The one with the dog.',
   cv() {
     location.href = 'cv.html#workshop';
     return 'Opening the CV.';
@@ -89,4 +89,6 @@ export function openTerm(open) {
   }
   if (lines.length === 0) print('Welcome to the workshop. Type help, or press a command below.');
   show();
+  // Where there is a keyboard the cursor goes straight to the prompt; the page's own keys (j, k, s) then leave typing alone.
+  if (matchMedia('(pointer: fine)').matches) input.focus({ preventScroll: true });
 }

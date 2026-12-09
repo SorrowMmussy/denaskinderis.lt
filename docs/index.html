@@ -18,10 +18,15 @@
 <meta name="theme-color" content="#d5dcd9">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/hero.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="style.css?v=2612090330">
-<script>document.documentElement.classList.add('js')</script>
-<script type="module" src="js/main.js?v=2612090330"></script>
+<link rel="stylesheet" href="style.css?v=2612091100">
+<script>
+  document.documentElement.classList.add('js');
+  // The first painting is fetched early, unless the visitor is arriving at a stop further down the line.
+  if (!location.hash) {
+    document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', type: 'image/webp', href: 'img/hero.webp' }));
+  }
+</script>
+<script type="module" src="js/main.js?v=2612091100"></script>
 </head>
 <body>
 <a class="skip" href="cv.html">Skip the ride, read the CV</a>
@@ -47,7 +52,7 @@
     <li><b>50+</b> teams worked with, up to 15 at once.</li>
     <li><b>10</b> years in the industry, the last 5 in senior roles.</li>
   </ul>
-  <p class="thought hand">You'd be hiring a person. Pick how you want to meet me.</p>
+  <p class="thought hand">Two ways to get to know me.</p>
   <nav class="signs" aria-label="Two ways in">
     <a class="sign blue" href="cv.html">
       <strong>Just the CV</strong>
@@ -59,6 +64,9 @@
     </a>
   </nav>
 </section>
+
+<!-- For the Tab key: without this, the next stop after the two signs would be the links at the very end. -->
+<button id="next-line" class="skip step" type="button">Next thing he says</button>
 
 <!--
   A stop. Each .beat is one thing he says. data-spot is where on the platform it belongs (the places
@@ -340,9 +348,9 @@
 </section>
 
 <section id="hello" class="hello wide" data-scene="night" data-focus="0.5 0.5" aria-labelledby="hello-name">
-  <h2 id="hello-name">I make big plans happen.</h2>
-  <p class="role">Strategy, people and technology in one seat. I turn company goals into clear plans, bring the right teams together and stay until it's delivered.</p>
-  <p class="role"><b>50+ teams. 4,000+ servers. One habit:</b> everyone knows where we're going, why it matters and what comes next.</p>
+  <h2 id="hello-name">That's me, so far.</h2>
+  <p class="role">I have answered the support phone, written the code and run the release train. Now I take a company's goal, turn it into a plan people can follow, get the right teams round it, and stay until it's delivered.</p>
+  <p class="role"><b>50+ teams and 4,000+ servers later,</b> the habit is the same: everyone knows where we're going, why it matters and what comes next.</p>
   <nav class="signs" aria-label="Say hello">
     <a class="sign blue" href="https://www.linkedin.com/in/denas-kinderis">
       <strong>Say hello</strong>
@@ -380,6 +388,7 @@
   <dl>
     <div><dt><kbd>?</kbd></dt><dd>This list</dd></div>
     <div><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next and previous thing he says</dd></div>
+    <div><dt><kbd>Tab</kbd></dt><dd>To whatever can be pressed where he stands</dd></div>
     <div><dt><kbd>w</kbd></dt><dd>Blow the whistle</dd></div>
     <div><dt><kbd>s</kbd></dt><dd>Sound on or off</dd></div>
   </dl>

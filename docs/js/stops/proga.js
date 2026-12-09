@@ -6,7 +6,7 @@
 import { journey, platformX } from '../journey.js';
 import { approach, prefersLessMotion, seededRandom, TAU } from '../maths.js';
 import { placeCard, placeOver } from '../over.js';
-import { DARK_WOOD, floor, glow, OUTLINE, outlined, outOfSight, PAPER, unit, WOOD } from '../props.js';
+import { DARK_WOOD, floor, frame, glow, OUTLINE, outlined, outOfSight, PAPER, unit, WOOD } from '../props.js';
 import { drawEnvelope, invite, openInvite, setUpInvite } from '../toys/invite.js';
 import { view } from '../view.js';
 
@@ -63,7 +63,7 @@ export const proga = {
     const size = unit();
     lit.forEach((level, index) => {
       const wanted = invite.coming || index < said ? 1 : 0;
-      lit[index] = prefersLessMotion.matches ? wanted : approach(level, wanted, 5, 1 / 60);
+      lit[index] = prefersLessMotion.matches ? wanted : approach(level, wanted, 5, frame.seconds);
       const [x, y] = lanternAt(index, from, to);
       if (lit[index] < 0.02 || outOfSight(x)) return;
       glow(ctx, x, y + size * 0.1, size * (invite.coming ? 0.42 : 0.34), '255 205 120', lit[index] * 1.2);
