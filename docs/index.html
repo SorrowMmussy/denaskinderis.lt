@@ -290,7 +290,7 @@
   </div>
 </section>
 
-<section id="workshop" class="stop" data-scene="home" data-focus="0.5 0.5" aria-labelledby="workshop-name">
+<section id="workshop" class="stop" data-scene="home" data-focus="0.64 0.6" data-focus-small="0.66 0.72" aria-labelledby="workshop-name">
   <h2 id="workshop-name" class="nameboard hung">The workshop <small>Nights</small></h2>
   <noscript><img class="still" src="img/home.webp" width="2400" height="1018" alt="A print of a wooden house at night with one round attic window lit."></noscript>
 
@@ -308,6 +308,25 @@
   </div>
   <div class="beat long" data-spot="desk" data-act="idle" data-toy="pill">
     <p>Then the AI boom came, and I took the pill.</p>
+    <button id="red-pill" class="over" type="button" aria-controls="term" aria-expanded="false" aria-label="The red pill: open his command line" hidden></button>
+    <a id="blue-pill" class="over" href="cv.html#workshop" aria-label="The blue pill: just the CV" hidden></a>
+    <p id="pill-says" class="toy caption hand" aria-live="polite">Your turn. Red or blue?</p>
+    <div id="term" class="toy term" role="group" aria-label="His command line">
+      <div id="term-out" class="term-out" role="log" aria-live="polite" tabindex="0"></div>
+      <form id="term-form" class="term-line">
+        <label for="term-in">denas@attic:~$</label>
+        <input id="term-in" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </form>
+      <p class="term-keys">
+        <button type="button" data-run="help">help</button>
+        <button type="button" data-run="ls">ls</button>
+        <button type="button" data-run="cat rack">cat rack</button>
+        <button type="button" data-run="cat agents">cat agents</button>
+        <button type="button" data-run="cat dog.txt">cat dog.txt</button>
+        <button type="button" data-run="whoami">whoami</button>
+        <button type="button" data-run="exit">exit</button>
+      </p>
+    </div>
   </div>
   <div class="beat" data-spot="desk" data-act="talk">
     <p>A self-hosted AI command line, and many projects cooking.</p>
@@ -346,6 +365,7 @@
 
 <!-- Some things drawn on the stage can be pressed. These invisible buttons sit over them, for keyboards too. -->
 <button id="whistle" class="over" type="button" aria-label="Blow the train whistle"></button>
+<button id="dog" class="over" type="button" aria-label="The dog, asleep on its rug" hidden></button>
 <button id="plane" class="over" type="button" aria-label="The plane to Serbia" hidden></button>
 <button id="signal" class="over" type="button" aria-label="The signal beside the track" hidden></button>
 <button id="diploma" class="over" type="button" aria-label="A roll of paper is leaning against the target" hidden></button>

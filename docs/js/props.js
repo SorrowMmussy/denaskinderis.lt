@@ -1,7 +1,8 @@
 /* What the things on the platforms have in common: flat shapes with a brown outline, like the train,
    standing a little behind where he walks. The stops draw their own props with these. */
 
-import { TAU } from './maths.js';
+import { paintingX, paintingY } from './journey.js';
+import { prefersLessMotion, seededRandom, TAU } from './maths.js';
 import { seen, view } from './view.js';
 
 export const OUTLINE = '#34201d';
@@ -82,4 +83,33 @@ export function glow(ctx, x, y, radius, colour, strength = 1) {
   ctx.arc(x, y, radius, 0, TAU);
   ctx.fill();
   ctx.restore();
+}
+
+/* Stars for a night painting, put there with a white pen: small crosses and dots that slowly brighten and dim.
+   They belong to the painting, so they move with it. */
+export function stars(ctx, stop, time) {
+  const random = seededRandom(stop.index * 977 + 5);
+  ctx.strokeStyle = CHALK;
+  ctx.fillStyle = CHALK;
+  ctx.lineWidth = 1.3;
+  ctx.lineCap = 'round';
+  for (let star = 0; star < 46; star++) {
+    const x = paintingX(stop, random());
+    const y = paintingY(random() * 0.3);
+    const arm = 1.6 + random() * 3.2;
+    const rhythm = random() * 6;
+    ctx.globalAlpha = prefersLessMotion.matches ? 0.8 : 0.55 + 0.4 * Math.sin(time * (0.5 + rhythm * 0.15) + rhythm);
+    ctx.beginPath();
+    if (star % 3) {
+      ctx.arc(x, y, arm * 0.35, 0, TAU);
+      ctx.fill();
+    } else {
+      ctx.moveTo(x - arm, y);
+      ctx.lineTo(x + arm, y);
+      ctx.moveTo(x, y - arm);
+      ctx.lineTo(x, y + arm);
+      ctx.stroke();
+    }
+  }
+  ctx.globalAlpha = 1;
 }
