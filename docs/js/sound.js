@@ -103,3 +103,8 @@ export const fixed = ifOn(() => {
   note(523, 0, 0.1);
   note(784, 0.09, 0.2);
 });
+
+/* Water on a small fire. */
+export const douse = ifOn(() => {
+  hiss(0.3, { loudness: 0.12, cutoff: 3200 });
+});

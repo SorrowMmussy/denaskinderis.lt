@@ -6,7 +6,7 @@
 import { journey, platformX } from '../journey.js';
 import { easeOut, prefersLessMotion, TAU } from '../maths.js';
 import { placeCaption, placeOver } from '../over.js';
-import { floor, outlined, outOfSight, PAPER, unit, yearPost, OUTLINE } from '../props.js';
+import { captionY, floor, outlined, outOfSight, OUTLINE, PAPER, unit, yearPost } from '../props.js';
 import { alarm, fixed, thump } from '../sound.js';
 import { seen, view } from '../view.js';
 
@@ -80,7 +80,7 @@ export const uk = {
     const x = platformX(stop, DRUM_AT);
     const size = unit();
     placeOver(button, { x: x - size * 0.34, y: floor() - size * 0.95, width: size * 0.68, height: size * 0.95 }, drum.open);
-    placeCaption(says, x, floor() - size * 1.42);
+    placeCaption(says, x, captionY(1.42));
     if (outOfSight(x)) return;
     drawSortedPile(ctx, x + size * 0.62);
     drawDrum(ctx, x, time);

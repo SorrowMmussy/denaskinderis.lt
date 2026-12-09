@@ -513,6 +513,9 @@ main > section { position: relative; }
 /* The hill at PVcase is dragged across. Up and down still scrolls the page under a finger. */
 #park { touch-action: pan-y; cursor: crosshair; }
 
+/* The burning crates at Adroiti are held down: no text selection or long-press menu under the finger. */
+#fire { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
 /* The range: a small window looking down it. */
 .range {
   right: clamp(20px, 6vw, 96px);

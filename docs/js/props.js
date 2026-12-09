@@ -21,6 +21,12 @@ export function floor() {
   return view.earthY - view.manHeight * 0.05;
 }
 
+/* Where a toy's line of words goes: over the toy, this many man heights up. On a phone his bubble is
+   already there, so the words lie on the verge under the toy instead. */
+export function captionY(above) {
+  return view.small ? floor() + view.manHeight * 0.1 : floor() - view.manHeight * above;
+}
+
 /* Is this x too far off the edge of the picture to be worth drawing? */
 export function outOfSight(x, margin = 2) {
   const { left, right } = seen();
