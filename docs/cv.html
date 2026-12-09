@@ -1,162 +1,31 @@
 <!doctype html>
-<!--
-  The CV: one plain page, no moving parts. It prints on one sheet of A4.
-  The red handwriting in the margin is the only joke channel; each note is a link into the journey.
--->
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Denas Kinderis, CV</title>
-<meta name="description" content="CV of Denas Kinderis, technical program manager for platform reliability and infrastructure. Dates, numbers and tools on one page.">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="cv.css">
-</head>
-<body>
-<nav class="bar" aria-label="The other way to read this">
-  <a class="who" href="#top">Denas Kinderis</a>
-  <button id="print" class="plate quiet" type="button" hidden>Print</button>
-  <a id="meet" class="plate red" href="index.html">Meet the person</a>
-</nav>
-
-<main class="sheet">
-<header id="top">
-  <h1>Denas Kinderis</h1>
-  <p class="role">Technical program manager, platform reliability and infrastructure</p>
-  <p class="where"><span>Kaunas, Lithuania.</span>
-    <span><a href="https://www.linkedin.com/in/denas-kinderis">linkedin.com/in/denas-kinderis</a>,</span>
-    <span><a href="https://github.com/SorrowMmussy">github.com/SorrowMmussy</a></span></p>
-</header>
-
-<p class="summary">10 years in the industry, the last 5 in senior roles planning and delivering large infrastructure programs.
-  I have worked with more than 50 teams, up to 15 at once, and I come from hands-on work as a developer and Scrum Master.</p>
-
-<dl class="numbers">
-  <div><dt>servers in the migration I lead</dt><dd>4,000+</dd></div>
-  <div><dt>teams worked with, up to 15 at once</dt><dd>50+</dd></div>
-  <div><dt>years in the industry, the last 5 in senior roles</dt><dd>10</dd></div>
-</dl>
-
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Denas Kinderis, one-page CV</title><meta name="description" content="One-page CV of Denas Kinderis, technical program manager for platform reliability and infrastructure.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="cv.css"></head>
+<body><nav><a href="./">Take the train version</a><button type="button" onclick="print()">Print or save as PDF</button></nav>
+<main>
+<header><h1>Denas Kinderis</h1><p>Technical program manager, platform reliability and infrastructure</p>
+<p>Kaunas, Lithuania. <a href="https://www.linkedin.com/in/denas-kinderis">linkedin.com/in/denas-kinderis</a>, <a href="https://github.com/SorrowMmussy">github.com/SorrowMmussy</a></p></header>
+<p>I bridge engineering and operations: 10 years in the industry, the last 5 in senior roles planning and delivering large infrastructure programs. I have worked with more than 50 teams, up to 15 at once, and I come from hands-on work as a developer and Scrum Master.</p>
 <h2>Experience</h2>
-
-<section id="dkit" class="job" aria-labelledby="dkit-name">
-  <p class="when"><time>Apr 2026 to now</time> <a class="story" href="index.html#dkit" aria-label="the story of DK IT Solutions, on the train">the story</a></p>
-  <div class="what">
-    <h3 id="dkit-name"><span class="employer">MB DK IT Solutions</span> Founder and contract program lead</h3>
-    <ul>
-      <li>Run a global enterprise's move to modern Linux: 4,000+ servers across several data centres, with several stakeholder groups.</li>
-      <li>Drive the upgrade of the automation that manages them.</li>
-      <li>Step into projects that are on fire and get them moving again.</li>
-    </ul>
-  </div>
-</section>
-
-<section id="proga" class="job" aria-labelledby="proga-name">
-  <p class="when"><time>May 2026 to now</time> <a class="story" href="index.html#proga" aria-label="the story of Proga.lt, on the train">the story</a></p>
-  <div class="what">
-    <h3 id="proga-name"><span class="employer">Proga.lt</span> Co-founder</h3>
-    <ul>
-      <li>A planner for weddings and celebrations: venues, vendors, guest lists, budgets and smart invites. Product, strategy and growth in a founding team of four.
-        <a class="note" href="index.html#proga">It began as a friend's wedding invite.</a></li>
-    </ul>
-  </div>
-</section>
-
-<section id="adroiti" class="job" aria-labelledby="adroiti-name">
-  <p class="when"><time>Mar 2021 to Apr 2026</time> <a class="story" href="index.html#adroiti" aria-label="the story of Adroiti, on the train">the story</a></p>
-  <div class="what">
-    <h3 id="adroiti-name"><span class="employer">Adroiti Technologies</span> Platform Reliability Lead, Program Manager and Release Train Engineer</h3>
-    <ul>
-      <li>Ran reliability and infrastructure programs across 6 Ops and 9 Engineering teams.</li>
-      <li>Led a company-wide Linux overhaul and drove on-prem to cloud migration work.</li>
-      <li>Brought in end-to-end monitoring, alerting and automation. Rolled out CrowdStrike with the security teams.</li>
-      <li>Took over a US food bank project two days before go-live with half of it not working, and delivered it in under two months. The client then brought the project back to Adroiti from another vendor.
-        <a class="note" href="index.html#adroiti">About 18 hours a day for nearly two months.</a></li>
-    </ul>
-  </div>
-</section>
-
-<section id="pvcase" class="job" aria-labelledby="pvcase-name">
-  <p class="when"><time>Jan 2019 to Feb 2021</time> <a class="story" href="index.html#pvcase" aria-label="the story of PVcase, on the train">the story</a></p>
-  <div class="what">
-    <h3 id="pvcase-name"><span class="employer">PVcase</span> .NET Software Engineer and Scrum Master</h3>
-    <ul>
-      <li>Built features in C#, WPF and AutoCAD for a solar design product that grew from startup to €2M+ in revenue.</li>
-      <li>Moved delivery from Kanban to Scrum in three months and designed engineering onboarding.</li>
-    </ul>
-  </div>
-</section>
-
-<!-- The Kaunas stop of the journey covers the Tele2 job and two of the earlier ones, so its id wraps both rows. -->
-<div id="kaunas" class="group">
-  <section class="job" aria-labelledby="kaunas-name">
-    <p class="when"><time>Sep 2016 to Jan 2019</time> <a class="story" href="index.html#kaunas" aria-label="the story of Kaunas, on the train">the story</a></p>
-    <div class="what">
-      <h3 id="kaunas-name"><span class="employer">Tele2</span> Client Business Manager</h3>
-      <ul>
-        <li>Business clients, sales, fraud detection, blocking stolen phones and back-office monitoring.
-          <a class="note" href="index.html#kaunas">I was good at it. I like talking to people.</a></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="job earlier" aria-labelledby="earlier-name">
-    <h3 id="earlier-name" class="label">Earlier</h3>
-    <div class="what">
-      <ul>
-        <li>Volunteer military service as a marksman, <b>Lithuanian Armed Forces</b>, 2015 to 2016. Honours diploma.
-          <a class="note" href="index.html#kaunas">Marksman. Yes, with glasses.</a></li>
-        <li>Business Client Consultant, <b>UAB Lintel</b>, 2014 to 2015.</li>
-        <li id="uk">IT Customer Support Specialist, <b>BGL Group</b>, UK, 2012 to 2013.
-          <a class="story" href="index.html#uk" aria-label="the story of UK, on the train">the story</a></li>
-      </ul>
-    </div>
-  </section>
-</div>
-
+<h3>Founder and contract program lead, MB DK IT Solutions <span>Apr 2026 to now</span></h3>
+<ul><li>Run a global enterprise client's Linux migration: 4,000+ servers across several data centres, with several stakeholder groups.</li><li>Drive the upgrade of the automation that manages them.</li><li>Lead and recover projects for other companies.</li></ul>
+<h3>Co-founder, Proga.lt <span>May 2026 to now</span></h3>
+<ul><li>App for planning weddings and celebrations. Product, strategy and growth with a small founding team.</li></ul>
+<h3>Platform Reliability Lead, Program Manager, RTE, Adroiti Technologies <span>Mar 2021 to Apr 2026</span></h3>
+<ul><li>Ran reliability and infrastructure programs with 6 Ops and 9 Engineering teams.</li><li>Led a company-wide Linux overhaul and drove on-prem to cloud migration work.</li><li>Implemented end-to-end monitoring, alerting and automation. Integrated CrowdStrike with the security teams.</li></ul>
+<h3>.NET Software Engineer and Scrum Master, PVcase <span>Jan 2019 to Feb 2021</span></h3>
+<ul><li>Built features in C#, WPF and AutoCAD for a product that grew from startup to €2M+ in revenue.</li><li>Moved delivery from Kanban to Scrum in three months and designed engineering onboarding.</li></ul>
+<h3>Client Business Manager, Tele2 <span>Sep 2016 to Jan 2019</span></h3>
+<ul><li>Business clients, sales, fraud detection and back-office monitoring.</li></ul>
+<h3>Earlier</h3>
+<ul><li>Volunteer military service, Lithuanian Armed Forces, 2015 to 2016 (honours diploma)</li><li>Business Client Consultant, UAB Lintel, 2014 to 2015</li><li>IT Customer Support Specialist, BGL Group, UK, 2012 to 2013</li></ul>
 <h2>Skills</h2>
-<dl class="skills">
-  <div><dt>Programs</dt><dd>Multi-team roadmaps, quarterly planning, risk and dependency management, release trains, stakeholder reporting, incident management, Scrum, Kanban, Lean</dd></div>
-  <div><dt>Infrastructure</dt><dd>Linux (RHEL), Puppet, AWS, Docker, Kafka, RabbitMQ, Redis, Cassandra, ELK, CrowdStrike, monitoring and alerting</dd></div>
-  <div><dt>Engineering</dt><dd>C# and .NET, WPF, AutoCAD professionally. C++ and Java from university. TypeScript and Python at home, with AI coding agents</dd></div>
-  <div><dt id="workshop">Home lab</dt><dd>A rack with a Synology NAS and 20+ containers, self-hosted Git and CI, PostgreSQL, a private network, and a self-built household web app
-    <a class="note" href="index.html#workshop">It began as one NAS.</a></dd></div>
-</dl>
-
+<p><b>Programs:</b> multi-team roadmaps, quarterly planning, risk and dependency management, release trains, Agile, Scrum, Kanban, Lean</p>
+<p><b>Infrastructure:</b> Linux (RHEL), Puppet, AWS, Docker, Cassandra, RabbitMQ, Redis, ELK, Kafka, monitoring, incident management, CrowdStrike</p>
+<p><b>Engineering:</b> C#/.NET, WPF, AutoCAD, C++, Java</p>
+<p><b>Home lab:</b> Synology NAS with 20+ containers, self-hosted Git and CI, PostgreSQL, private network, and a self-built household web app developed with AI coding agents</p>
 <h2>Education and certificates</h2>
-<ul class="plain">
-  <li>MSc Applied Informatics, Vytautas Magnus University, 2021 to 2023</li>
-  <li>BSc Informatics, Vytautas Magnus University, 2016 to 2021</li>
-  <li>PMI Agile Certified Practitioner (PMI-ACP), 2021</li>
-  <li>SAFe 6 Release Train Engineer, certified until 2025</li>
-  <li>Professional Scrum Master II training, 2020</li>
-  <li>Diplomas in Accounting and Finance, and European Business, SRC Kaunas, 2015</li>
-</ul>
-
-<h2>Languages</h2>
-<p class="plain">Lithuanian (native), English (fluent), Russian (good)</p>
-</main>
-
-<script type="module">
-  // The only script on this page. The Print button exists only if it can work.
-  const button = document.querySelector('#print');
-  button.hidden = false;
-  button.addEventListener('click', () => window.print());
-
-  // "Meet the person" takes you back to the stop you came from (cv.html#adroiti leads to index.html#adroiti).
-  // If you came from nowhere in particular, it is the last job whose heading has passed the upper part
-  // of the screen. Without this script the link goes to the start of the ride.
-  const meet = document.querySelector('#meet');
-  const stops = ['dkit', 'proga', 'adroiti', 'pvcase', 'kaunas', 'uk', 'workshop'].map((id) => document.getElementById(id));
-  meet.addEventListener('click', () => {
-    const cameFrom = stops.find((stop) => `#${stop.id}` === location.hash);
-    const passed = stops.filter((stop) => stop.getBoundingClientRect().top < innerHeight * 0.4);
-    const reading = cameFrom ?? (window.scrollY > 40 ? passed.at(-1) : null);
-    if (reading) meet.href = `index.html#${reading.id}`;
-  });
-</script>
-</body>
-</html>
+<ul><li>MSc Applied Informatics, Vytautas Magnus University, 2021 to 2023</li><li>BSc Informatics, Vytautas Magnus University, 2016 to 2021</li><li>PMI Agile Certified Practitioner (PMI-ACP), 2021</li><li>SAFe 6 Release Train Engineer, certified until 2025</li><li>Professional Scrum Master II training, 2020</li><li>Diplomas in Accounting and Finance, and European Business, SRC Kaunas, 2015</li></ul>
+<h2>Languages</h2><p>Lithuanian (native), English (fluent), Russian (good)</p>
+</main></body></html>
