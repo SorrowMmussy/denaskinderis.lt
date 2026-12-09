@@ -7,7 +7,7 @@
 
 import { approach, clamp, mix, prefersLessMotion, smooth } from './maths.js';
 import { route, wantedAt } from './route.js';
-import { moveCamera, view } from './view.js';
+import { backFromScreen, moveCamera, view } from './view.js';
 
 /* Climbing out of the cab, in seconds since he left his seat. Boarding runs the same film backwards. */
 export const OUT = { atDoor: 0.3, jump: 0.48, land: 0.9, upright: 1.05 };
@@ -246,6 +246,12 @@ export function paintingX(stop, fraction) {
 export function paintingY(fraction) {
   const paintingHeight = view.paintingWidth * (1018 / 2400);
   return (view.height - paintingHeight) / 2 + fraction * paintingHeight;
+}
+
+/* And back: the place in a stop's painting, as fractions of it, that is under a point of the screen. */
+export function paintingPointAt(stop, screenX, screenY) {
+  const [x, y] = backFromScreen(screenX, screenY);
+  return [(x - paintingLeft(stop)) / view.paintingWidth, (y - paintingY(0)) / (paintingY(1) - paintingY(0))];
 }
 
 /* How far along the line a stop is from where the train is now: 0 parked there, 1 a whole stop away. */

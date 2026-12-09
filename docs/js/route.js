@@ -32,7 +32,7 @@ function readBeats(section, owner) {
       spot: element.dataset.spot,
       act: element.dataset.act ?? 'idle',
       toy: element.dataset.toy ?? null,
-      close: Number(element.dataset.close ?? 1),      // how close the camera comes for this line: 0 stays wide
+      close: 1,                                      // how close the camera comes for this line: 0 stays wide
       top: 0,
       sayAt: 0,                                      // the scroll position from which this line is the current one
     };
@@ -103,6 +103,9 @@ function measureBeats(beats) {
   for (const beat of beats) {
     beat.top = pageTop(beat.element);
     beat.sayAt = beat.top - view.height * 0.3;
+    // data-close="0.2": the camera stands back for this line. data-close-small says so for phones only.
+    const { close, closeSmall } = beat.element.dataset;
+    beat.close = Number((view.small ? closeSmall ?? close : close) ?? 1);
   }
 }
 

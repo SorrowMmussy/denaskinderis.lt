@@ -57,7 +57,7 @@ export function draw(time, seconds) {
   skyCtx.clearRect(0, 0, view.width, view.height);
   aimAtPaintings(skyCtx);
   things('far');
-  if (journey.wanted.leg) LEGS[journey.wanted.leg.id].far?.(skyCtx, journey.wanted, time);
+  for (const leg of route.legBeats) LEGS[leg.id]?.far?.(skyCtx, journey.wanted.leg === leg ? journey.wanted : null, time);
   aimAtStage(skyCtx);
   drawSmoke(skyCtx);
 

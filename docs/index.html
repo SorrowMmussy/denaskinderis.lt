@@ -224,7 +224,7 @@
   <div class="beat"><p>Then back to Lithuania.</p></div>
 </section>
 
-<section id="dkit" class="stop" data-scene="lights" data-focus="0.5 0.5" aria-labelledby="dkit-name">
+<section id="dkit" class="stop" data-scene="lights" data-focus="0.48 0.5" data-focus-small="0.36 0.5" aria-labelledby="dkit-name">
   <h2 id="dkit-name" class="nameboard hung">DK IT Solutions <small>2026 to now</small></h2>
   <noscript><img class="still" src="img/lights.webp" width="2400" height="1018" alt="A print of a bay at dusk with small islands and lighthouses."></noscript>
 
@@ -235,8 +235,11 @@
   <div class="beat" data-spot="bay" data-act="pointUp">
     <p>One global company is moving to modern Linux. 4,000+ servers, several data centres. I run the move.</p>
   </div>
-  <div class="beat long" data-spot="lever" data-act="idle" data-toy="lights">
+  <div class="beat long" data-spot="lever" data-act="idle" data-toy="lights" data-close-small="0.2">
     <p>Nobody does that by hand. I drive the upgrade of the automation that manages them.</p>
+    <button id="bay" class="over" type="button" aria-describedby="bay-says" aria-label="The bay: every lamp is a server. Press one to move it by hand." hidden></button>
+    <button id="lever" class="over" type="button" aria-describedby="bay-says" aria-label="The lever: run the automation" hidden></button>
+    <p id="bay-says" class="toy caption hand" aria-live="polite">Your turn. Press a lamp to move one server.</p>
   </div>
   <div class="beat" data-spot="lever" data-act="talk">
     <p>And I still step into projects that are on fire, and get them moving again.</p>
@@ -330,6 +333,7 @@
 
 <!-- Some things drawn on the stage can be pressed. These invisible buttons sit over them, for keyboards too. -->
 <button id="whistle" class="over" type="button" aria-label="Blow the train whistle"></button>
+<button id="plane" class="over" type="button" aria-label="The plane to Serbia" hidden></button>
 <button id="signal" class="over" type="button" aria-label="The signal beside the track" hidden></button>
 <button id="diploma" class="over" type="button" aria-label="A roll of paper is leaning against the target" hidden></button>
 <p id="stub" class="stub hand" aria-live="polite" hidden></p>

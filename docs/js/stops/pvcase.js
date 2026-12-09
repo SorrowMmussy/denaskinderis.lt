@@ -3,12 +3,11 @@
    On the platform, the team's board changes from Kanban to Scrum when he says so. */
 
 import { penWrite } from '../ink.js';
-import { journey, paintingLeft, paintingX, paintingY, platformX } from '../journey.js';
+import { journey, paintingPointAt, paintingX, paintingY, platformX } from '../journey.js';
 import { approach, mix, prefersLessMotion } from '../maths.js';
 import { placeCaption, placeOver } from '../over.js';
-import { floor, NAVY, outlined, outOfSight, PAPER, unit, WOOD, yearPost, OUTLINE } from '../props.js';
+import { floor, NAVY, OUTLINE, outlined, outOfSight, PAPER, unit, WOOD, yearPost } from '../props.js';
 import { drawPark, HILL, hillOnScreen, openPark, setUpPark } from '../toys/park.js';
-import { backFromScreen, view } from '../view.js';
 
 const SPOTS = { arrive: 0.9, board: 2.7, hill: 4.7, books: 6.5 };
 const SCRUM_FROM = 3;                    // the line (counted from 0) at which the board changes
@@ -31,12 +30,7 @@ export const pvcase = {
   hour: [[255, 255, 255], 0],            // noon
 
   setUp() {
-    setUpPark({
-      fromScreen(screenX, screenY) {
-        const [x, y] = backFromScreen(screenX, screenY);
-        return [(x - paintingLeft(myStop)) / view.paintingWidth, (y - paintingY(0)) / (paintingY(1) - paintingY(0))];
-      },
-    });
+    setUpPark({ fromScreen: (x, y) => paintingPointAt(myStop, x, y) });
   },
 
   open(toy) {
