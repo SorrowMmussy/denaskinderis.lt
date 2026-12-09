@@ -27,11 +27,12 @@ function readBeats(section, owner) {
       index,
       owner,                                         // the stop, or the leg, this line belongs to
       element,
-      line: element.querySelector('p'),
+      line: element.querySelector('p'),             // its first paragraph; anything after it is a toy
       label: before?.classList.contains('when') ? before : null,   // "Tele2, 2016 to 2019": shown with its first line
       spot: element.dataset.spot,
       act: element.dataset.act ?? 'idle',
       toy: element.dataset.toy ?? null,
+      close: Number(element.dataset.close ?? 1),      // how close the camera comes for this line: 0 stays wide
       top: 0,
       sayAt: 0,                                      // the scroll position from which this line is the current one
     };

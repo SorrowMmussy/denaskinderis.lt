@@ -212,7 +212,8 @@ function moveTheCamera(landing, seconds, snap, time) {
   let closenessWanted = 0;
   if (stop && !stop.wide) {
     followWanted = Math.max(0, view.frontX + man.ahead - view.standX);
-    closenessWanted = smooth((man.ahead - landing) / (stop.places.arrive - landing));
+    // Some lines are about the landscape, not about him: for those the camera stands back again.
+    closenessWanted = smooth((man.ahead - landing) / (stop.places.arrive - landing)) * (journey.saying?.close ?? 1);
   }
   follow = snap ? followWanted : approach(follow, followWanted, 3.4, seconds);
   closeness = snap ? closenessWanted : approach(closeness, closenessWanted, 5, seconds);

@@ -127,10 +127,10 @@ a { color: inherit; text-underline-offset: .18em; }
 
 
 /* ---- His words ----
-   A line is a paragraph of the page. lines.js gives it one of two parts to play, and its place:
+   A line is the first paragraph of a .beat. lines.js gives it one of two parts to play, and its place:
    .is-bubble while he says it, .is-kept once he has. */
 
-.js .beat > p,
+.js .beat > p:first-child,
 .js .when,
 #aside {
   position: fixed;
@@ -143,7 +143,7 @@ a { color: inherit; text-underline-offset: .18em; }
 }
 
 /* Still to come, or of another stop: on the page for a screen reader and for find-in-page, but not in the picture. */
-.js .beat > p:not(.is-bubble, .is-kept),
+.js .beat > p:first-child:not(.is-bubble, .is-kept),
 .js .when:not(.is-kept),
 #aside:not(.is-bubble) {
   position: absolute;
@@ -411,7 +411,7 @@ main > section { position: relative; }
   pointer-events: none;
 }
 .stop { padding-bottom: 34vh; margin-bottom: 34vh; }   /* the last line gets its moment; then the ride to the next stop */
-.toy, .is-bubble, .is-kept { pointer-events: auto; }
+.toy, .over, .is-bubble, .is-kept { pointer-events: auto; }
 
 /* The station nameboard is the heading. */
 .nameboard {
@@ -494,6 +494,24 @@ main > section { position: relative; }
   transform: none;
   transition: opacity 140ms linear, transform 300ms var(--swing);
 }
+
+/* A line of handwriting that belongs to something on the stage. over.js keeps it next to that thing. */
+.caption {
+  left: 0;
+  top: 0;
+  width: max-content;
+  max-width: 80vw;
+  padding: 2px 10px;
+  background: var(--paper);
+  border-radius: 8px;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.caption.bare { padding: 0; background: none; }
+
+/* The hill at PVcase is dragged across. Up and down still scrolls the page under a finger. */
+#park { touch-action: pan-y; cursor: crosshair; }
 
 /* The range: a small window looking down it. */
 .range {
@@ -736,5 +754,5 @@ html:not(.js) .hello .sign::before, html:not(.js) .hello .sign::after { backgrou
 @media print {
   #world, .grain, #sky, #actors, #aside, .top, .stub, .toy, .signs, .over { display: none; }
   .doors, .stop, .leg, .hello, .beat { min-height: 0; margin: 0; padding: 0; color: #000; }
-  .js .beat > p, .js .when { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; white-space: normal !important; translate: none !important; }
+  .js .beat > p:first-child, .js .when { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; white-space: normal !important; translate: none !important; }
 }

@@ -75,6 +75,11 @@ export function backOnScreen(x, y) {
   return [view.pivotX + (x - view.pivotX) * view.backZoom, view.railY + (y - view.railY) * view.backZoom];
 }
 
+/* And back: which point of a painting is under this point of the screen. */
+export function backFromScreen(x, y) {
+  return [view.pivotX + (x - view.pivotX) / view.backZoom, view.railY + (y - view.railY) / view.backZoom];
+}
+
 /* Point a canvas at the stage (close-up included), or at the paintings. */
 export function aimAtStage(ctx) {
   const scale = view.dpr * view.zoom;

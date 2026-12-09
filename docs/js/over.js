@@ -18,3 +18,9 @@ export function placeOver(button, { x, y, width, height, onPainting = false }, s
   button.style.width = `${Math.round(wide)}px`;
   button.style.height = `${Math.round(tall)}px`;
 }
+
+/* A line of words that belongs to a thing on the stage: centred on the point, in stage pixels. */
+export function placeCaption(caption, x, y, onPainting = false) {
+  const [left, top] = (onPainting ? backOnScreen : onScreen)(x, y);
+  caption.style.translate = `calc(${Math.round(left)}px - 50%) ${Math.round(top)}px`;
+}

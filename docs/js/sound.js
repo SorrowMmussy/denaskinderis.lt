@@ -87,3 +87,19 @@ export const foundIt = ifOn(() => {
   note(660, 0, 0.16);
   note(990, 0.12, 0.3);
 });
+
+export const thump = ifOn(() => {
+  hiss(0.08, { loudness: 0.25, cutoff: 500 });
+  note(70, 0, 0.16, { shape: 'sine', loudness: 0.3 });
+});
+
+/* Something has fallen over: two falling notes. */
+export const alarm = ifOn(() => {
+  note(660, 0, 0.14, { shape: 'square', loudness: 0.02 });
+  note(440, 0.16, 0.22, { shape: 'square', loudness: 0.02 });
+});
+
+export const fixed = ifOn(() => {
+  note(523, 0, 0.1);
+  note(784, 0.09, 0.2);
+});

@@ -80,8 +80,8 @@ function followTheStory() {
   const ready = journey.atSpot && (journey.sinceAtSpot >= TOY_AFTER || prefersLessMotion.matches);
   const toy = ready && beat.toy ? `${beat.owner.id} ${beat.toy}` : null;
   if (toy !== toyOut) {
-    if (toyOut) STOPS[toyOut.split(' ')[0]].open(null);
-    if (toy) STOPS[beat.owner.id].open(beat.toy);
+    if (toyOut) STOPS[toyOut.split(' ')[0]].open?.(null);
+    if (toy) STOPS[beat.owner.id].open?.(beat.toy);
     toyOut = toy;
     document.documentElement.classList.toggle('has-toy', Boolean(toy));
   }
