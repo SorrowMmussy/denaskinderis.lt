@@ -10,15 +10,15 @@
 <title>Denas Kinderis, CV</title>
 <meta name="description" content="CV of Denas Kinderis, technical program manager for platform reliability and infrastructure. Dates, numbers and tools on one page.">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="../../docs/img/icon.svg" type="image/svg+xml">
-<link rel="preload" href="../fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="cv.css">
 </head>
 <body>
 <nav class="bar" aria-label="The other way to read this">
   <button id="print" class="plate quiet" type="button" hidden>Print</button>
-  <a class="plate red" href="index.html#kaunas">Meet the person</a>
+  <a id="meet" class="plate red" href="index.html">Meet the person</a>
 </nav>
 
 <main class="sheet">
@@ -140,10 +140,22 @@
 </main>
 
 <script type="module">
-  // The only script on this page: the Print button exists only if it can work.
+  // The only script on this page. The Print button exists only if it can work.
   const button = document.querySelector('#print');
   button.hidden = false;
   button.addEventListener('click', () => window.print());
+
+  // "Meet the person" takes you back to the stop you came from (cv.html#adroiti leads to index.html#adroiti).
+  // If you came from nowhere in particular, it is the last job whose heading has passed the upper part
+  // of the screen. Without this script the link goes to the start of the ride.
+  const meet = document.querySelector('#meet');
+  const stops = ['dkit', 'proga', 'adroiti', 'pvcase', 'kaunas', 'uk', 'workshop'].map((id) => document.getElementById(id));
+  meet.addEventListener('click', () => {
+    const cameFrom = stops.find((stop) => `#${stop.id}` === location.hash);
+    const passed = stops.filter((stop) => stop.getBoundingClientRect().top < innerHeight * 0.4);
+    const reading = cameFrom ?? (window.scrollY > 40 ? passed.at(-1) : null);
+    if (reading) meet.href = `index.html#${reading.id}`;
+  });
 </script>
 </body>
 </html>
